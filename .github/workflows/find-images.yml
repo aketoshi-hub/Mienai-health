@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       ids:
-        description: "対象の記事ID（カンマ区切り。空なら全記事）"
+        description: "対象の記事・動画ID（カンマ区切り。空なら全部）"
         required: false
-        default: "forest-therapy-64,nagano-forest,qigong-nih"
+        default: ""
 
 permissions:
   contents: write
