@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import base64
+import io
 import json
 import mimetypes
 import sys
@@ -16,6 +17,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from license_rules import credit_line  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def encode_image(path: Path, max_width: int = 800) -> str:
+    """ページを軽くするため、幅800pxに縮小してJPEGで埋め込む（Pillowがなければそのまま）。"""
+    try:
+        from PIL import Image
+    except ImportError:
+        mime = mimetypes.guess_type(path.name)[0] or "image/jpeg"
+        return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+    im = Image.open(path)
+    im = im.convert("RGB")
+    if im.width > max_width:
+        im = im.resize((max_width, round(im.height * max_width / im.width)))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=78, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def load(name):
@@ -43,8 +60,7 @@ def main() -> None:
         r = chosen.get(item["id"])
         if r:
             path = ROOT / r["file"]
-            mime = mimetypes.guess_type(path.name)[0] or "image/jpeg"
-            item["img"] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+            item["img"] = encode_image(path)
             item["imgCredit"] = credit_line(r)
             item["imgCaption"] = r.get("caption")
             item["imgNd"] = bool(r.get("noDerivatives"))
