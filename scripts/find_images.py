@@ -159,7 +159,17 @@ def verify(entity: dict, qid: str, ent: dict) -> tuple[bool, str]:
     return False, "所在地を確認できない"
 
 
+_entity_cache: dict = {}
+
+
 def find_entity(entity: dict) -> tuple[str | None, dict | None, str]:
+    key = (entity["type"], entity.get("name"), entity.get("nameEn"))
+    if key not in _entity_cache:
+        _entity_cache[key] = _find_entity(entity)
+    return _entity_cache[key]
+
+
+def _find_entity(entity: dict) -> tuple[str | None, dict | None, str]:
     cand = []
     for text, lang in ((entity.get("nameEn"), "en"), (entity.get("name"), "ja")):
         if text:
@@ -202,6 +212,11 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
     articles = json.loads(ARTICLES.read_text()) + json.loads((ROOT / "data" / "videos.json").read_text())
     records = json.loads(IMAGES.read_text()) if IMAGES.exists() else []
     known = {(r["articleId"], r["sourcePageUrl"]) for r in records}
+    done = {(r["articleId"], r["entity"]["name"]) for r in records}  # 調べ済みの人物・施設は飛ばす
+
+    def save() -> None:
+        if not dry:
+            IMAGES.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     report = []
     for a in articles:
@@ -210,6 +225,8 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
         print(f"■ {a['id']}  {a.get('t')}")
         for i, entity in enumerate(a.get("entities", [])):
             label = f"{entity['type']}:{entity.get('name')}"
+            if (a["id"], entity.get("name")) in done:
+                continue
             try:
                 qid, ent, why = find_entity(entity)
             except Exception as e:
@@ -274,6 +291,7 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
                     rec["status"], rec["statusReason"] = "pending", f"画像の保存に失敗（{e}）"
             records.append(rec)
             known.add((a["id"], page_url))
+            save()  # 途中で止まっても、それまでの結果を残す
             time.sleep(1)  # Wikimedia への負荷を抑える
     if not dry:
         IMAGES.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n")
