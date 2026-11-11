@@ -146,7 +146,7 @@ function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag
 function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}<span class="tag">${v.cat}</span></span>`;}
 
 function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="#a-${a.id}">${a.img?`<div class="th">${img(a.img,a.t)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
-function vidCard(v){return `<a class="card noimg" href="#v-${v.id}"><div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
+function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="#v-${v.id}">${v.img?`<div class="th${v.imgNd?' nd':''}">${img(v.img,v.t)}</div>`:''}<div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
 
 function home(){
   const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
@@ -157,7 +157,7 @@ function home(){
   <div class="hero">
     <a class="feat" href="#a-${f.id}">${img(f.img,f.t)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
     <div class="side"><h3 class="lbl">新着</h3><ol>${side.map(x=>{
-      const href=x.k==="a"?`#a-${x.id}`:`#v-${x.id}`, src=x.k==="a"?x.img:ytThumb(x.id);
+      const href=x.k==="a"?`#a-${x.id}`:`#v-${x.id}`, src=x.img;
       return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
   <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="#japan">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
@@ -203,6 +203,7 @@ function videoPage(v){
   return `<div class="in"><div class="art">
   <div class="crumb"><a href="#home">ホーム</a> › <a href="#videos">動画</a></div>
   <h1>${v.t}</h1>${vidTags(v)} <span class="date">${fmt(v.date)} 掲載</span>
+  ${v.img?`<div class="heroimg${v.imgNd?" nd":""}">${img(v.img,v.t)}</div><p class="credit">${v.imgCaption?esc(v.imgCaption)+"。":""}${esc(v.imgCredit||"")}${v.imgSource?` ／ <a href="${esc(v.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}</p>`:""}
   
   <p class="lead">${v.note}</p>
   <div class="box"><dl><dt>チャンネル</dt><dd>${v.ch}</dd><dt>元のタイトル</dt><dd>${esc(v.orig)}</dd></dl></div>

@@ -37,21 +37,24 @@ def main() -> None:
         # 記事の主役（entities の並び順で先に来るもの）を優先するため、最初の1枚だけ使う
         chosen[r["articleId"]] = r
 
-    for a in articles:
-        a.pop("sourceOgImage", None)  # 権利未確認の元サイト画像は出力しない
-        a.pop("entities", None)
-        r = chosen.get(a["id"])
+    def attach(item):
+        item.pop("sourceOgImage", None)  # 権利未確認の元サイト画像は出力しない
+        item.pop("entities", None)
+        r = chosen.get(item["id"])
         if r:
             path = ROOT / r["file"]
             mime = mimetypes.guess_type(path.name)[0] or "image/jpeg"
-            a["img"] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
-            a["imgCredit"] = credit_line(r)
-            a["imgCaption"] = r.get("caption")
-            a["imgNd"] = bool(r.get("noDerivatives"))
-            a["imgSource"] = r.get("sourcePageUrl")
-            a["imgLicenseUrl"] = r.get("licenseUrl")
+            item["img"] = f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+            item["imgCredit"] = credit_line(r)
+            item["imgCaption"] = r.get("caption")
+            item["imgNd"] = bool(r.get("noDerivatives"))
+            item["imgSource"] = r.get("sourcePageUrl")
+            item["imgLicenseUrl"] = r.get("licenseUrl")
         else:
-            a["img"] = None
+            item["img"] = None
+
+    for item in articles + videos:
+        attach(item)
 
     data = (
         f"const EV = {json.dumps(ev, ensure_ascii=False)};\n"
@@ -62,7 +65,7 @@ def main() -> None:
     out = tpl.replace("/*__DATA__*/", data)
     (ROOT / "dist").mkdir(exist_ok=True)
     (ROOT / "dist" / "index.html").write_text(out)
-    print(f"dist/index.html を作成（記事 {len(articles)}、動画 {len(videos)}、画像つき {len(chosen)}）")
+    print(f"dist/index.html を作成（記事 {len(articles)}、動画 {len(videos)}、画像つき {sum(1 for x in articles + videos if x.get('img'))}）")
 
 
 if __name__ == "__main__":

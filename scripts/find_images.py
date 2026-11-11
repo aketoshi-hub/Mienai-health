@@ -199,7 +199,7 @@ def download(url: str, path: Path) -> None:
 
 
 def run(ids: set[str] | None, dry: bool) -> list[dict]:
-    articles = json.loads(ARTICLES.read_text())
+    articles = json.loads(ARTICLES.read_text()) + json.loads((ROOT / "data" / "videos.json").read_text())
     records = json.loads(IMAGES.read_text()) if IMAGES.exists() else []
     known = {(r["articleId"], r["sourcePageUrl"]) for r in records}
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -207,7 +207,7 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
     for a in articles:
         if ids and a["id"] not in ids:
             continue
-        print(f"■ {a['id']}  {a['t']}")
+        print(f"■ {a['id']}  {a.get('t')}")
         for i, entity in enumerate(a.get("entities", [])):
             label = f"{entity['type']}:{entity.get('name')}"
             try:

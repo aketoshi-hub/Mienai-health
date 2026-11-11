@@ -55,6 +55,16 @@
         "type": "topic",
         "name": "気功",
         "nameEn": "Qigong"
+      },
+      {
+        "type": "org",
+        "name": "アメリカ国立衛生研究所",
+        "nameEn": "National Institutes of Health",
+        "location": [
+          "United States",
+          "Bethesda",
+          "Maryland"
+        ]
       }
     ],
     "sourceOgImage": "https://files.nccih.nih.gov/new-qi-gong-tai-chi-gettyimages-1311602647-square.jpg"
@@ -118,6 +128,15 @@
         "type": "topic",
         "name": "シンギングボウル",
         "nameEn": "Singing bowl"
+      },
+      {
+        "type": "org",
+        "name": "カリフォルニア大学ロサンゼルス校",
+        "nameEn": "University of California, Los Angeles",
+        "location": [
+          "Los Angeles",
+          "California"
+        ]
       }
     ],
     "sourceOgImage": "https://www.uclahealth.org/sites/default/files/styles/landscape_16x9_030000_1200x675/public/images/6d/soundbath-blog.jpg?f=41077141&itok=OzOXDEhr"
@@ -258,6 +277,15 @@
         "type": "org",
         "name": "グローバル・ウェルネス・インスティテュート",
         "nameEn": "Global Wellness Institute"
+      },
+      {
+        "type": "org",
+        "name": "ケンブリッジ大学",
+        "nameEn": "University of Cambridge",
+        "location": [
+          "Cambridge",
+          "United Kingdom"
+        ]
       }
     ],
     "sourceOgImage": "https://globalwellnessinstitute.org/wp-content/uploads/2026/03/Mentail-Wellness-Image.jpeg"
@@ -310,6 +338,24 @@
         "location": [
           "日本",
           "Japan"
+        ]
+      },
+      {
+        "type": "place",
+        "name": "赤沢自然休養林",
+        "nameEn": "Akasawa Natural Recreation Forest",
+        "location": [
+          "上松町",
+          "Agematsu"
+        ]
+      },
+      {
+        "type": "org",
+        "name": "千葉大学",
+        "nameEn": "Chiba University",
+        "location": [
+          "千葉",
+          "Chiba"
         ]
       }
     ],
@@ -369,6 +415,24 @@
           "長野県",
           "Nagano"
         ]
+      },
+      {
+        "type": "place",
+        "name": "上松町",
+        "nameEn": "Agematsu, Nagano",
+        "location": [
+          "長野県",
+          "Nagano"
+        ]
+      },
+      {
+        "type": "place",
+        "name": "佐久市",
+        "nameEn": "Saku, Nagano",
+        "location": [
+          "長野県",
+          "Nagano"
+        ]
       }
     ],
     "sourceOgImage": "https://www.go-nagano.net/hubfs/Imported_Blog_Media/16526_ext_01_0_L.jpg"
@@ -404,6 +468,17 @@
     "lang": "英語・申込みは日本語",
     "srcDate": "2026年3月公開",
     "entities": [
+      {
+        "type": "person",
+        "name": "ティク・ナット・ハン",
+        "nameEn": "Thích Nhất Hạnh",
+        "affiliation": [
+          "Plum Village",
+          "Buddhist",
+          "monk",
+          "Zen"
+        ]
+      },
       {
         "type": "org",
         "name": "プラムヴィレッジ",
