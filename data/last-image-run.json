@@ -1,23 +1,25 @@
 {
-  "ranAt": "2026-11-11T04:04:39+00:00",
+  "ranAt": "2026-11-11T04:07:17+00:00",
   "report": [
     {
       "articleId": "qigong-nih",
       "entity": "org:国立補完統合衛生センター",
-      "result": "no-entity",
-      "reason": "一致する項目なし"
+      "wikidata": "Q3278030",
+      "result": "no-image",
+      "reason": "名称と所在地（United States）が一致"
     },
     {
       "articleId": "qigong-nih",
       "entity": "topic:気功",
       "result": "no-entity",
-      "reason": "一致する項目なし"
+      "reason": "一致する候補が複数あり（同名の可能性）: Q204368, Q966252, Q10918544, Q3412473"
     },
     {
       "articleId": "forest-therapy-64",
       "entity": "person:宮崎良文",
-      "result": "no-entity",
-      "reason": "一致する項目なし"
+      "wikidata": "Q55172659",
+      "result": "no-image",
+      "reason": "氏名と所属（千葉大学）が一致"
     },
     {
       "articleId": "forest-therapy-64",
@@ -28,14 +30,20 @@
     {
       "articleId": "nagano-forest",
       "entity": "place:赤沢自然休養林",
-      "result": "no-entity",
-      "reason": "一致する項目なし"
+      "wikidata": "Q11635773",
+      "result": "approved",
+      "license": "CC0",
+      "reason": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Akasawa_Natural_Recreational_Forest-1.jpg"
     },
     {
       "articleId": "nagano-forest",
       "entity": "place:信濃町",
-      "result": "no-entity",
-      "reason": "一致する項目なし"
+      "wikidata": "Q1349050",
+      "result": "approved",
+      "license": "CC BY-SA 3.0",
+      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
+      "page": "https://commons.wikimedia.org/wiki/File:Shinano_town_office.jpg"
     }
   ]
 }
