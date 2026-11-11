@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-11T04:07:17+00:00",
+  "ranAt": "2026-11-11T04:28:14+00:00",
   "report": [
     {
       "articleId": "qigong-nih",
@@ -15,6 +15,15 @@
       "reason": "一致する候補が複数あり（同名の可能性）: Q204368, Q966252, Q10918544, Q3412473"
     },
     {
+      "articleId": "qigong-nih",
+      "entity": "org:アメリカ国立衛生研究所",
+      "wikidata": "Q390551",
+      "result": "approved",
+      "license": "Public domain",
+      "reason": "パブリックドメイン",
+      "page": "https://commons.wikimedia.org/wiki/File:NIH_Clinical_Research_Center_aerial.jpg"
+    },
+    {
       "articleId": "forest-therapy-64",
       "entity": "person:宮崎良文",
       "wikidata": "Q55172659",
@@ -26,6 +35,24 @@
       "entity": "org:森林セラピーソサエティ",
       "result": "no-entity",
       "reason": "一致する項目なし"
+    },
+    {
+      "articleId": "forest-therapy-64",
+      "entity": "place:赤沢自然休養林",
+      "wikidata": "Q11635773",
+      "result": "approved",
+      "license": "CC0",
+      "reason": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Akasawa_Natural_Recreational_Forest-1.jpg"
+    },
+    {
+      "articleId": "forest-therapy-64",
+      "entity": "org:千葉大学",
+      "wikidata": "Q1321803",
+      "result": "approved",
+      "license": "CC BY-SA 3.0",
+      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
+      "page": "https://commons.wikimedia.org/wiki/File:Chiba_University,_Faculty_of_Engineering_1.jpg"
     },
     {
       "articleId": "nagano-forest",
@@ -44,6 +71,24 @@
       "license": "CC BY-SA 3.0",
       "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
       "page": "https://commons.wikimedia.org/wiki/File:Shinano_town_office.jpg"
+    },
+    {
+      "articleId": "nagano-forest",
+      "entity": "place:上松町",
+      "wikidata": "Q374859",
+      "result": "approved",
+      "license": "CC BY-SA 3.0",
+      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
+      "page": "https://commons.wikimedia.org/wiki/File:AgematsuTownOffice.JPG"
+    },
+    {
+      "articleId": "nagano-forest",
+      "entity": "place:佐久市",
+      "wikidata": "Q495821",
+      "result": "approved",
+      "license": "CC BY 3.0",
+      "reason": "CC BY（クレジット表示が必要）",
+      "page": "https://commons.wikimedia.org/wiki/File:Saku-City-Office.JPG"
     }
   ]
 }
