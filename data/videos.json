@@ -7,7 +7,33 @@
     "cat": "心と体",
     "orig": "Secret To Living Without Fear & Anxiety Forever! Your Mind Can Heal Itself! - Dr. Joe Dispenza",
     "t": "ジョー・ディスペンザ博士が語る、不安と恐れから抜け出す心の使い方",
-    "note": "イギリスの大人気ポッドキャスト「The Diary Of A CEO」。司会のスティーヴン・バートレット氏が、瞑想と脳の研究で知られるディスペンザ博士に話を聞いています。タイトルは強い言葉ですが、博士の考え方を知る入口として見どころの多い回です。英語。"
+    "note": "イギリスの大人気ポッドキャスト「The Diary Of A CEO」。司会のスティーヴン・バートレット氏が、瞑想と脳の研究で知られるディスペンザ博士に話を聞いています。タイトルは強い言葉ですが、博士の考え方を知る入口として見どころの多い回です。英語。",
+    "entities": [
+      {
+        "type": "person",
+        "name": "ジョー・ディスペンザ",
+        "nameEn": "Joe Dispenza",
+        "affiliation": [
+          "chiropractor",
+          "author",
+          "writer",
+          "neuroscience",
+          "United States"
+        ]
+      },
+      {
+        "type": "person",
+        "name": "スティーヴン・バートレット",
+        "nameEn": "Steven Bartlett",
+        "affiliation": [
+          "entrepreneur",
+          "businessman",
+          "podcaster",
+          "Dragons' Den",
+          "Social Chain"
+        ]
+      }
+    ]
   },
   {
     "id": "_vX-_fq-c50",
@@ -17,7 +43,21 @@
     "cat": "呼吸",
     "orig": "Diary of a CEO podcast with Wim Hof",
     "t": "「アイスマン」ヴィム・ホフが語る、寒さと呼吸に出会うまで",
-    "note": "冷水と呼吸法で世界的に知られるヴィム・ホフ氏の回。若い頃の話から、寒さに惹かれた理由、自分のメソッドを見つけるまでが語られます。英語。"
+    "note": "冷水と呼吸法で世界的に知られるヴィム・ホフ氏の回。若い頃の話から、寒さに惹かれた理由、自分のメソッドを見つけるまでが語られます。英語。",
+    "entities": [
+      {
+        "type": "person",
+        "name": "ヴィム・ホフ",
+        "nameEn": "Wim Hof",
+        "affiliation": [
+          "Dutch",
+          "Netherlands",
+          "extreme athlete",
+          "athlete",
+          "motivational speaker"
+        ]
+      }
+    ]
   },
   {
     "id": "GLgKkG44MGo",
@@ -27,7 +67,29 @@
     "cat": "呼吸",
     "orig": "Breathing for Mental & Physical Health & Performance | Dr. Jack Feldman",
     "t": "呼吸の神経科学者と語る「呼吸で心と体はどう変わるか」",
-    "note": "スタンフォード大学の神経科学者アンドリュー・ヒューバーマン氏のポッドキャスト。呼吸を生み出す脳の仕組みを研究するジャック・フェルドマン博士がゲストです。気功や呼吸法を研究の目線で見たい人に。英語。"
+    "note": "スタンフォード大学の神経科学者アンドリュー・ヒューバーマン氏のポッドキャスト。呼吸を生み出す脳の仕組みを研究するジャック・フェルドマン博士がゲストです。気功や呼吸法を研究の目線で見たい人に。英語。",
+    "entities": [
+      {
+        "type": "person",
+        "name": "アンドリュー・ヒューバーマン",
+        "nameEn": "Andrew Huberman",
+        "affiliation": [
+          "Stanford",
+          "neuroscientist",
+          "Huberman Lab"
+        ]
+      },
+      {
+        "type": "person",
+        "name": "ジャック・フェルドマン",
+        "nameEn": "Jack L. Feldman",
+        "affiliation": [
+          "UCLA",
+          "University of California, Los Angeles",
+          "neuroscientist"
+        ]
+      }
+    ]
   },
   {
     "id": "oNGyNsIRCzU",
@@ -37,7 +99,27 @@
     "cat": "森林浴",
     "orig": "森林浴の持つ癒しのパワーを科学的に証明した、千葉大学の宮崎良文さんがゲスト！FEEL GOOD TV Vol.15",
     "t": "森林浴研究の第一人者、千葉大学の宮崎良文さんが登場",
-    "note": "森林セラピー基地の記事にも名前が出てくる宮崎良文さん本人の話が聞けます。研究の現場の空気が伝わる回です。"
+    "note": "森林セラピー基地の記事にも名前が出てくる宮崎良文さん本人の話が聞けます。研究の現場の空気が伝わる回です。",
+    "entities": [
+      {
+        "type": "person",
+        "name": "宮崎良文",
+        "nameEn": "Yoshifumi Miyazaki",
+        "affiliation": [
+          "千葉大学",
+          "Chiba University"
+        ]
+      },
+      {
+        "type": "place",
+        "name": "赤沢自然休養林",
+        "nameEn": "Akasawa Natural Recreation Forest",
+        "location": [
+          "上松町",
+          "Agematsu"
+        ]
+      }
+    ]
   },
   {
     "id": "A8AbMtQL_G0",
@@ -47,7 +129,14 @@
     "cat": "気功",
     "orig": "練功１８法　前段　【健康気功体操】　解説誘導　竹内太極拳　竹内健二",
     "t": "見ながら一緒にできる健康気功体操「練功十八法」",
-    "note": "解説と誘導つきなので、画面の前でそのまま一緒に体を動かせます。気功を体で知る最初の一本に。"
+    "note": "解説と誘導つきなので、画面の前でそのまま一緒に体を動かせます。気功を体で知る最初の一本に。",
+    "entities": [
+      {
+        "type": "topic",
+        "name": "練功十八法",
+        "nameEn": "Lian Gong Shi Ba Fa"
+      }
+    ]
   },
   {
     "id": "owrejS3QhBY",
@@ -57,7 +146,18 @@
     "cat": "森林浴",
     "orig": "森林浴のすすめ − BOTANISTと探る自然の力 −【FOR A SUSTAINABLE FUTURE】",
     "t": "ボタニストと探る、森林浴と自然の力",
-    "note": "植物由来のヘアケアブランドが森林浴をテーマにつくった映像。映像がきれいで、森に行けない日にも見たくなります。"
+    "note": "植物由来のヘアケアブランドが森林浴をテーマにつくった映像。映像がきれいで、森に行けない日にも見たくなります。",
+    "entities": [
+      {
+        "type": "place",
+        "name": "赤沢自然休養林",
+        "nameEn": "Akasawa Natural Recreation Forest",
+        "location": [
+          "上松町",
+          "Agematsu"
+        ]
+      }
+    ]
   },
   {
     "id": "N8CpSLRpcHY",
@@ -67,7 +167,8 @@
     "cat": "気功",
     "orig": "800km離れても届く!? 遠隔気功のカラクリと“縁起”の手触りがわかる動画@現代気功師かとう",
     "t": "800km離れても届く？ 遠隔気功を気功師自身が解説",
-    "note": "認知科学の言葉で気功を語る気功師の動画。遠隔気功という一番「見えない」テーマを、本人がどう説明しているかが面白いところです。"
+    "note": "認知科学の言葉で気功を語る気功師の動画。遠隔気功という一番「見えない」テーマを、本人がどう説明しているかが面白いところです。",
+    "entities": []
   },
   {
     "id": "3IZHY-BeX4A",
@@ -77,6 +178,18 @@
     "cat": "周波数",
     "orig": "奇跡の周波数!? ソルフェジオ周波数編#1【angelaチャンネル ドーガdeどーだ!!】",
     "t": "ミュージシャンが話題の「ソルフェジオ周波数」を試してみた",
-    "note": "音楽ユニットangelaが、ソルフェジオ周波数を音楽家の耳で確かめていく企画。肩の力を抜いて楽しめる一本です。"
+    "note": "音楽ユニットangelaが、ソルフェジオ周波数を音楽家の耳で確かめていく企画。肩の力を抜いて楽しめる一本です。",
+    "entities": [
+      {
+        "type": "org",
+        "name": "angela",
+        "nameEn": "angela (band)",
+        "location": [
+          "日本",
+          "Japan",
+          "岡山"
+        ]
+      }
+    ]
   }
 ]
