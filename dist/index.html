@@ -1,0 +1,242 @@
+
+<meta name="referrer" content="no-referrer">
+<title>ミエナイ健康アーカイブ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#18232B; --muted:#5B6970; --line:#D8DFE0;
+  --accent:#23715F; --accent-soft:#DCEDE7;
+  --jp:#B4232F; --jp-soft:#FBE5E6; --intl:#1F5FA8; --intl-soft:#E1ECF8; --yt:#C4302B;
+  --new:#C2410C;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#10171B; --surface:#172127; --ink:#E4ECEE; --muted:#97A7AD; --line:#2A3740;
+  --accent:#6CC3A8; --accent-soft:#1D3530; --jp:#F2727C; --jp-soft:#3A1E21; --intl:#7DB2EE; --intl-soft:#1A2B40; --yt:#FF6B63; --new:#FB8F5A;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.8}
+a{color:inherit}
+img{max-width:100%;display:block}
+.in{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-block:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.04em;text-decoration:none;line-height:1.2}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+nav.g{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.g a{text-decoration:none;font-size:14px;font-weight:500;padding:6px 12px;border-radius:6px}
+nav.g a:hover,nav.g a.on{background:var(--accent-soft);color:var(--accent)}
+.notice{background:var(--accent-soft);color:var(--accent);font-size:12px;padding-block:6px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-block:28px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.feat{position:relative;border-radius:12px;overflow:hidden;text-decoration:none;background:var(--ink);min-height:320px;display:flex;align-items:flex-end}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.feat .cap{position:relative;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;width:100%}
+.feat h2{font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.4;margin:8px 0 4px;text-wrap:balance}
+.feat p{margin:0;font-size:14px;opacity:.9}
+.side h3.lbl{margin:0 0 8px}
+.side ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mini{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;text-decoration:none;align-items:start}
+.mini .th{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--line)}
+.mini .th img{width:100%;height:100%;object-fit:cover}
+.mini h4{margin:2px 0 0;font-size:14px;line-height:1.5}
+.mini.noimg{grid-template-columns:minmax(0,1fr)}
+/* sections */
+section.blk{padding-block:24px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-family:var(--display);font-size:24px;margin:0;display:flex;align-items:center;gap:10px}
+.sh p{margin:0;font-size:13px;color:var(--muted)}
+.sh a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
+.lbl{font-family:var(--display);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card .th{aspect-ratio:16/9;overflow:hidden;background:var(--line);position:relative}
+.card .th img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .th img{transform:scale(1.03)}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:16px;line-height:1.55;text-wrap:balance}
+.card p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .src{margin-top:auto;font-size:12px;color:var(--muted)}
+.card.noimg .b{padding-top:20px;border-top:4px solid var(--accent)}
+.card.noimg h3{font-family:var(--display);font-size:19px}
+.play{position:absolute;left:50%;top:50%;width:56px;height:40px;margin:-20px 0 0 -28px;border-radius:10px;background:var(--yt);opacity:.92}
+.play::after{content:"";position:absolute;left:23px;top:12px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:1px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.new{background:var(--new);color:#fff}
+.tag.jp{background:var(--jp-soft);color:var(--jp)}
+.tag.intl{background:var(--intl-soft);color:var(--intl)}
+.tag.yt{background:var(--yt);color:#fff}
+.tag.ev{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.feat .tag.ev{color:#fff;border-color:rgba(255,255,255,.5)}
+.date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.feat .date{color:#eee}
+.subh{font-family:var(--display);font-size:17px;margin:22px 0 12px;display:flex;align-items:center;gap:8px}
+/* list page */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{font:inherit;font-size:13px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* article */
+.art{max-width:720px;margin:0 auto;padding-block:28px 40px}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb a{text-decoration:none}
+.art h1{font-family:var(--display);font-size:clamp(26px,4vw,36px);line-height:1.45;margin:12px 0 10px;text-wrap:balance}
+.art .heroimg{margin:20px 0 6px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--line)}
+.art .heroimg img{width:100%;height:100%;object-fit:cover}
+.art .heroimg.nd img,.card .th.nd img{object-fit:contain}
+.art .credit{font-size:11px;color:var(--muted);margin:0 0 20px}
+.art .lead{font-size:17px;font-weight:500;line-height:1.9;margin:20px 0}
+.art h2{font-family:var(--display);font-size:21px;margin:32px 0 8px;padding-left:12px;border-left:4px solid var(--accent)}
+.art ul{padding-left:1.2em}
+.art li{margin:4px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px}
+.box dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+.box dt{color:var(--muted)} .box dd{margin:0;overflow-wrap:anywhere}
+.btn{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:11px 22px;border-radius:999px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:700}
+.btn.yt{background:var(--yt);color:#fff}
+.say{background:var(--surface);border-left:4px solid var(--intl);padding:12px 16px;margin:18px 0;font-size:14px;border-radius:0 8px 8px 0}
+.say b{color:var(--intl)}
+footer{background:var(--ink);color:var(--bg);margin-top:40px;padding-block:28px;font-size:13px}
+footer p{margin:6px 0;opacity:.85;max-width:720px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="in">
+  <a class="logo" href="#home">ミエナイ健康アーカイブ<small>気功・波動・周波数・ウェルネスを世界から（仮称）</small></a>
+  <nav class="g" id="nav">
+    <a href="#home" data-r="home">ホーム</a>
+    <a href="#japan" data-r="japan">日本の記事</a>
+    <a href="#world" data-r="world">海外の記事</a>
+    <a href="#videos" data-r="videos">動画</a>
+    <a href="#about" data-r="about">このサイトについて</a>
+  </nav>
+</div></header>
+<div class="notice"><div class="in">試作版です。画像は、ライセンスを確認できたものだけを、クレジットつきで載せています。</div></div>
+<main id="view"></main>
+<footer><div class="in">
+  <p><b>ミエナイ健康アーカイブ（仮称）</b></p>
+  <p>まだ科学で評価が定まっていない方法や器具も含めて、世界の情報を紹介するサイトです。紹介は効果を約束するものではありません。体のことで気になる症状があるときは、医療機関に相談してください。</p>
+  <p>画像は Wikimedia Commons などから、ライセンスを1枚ずつ確認して掲載しています。クレジットは各記事ページに表示しています。</p>
+</div></footer>
+
+<script>
+const TODAY = new Date();
+const EV = {"public": "公的機関の解説", "review": "研究のまとめあり", "small": "小規模な研究あり", "theory": "仮説の段階", "trend": "業界の予測", "report": "取材・レポート", "exp": "体験・実演"};
+const ARTICLES = [{"id": "qigong-nih", "region": "intl", "cat": "気功・呼吸", "ev": "public", "date": "2026-11-10", "t": "アメリカの国立研究機関は「気功」をここまで調べている", "lead": "アメリカ国立衛生研究所（NIH）の一部門、NCCIH（国立補完統合衛生センター）が、気功について一般向けの解説ページを公開しています。どんな研究があって、何がまだ分かっていないのか。英語のページを日本語でまとめました。", "sections": [{"h": "気功とは", "p": ["NCCIHは気功を、数千年前の中国で伝統医学の一部として生まれた実践と説明しています。ゆっくりした呼吸、やわらかい動き、心の整え方の3つを組み合わせるものです。"]}, {"h": "研究で見えてきたこと", "list": ["線維筋痛症：4件の研究（201人）をまとめた2017年のレビューでは、1日30〜40分を6〜8週間続けたグループで、一貫して良い変化が見られ、4〜6か月後にも続いていたとされています。ただしNCCIHは、研究の数が少なく規模も小さい「初期の研究」だと書いています。", "パーキンソン病：7件の研究（325人）をまとめた2020年のレビューでは、バランスの改善が示され、ほかの運動より大きかったとされています。", "軽い認知機能の低下：13件の研究（893人）をまとめた2020年のレビューでは改善が示されました。ただし追跡調査をした研究がなく、長い目で見た効果はまだ予測しにくいとされています。", "腰や首の痛み：良い結果のレビューもある一方で、2020年のレビュー（5件・576人）では結果が食い違っていて、NCCIHは「相反する」と表現しています。"]}, {"h": "安全面について", "p": ["NCCIHは、気功は安全な活動に見えるとし、報告されている副作用は少ないとしています。妊娠中の安全性については研究がないため、始める前に医療者に相談するよう勧めています。", "もう一つ面白いのは、アメリカには気功指導者の国の資格基準がない、とはっきり書かれていることです。日本でも先生選びは自分の目が頼りになります。"]}, {"h": "編集部メモ", "p": ["国の研究機関が気功を「効く・効かない」で切らずに、研究の数と規模まで書いているのがこのページの価値です。同じ6〜8週間でも、合う人もいれば、ほとんど変化を感じない人もいる。研究の数字は、その幅をふくんだ平均だと思って読むのがいいと思います。"]}], "src": "https://www.nccih.nih.gov/health/qigong-what-you-need-to-know", "srcName": "NCCIH（米国国立補完統合衛生センター）", "lang": "英語", "srcDate": "2022年2月更新", "img": null}, {"id": "uclahealth-sound", "region": "intl", "cat": "音・周波数", "ev": "small", "date": "2026-11-09", "t": "大学病院が解説する「サウンドセラピー」の今", "lead": "カリフォルニア大学ロサンゼルス校の医療機関、UCLA Healthが2025年10月に公開した記事です。サウンドバス、バイノーラルビート、体に振動を伝える方法の3つについて、研究の現在地がまとめられています。", "sections": [{"h": "サウンドセラピーの3つの種類", "list": ["バイノーラルビート：左右の耳に少し違う周波数の音を流す方法", "サウンドバス：シンギングボウルやチャイムの音に浸る方法", "バイブロアコースティック：音の振動を全身に伝える方法"], "p": ["音楽療法との違いは、歌詞がないこと。声やチャンティング（唱える声）は入ることがあります。"]}, {"h": "研究で見えてきたこと", "list": ["サウンドバス：62人を対象にした研究では、1回のセッションのあと、多くの人が緊張・怒り・疲れ・落ち込みが減ったと答えました。ただ、その変化がどれくらい続くかのデータはないそうです。", "バイノーラルビート：20件以上の研究のまとめでは、作業の前や最中に聴くと、記憶や注意に役立つ可能性が示されています。周波数や聴く長さ、タイミングで結果が変わる可能性もあるとのことです。", "全身の振動：線維筋痛症の人が12週間続けたところ、すぐに改善が見られたものの、3か月後には残っていなかったと紹介されています。"]}, {"h": "病院の立場からの注意", "p": ["記事では、研究は「まだ結論は出ていないが増えている」段階で、初期の研究は小規模なものが多いとしています。不整脈、てんかん、体内に医療機器がある人は、始める前に医師に相談するよう書かれています。また、根拠のある治療の代わりにするものではないとも明記されています。"]}, {"h": "編集部メモ", "p": ["サウンドバスで深く緩む人もいれば、何も感じない人もいます。音の感じ方は、耳の良し悪しより、その日の体と心の状態で大きく変わるものです。"]}], "src": "https://www.uclahealth.org/news/article/what-sound-therapy-and-could-it-benefit-your-health", "srcName": "UCLA Health", "lang": "英語", "srcDate": "2025年10月6日", "img": null}, {"id": "gws-2026", "region": "intl", "cat": "トレンド", "ev": "trend", "date": "2026-11-07", "t": "世界のウェルネス業界が予測する2026年の10のトレンド", "lead": "ウェルネス業界の国際会議「Global Wellness Summit」が、2026年1月27日にトレンド予測を発表しました。150ページを超えるレポートのうち、公式ページで紹介されている内容を日本語でまとめます。", "sections": [{"h": "注目のテーマ", "list": ["神経系のウェルネス：慢性的な「戦うか逃げるか」の緊張状態で暮らす人が多いという問題意識から、神経系を落ち着かせる方法に注目が集まっています。", "マイクロプラスチック：年間およそ1億3000万トンのプラスチックが環境に出ているという推計を紹介し、体への影響の研究が始まっていると書かれています。", "女性の長寿：女性の健康寿命に目を向ける研究や事業が広がると予測しています。", "長寿のための住まい：多くはまだ計画中か開発の初期段階で、主に高級帯だとしています。", "「備えること」もウェルネス：ジムが災害時の避難所を兼ねる、といった未来予測もあります。"]}, {"h": "読み方のコツ", "p": ["このレポートは業界の予測で、研究結果ではありません。それでも、世界のスパやリトリート、施設の関係者が次に何を仕掛けるかを知るには一番の資料です。気功や呼吸法が「神経系を整える」という言葉で語られ直している流れは、日本の発信にもそのまま使えます。"]}], "src": "https://www.globalwellnesssummit.com/2026trends/", "srcName": "Global Wellness Summit", "lang": "英語", "srcDate": "2026年1月27日発表", "img": null}, {"id": "heartmath-coherence", "region": "intl", "cat": "波動・エネルギー", "ev": "theory", "date": "2026-11-04", "t": "心臓のリズムは人と人のあいだでそろうのか。HeartMath研究所の仮説", "lead": "アメリカのHeartMath研究所のロリン・マクラティ氏が2017年に学術誌「Frontiers in Public Health」に発表した論文です。心拍のリズムがそろう「コヒーレンス」と、グループの中で人の心拍が同調する可能性について、これまでの研究と3つの仮説をまとめています。", "sections": [{"h": "コヒーレンスとは", "p": ["心臓の拍動の間隔は細かくゆらいでいます。このゆらぎが、およそ0.1ヘルツ（10秒に1回くらい）のなめらかな波になってそろった状態を、HeartMathは「コヒーレンス」と呼び、数値で測る方法を示しています。"]}, {"h": "論文が立てた3つの仮説", "list": ["グループ全体のコヒーレンスを画面などで見せると、グループのコヒーレンスと心拍の同調が高まる", "コヒーレンスの練習をすると、人に協力的な行動が増える", "心臓がつくる磁場が、人と人のつながりの仕組みの一つかもしれない（論文自身が「私たちの仮説」と書いています）"]}, {"h": "紹介されている研究", "list": ["母親と赤ちゃん：赤ちゃんは1秒以内に母親の心拍リズムに合わせていき、声と感情が同時に合ったときに最も同調したとされています。", "教室：12人の学生を11日間調べた研究で、脳波のそろい方と授業への集中に関連が見られたと紹介されています。"]}, {"h": "読むときに知っておきたいこと", "p": ["この論文は新しい実験ではなく「仮説と理論」の論文です。また、著者の所属するHeartMath研究所が研究費を出し、関連する製品やトレーニングを販売していることも論文内で開示されています。波動という言葉が、心拍という測れるものにどう置きかえられているかを見る資料として、とても面白い一本です。"]}], "src": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2017.00267/full", "srcName": "Frontiers in Public Health（HeartMath研究所）", "lang": "英語", "srcDate": "2017年10月12日", "img": null}, {"id": "gwi-mental-2026", "region": "intl", "cat": "取り組み", "ev": "trend", "date": "2026-10-30", "t": "脳は9歳・32歳・66歳・83歳で変わる？ 心のウェルネス5つの潮流", "lead": "非営利の研究団体Global Wellness Instituteが、2026年3月に「メンタルウェルネスの5つのトレンド」を発表しました。", "sections": [{"h": "5つのトレンド", "list": ["一生を通じた脳の健康：英ケンブリッジ大学の2025年の研究（約4000件の脳画像）を紹介。脳の構造はおよそ9歳、32歳、66歳、83歳で大きく切り替わり、5つの時期に分かれるとしています。", "腸と脳のつながり：腸内細菌がつくる物質が、ストレスや気分に関わる可能性に注目しています。", "マイクロプラスチック：見出しでは「リスクは確立」と強く書かれている一方、本文では「可能性を示す研究」という書き方になっています。", "人とつながる心：孤独を、人と関わる力が育っていないサインとしてとらえ直しています。", "神経を整える空間：心拍変動を測って、休む空間を一人ひとりに合わせる取り組みが紹介されています。"]}, {"h": "編集部メモ", "p": ["3つ目のマイクロプラスチックのように、見出しと本文で言い切りの強さが違うことがあります。海外のトレンド記事は、見出しより本文を読むと温度感がつかめます。"]}], "src": "https://globalwellnessinstitute.org/global-wellness-institute-blog/2026/03/30/mental-wellness-initiative-trends-for-2026/", "srcName": "Global Wellness Institute", "lang": "英語", "srcDate": "2026年3月30日", "img": null}, {"id": "forest-therapy-64", "region": "jp", "cat": "施設・場所", "ev": "report", "date": "2026-11-08", "t": "全国64カ所の「森林セラピー基地」は、どうやって生まれたのか", "lead": "NPO法人森林セラピーソサエティの理事長へのインタビュー記事です。森林浴を研究で裏づけ、地域の取り組みにしてきた経緯が語られています。", "sections": [{"h": "記事のポイント", "list": ["千葉大学の宮崎良文氏を中心とする研究者が、森林浴の科学的な裏づけを進めてきた", "比較試験では、唾液中のストレスホルモン（コルチゾール）が都市部より森林で低かった", "心拍のゆらぎの測定では、森で交感神経の働きが抑えられ、副交感神経の働きが高まった", "2泊3日の森林浴で、免疫に関わるNK細胞の活性が高まったという結果も紹介されている", "森林セラピストは1000人を超え、2015年からは通信教育で資格が取れる", "対象は健康な人と「未病」の人で、医師の指導なしに医療行為はしない"]}, {"h": "編集部メモ", "p": ["研究をしっかり積み上げながら、理事長自身が「学問としてはまだ確立していない」と話しているのが印象的です。2019年の記事ですが、森林セラピーの成り立ちを知るには今も一番分かりやすい資料です。森の空気で深く緩む人もいれば、虫や湿気が気になって落ち着かない人もいる。自分に合う森を探すのも楽しみの一つです。"]}], "src": "https://www.data-max.co.jp/article/29823", "srcName": "NetIB-News（データ・マックス）", "lang": "日本語", "srcDate": "2019年6月11日", "img": null}, {"id": "nagano-forest", "region": "jp", "cat": "施設・場所", "ev": "report", "date": "2026-11-05", "t": "森林セラピー基地が10カ所。長野県は「森で整う」の本場", "lead": "長野県公式観光サイト「Go! NAGANO」が、県内の森林セラピー基地を紹介しています。全国64カ所のうち、長野県には10の市町村に基地があります。", "sections": [{"h": "長野県の森林セラピー基地", "p": ["佐久市、飯山市、木島平村、山ノ内町、小谷村、信濃町、上松町、南箕輪村、阿智村、松川町の10市町村です。"]}, {"h": "注目のスポット", "list": ["信濃町：2006年、制度が始まった年に第1号の一つとして認定。町が認定する「森林メディカルトレーナー」が約20人活動しています。", "上松町の赤沢自然休養林：国内で初めて森林浴の大会が開かれた場所として紹介されています。", "佐久市：「平尾の森」と「春日の森」が紹介されています。"]}, {"h": "体験できること", "p": ["お腹に意識を置く「丹田式呼吸法」、小川に足をひたす水の体験、森の中で15分ほど静かに休む時間などが紹介されています。気功の呼吸と森林浴が、一つのプログラムの中で出会っているのが面白いところです。"]}], "src": "https://www.go-nagano.net/hot-springs-and-relaxation/id16526", "srcName": "Go! NAGANO 長野県公式観光サイト", "lang": "日本語", "srcDate": "2023年11月12日更新", "img": null}, {"id": "plum-village-japan", "region": "jp", "cat": "取り組み", "ev": "report", "date": "2026-10-25", "t": "マインドフルネスの僧侶11人が日本を巡った18日間", "lead": "ティク・ナット・ハン師が開いたマインドフルネスの共同体「プラムヴィレッジ」が、2026年4月23日から5月10日まで日本ツアーを行いました。", "sections": [{"h": "ツアーの内容", "list": ["世界4カ所の拠点から11人の僧侶が来日", "広島での平和ウォークから始まり、埼玉、豊田、名古屋、鎌倉、東京、山梨（富士山のふもと）を巡った", "名古屋大学では「AIとマインドフルネス」がテーマ", "鎌倉の建長寺、山梨での5日間の家族向けリトリート、教育者向けのプログラムも", "教えは英語で行われ、日本語の通訳つき"]}, {"h": "編集部メモ", "p": ["お寺や大学、家族向けと、場所も相手も幅広いのが特徴です。次回の来日情報が出たら、このサイトでも取り上げます。"]}], "src": "https://plumvillage.org/event/tour/plum-village-japan-teaching-tour-2026", "srcName": "Plum Village（公式サイト）", "lang": "英語・申込みは日本語", "srcDate": "2026年3月公開", "img": null}, {"id": "qigong-double-blind-1993", "region": "jp", "cat": "気功・呼吸", "ev": "small", "date": "2026-10-18", "t": "1993年、日本の研究チームは外気功を「二重盲検」で測っていた", "lead": "人体科学会の学会誌「人体科学」に載った、小林啓介氏・板垣美子氏の報告です。気を送る人と受ける人を、電気を遮る部屋で分けて、体の反応を同時に測りました。", "sections": [{"h": "何を測ったか", "list": ["手足などの末梢の血流量", "経絡の働き", "ツボ（CV5）の皮膚表面の電位"]}, {"h": "報告された結果", "p": ["送り手と受け手の血流量の変化が同期して見られ、電気を遮るシールドがあっても経絡の働きに同期した変化が見られたと報告されています。研究チームは、外気功は暗示が中心の催眠とは違い、電場は伝わり方に関わっていない、と結論づけています。"]}, {"h": "読むときに知っておきたいこと", "p": ["公開されているのは英文の要約だけで、何人を測ったかなどの詳しい条件は分かりません。30年以上前に、日本の研究者がここまで本気で気を測ろうとしていた。その事実だけでも知っておく価値があります。"]}], "src": "https://www.jstage.jst.go.jp/article/jmbs/2/1/2_KJ00005469267/_article/-char/ja", "srcName": "J-STAGE（人体科学 2巻1号）", "lang": "日本語・英文要約", "srcDate": "1993年", "img": null}];
+const VIDEOS = [{"id": "G4hkYDjPSFs", "region": "intl", "date": "2026-11-09", "ch": "The Diary Of A CEO", "cat": "心と体", "orig": "Secret To Living Without Fear & Anxiety Forever! Your Mind Can Heal Itself! - Dr. Joe Dispenza", "t": "ジョー・ディスペンザ博士が語る、不安と恐れから抜け出す心の使い方", "note": "イギリスの大人気ポッドキャスト「The Diary Of A CEO」。司会のスティーヴン・バートレット氏が、瞑想と脳の研究で知られるディスペンザ博士に話を聞いています。タイトルは強い言葉ですが、博士の考え方を知る入口として見どころの多い回です。英語。"}, {"id": "_vX-_fq-c50", "region": "intl", "date": "2026-11-06", "ch": "The Diary Of A CEO", "cat": "呼吸", "orig": "Diary of a CEO podcast with Wim Hof", "t": "「アイスマン」ヴィム・ホフが語る、寒さと呼吸に出会うまで", "note": "冷水と呼吸法で世界的に知られるヴィム・ホフ氏の回。若い頃の話から、寒さに惹かれた理由、自分のメソッドを見つけるまでが語られます。英語。"}, {"id": "GLgKkG44MGo", "region": "intl", "date": "2026-10-28", "ch": "Andrew Huberman", "cat": "呼吸", "orig": "Breathing for Mental & Physical Health & Performance | Dr. Jack Feldman", "t": "呼吸の神経科学者と語る「呼吸で心と体はどう変わるか」", "note": "スタンフォード大学の神経科学者アンドリュー・ヒューバーマン氏のポッドキャスト。呼吸を生み出す脳の仕組みを研究するジャック・フェルドマン博士がゲストです。気功や呼吸法を研究の目線で見たい人に。英語。"}, {"id": "oNGyNsIRCzU", "region": "jp", "date": "2026-11-10", "ch": "KEEN（キーン）", "cat": "森林浴", "orig": "森林浴の持つ癒しのパワーを科学的に証明した、千葉大学の宮崎良文さんがゲスト！FEEL GOOD TV Vol.15", "t": "森林浴研究の第一人者、千葉大学の宮崎良文さんが登場", "note": "森林セラピー基地の記事にも名前が出てくる宮崎良文さん本人の話が聞けます。研究の現場の空気が伝わる回です。"}, {"id": "A8AbMtQL_G0", "region": "jp", "date": "2026-11-03", "ch": "竹内太極拳 taichichuan", "cat": "気功", "orig": "練功１８法　前段　【健康気功体操】　解説誘導　竹内太極拳　竹内健二", "t": "見ながら一緒にできる健康気功体操「練功十八法」", "note": "解説と誘導つきなので、画面の前でそのまま一緒に体を動かせます。気功を体で知る最初の一本に。"}, {"id": "owrejS3QhBY", "region": "jp", "date": "2026-10-27", "ch": "BOTANIST（ボタニスト）", "cat": "森林浴", "orig": "森林浴のすすめ − BOTANISTと探る自然の力 −【FOR A SUSTAINABLE FUTURE】", "t": "ボタニストと探る、森林浴と自然の力", "note": "植物由来のヘアケアブランドが森林浴をテーマにつくった映像。映像がきれいで、森に行けない日にも見たくなります。"}, {"id": "N8CpSLRpcHY", "region": "jp", "date": "2026-10-20", "ch": "現代気功師かとう", "cat": "気功", "orig": "800km離れても届く!? 遠隔気功のカラクリと“縁起”の手触りがわかる動画@現代気功師かとう", "t": "800km離れても届く？ 遠隔気功を気功師自身が解説", "note": "認知科学の言葉で気功を語る気功師の動画。遠隔気功という一番「見えない」テーマを、本人がどう説明しているかが面白いところです。"}, {"id": "3IZHY-BeX4A", "region": "jp", "date": "2026-10-14", "ch": "angela Official Channel", "cat": "周波数", "orig": "奇跡の周波数!? ソルフェジオ周波数編#1【angelaチャンネル ドーガdeどーだ!!】", "t": "ミュージシャンが話題の「ソルフェジオ周波数」を試してみた", "note": "音楽ユニットangelaが、ソルフェジオ周波数を音楽家の耳で確かめていく企画。肩の力を抜いて楽しめる一本です。"}];
+
+/* ===== 表示 ===== */
+const isNew = d => (TODAY - new Date(d)) / 864e5 <= 3;
+const fmt = d => d.replace(/-/g,".");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ytThumb = id => null;
+const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
+const regionTag = r => r==="jp" ? '<span class="tag jp">日本</span>' : '<span class="tag intl">海外・日本語まとめ</span>';
+const img = (src,alt="") => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="noImg(this)">` : "";
+window.noImg = el => { const card = el.closest(".card,.mini"); const par = el.parentElement; if(par.classList.contains("th")) par.remove(); else el.remove(); if(card) card.classList.add("noimg"); };
+
+function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
+function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}<span class="tag">${v.cat}</span></span>`;}
+
+function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="#a-${a.id}">${a.img?`<div class="th">${img(a.img,a.t)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
+function vidCard(v){return `<a class="card noimg" href="#v-${v.id}"><div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
+
+function home(){
+  const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
+  const f=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date))[0];
+  const side=all.filter(x=>x.id!==f.id).slice(0,4);
+  const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
+  return `<div class="in">
+  <div class="hero">
+    <a class="feat" href="#a-${f.id}">${img(f.img,f.t)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
+    <div class="side"><h3 class="lbl">新着</h3><ol>${side.map(x=>{
+      const href=x.k==="a"?`#a-${x.id}`:`#v-${x.id}`, src=x.k==="a"?x.img:ytThumb(x.id);
+      return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
+  </div>
+  <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="#japan">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
+  <section class="blk"><div class="sh"><h2>海外の記事 <span class="tag intl">日本語でまとめ</span></h2><a href="#world">すべて見る →</a></div><div class="grid">${intl.map(artCard).join("")}</div></section>
+  <section class="blk"><div class="sh"><h2>注目の動画</h2><a href="#videos">すべて見る →</a></div>
+    <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャストから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").slice(0,3).map(vidCard).join("")}</div>
+    <h3 class="subh"><span class="tag jp">日本</span>日本のYouTubeから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").slice(0,3).map(vidCard).join("")}</div>
+  </section></div>`;
+}
+let catFilter="すべて";
+function listPage(region){
+  const items=ARTICLES.filter(a=>a.region===region);
+  const cats=["すべて",...new Set(items.map(a=>a.cat))];
+  const shown=items.filter(a=>catFilter==="すべて"||a.cat===catFilter);
+  const title=region==="jp"?"日本の記事":"海外の記事";
+  const desc=region==="jp"?"日本の研究・施設・取り組みを紹介します。":"海外の情報を、英語を読まなくても分かるように日本語の記事にまとめています。元の記事へのリンクも付けています。";
+  return `<div class="in"><section class="blk"><div class="sh"><h2>${title} ${regionTag(region)}</h2><p>${desc}</p></div>
+  <div class="chips">${cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===catFilter}">${c}</button>`).join("")}</div>
+  <div class="grid">${shown.map(artCard).join("")}</div></section></div>`;
+}
+function videosPage(){
+  return `<div class="in"><section class="blk"><div class="sh"><h2>動画</h2><p>世界と日本のYouTubeから、見て楽しめるものを選んでいます。</p></div>
+  <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャスト・研究者</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").map(vidCard).join("")}</div>
+  <h3 class="subh"><span class="tag jp">日本</span>日本のYouTube</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").map(vidCard).join("")}</div></section></div>`;
+}
+function articlePage(a){
+  const rel=ARTICLES.filter(x=>x.region===a.region&&x.id!==a.id).slice(0,3);
+  return `<div class="in"><div class="art">
+  <div class="crumb"><a href="#home">ホーム</a> › <a href="#${a.region==="jp"?"japan":"world"}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
+  <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載</span>
+  ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}</p>`:''}
+  ${a.region==="intl"?`<div class="say"><b>海外の記事を日本語でまとめました。</b> 元の記事は${a.lang}です。正確な内容は元の記事で確認してください。</div>`:''}
+  <p class="lead">${a.lead}</p>
+  ${a.sections.map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}
+  <h2>情報源</h2>
+  <div class="box"><dl><dt>発信元</dt><dd>${a.srcName}</dd><dt>元の言語</dt><dd>${a.lang}</dd><dt>元の掲載</dt><dd>${a.srcDate}</dd><dt>研究の段階</dt><dd>${EV[a.ev]}</dd></dl></div>
+  <a class="btn" href="${esc(a.src)}" target="_blank" rel="noopener">元の記事を読む ↗</a>
+  ${rel.length?`<section class="blk"><div class="sh"><h2>関連する記事</h2></div><div class="grid">${rel.map(artCard).join("")}</div></section>`:''}
+  </div></div>`;
+}
+function videoPage(v){
+  const rel=VIDEOS.filter(x=>x.region===v.region&&x.id!==v.id).slice(0,3);
+  return `<div class="in"><div class="art">
+  <div class="crumb"><a href="#home">ホーム</a> › <a href="#videos">動画</a></div>
+  <h1>${v.t}</h1>${vidTags(v)} <span class="date">${fmt(v.date)} 掲載</span>
+  
+  <p class="lead">${v.note}</p>
+  <div class="box"><dl><dt>チャンネル</dt><dd>${v.ch}</dd><dt>元のタイトル</dt><dd>${esc(v.orig)}</dd></dl></div>
+  <a class="btn yt" href="${ytUrl(v.id)}" target="_blank" rel="noopener">YouTubeで見る ↗</a>
+  ${rel.length?`<section class="blk"><div class="sh"><h2>ほかの動画</h2></div><div class="grid">${rel.map(vidCard).join("")}</div></section>`:''}
+  </div></div>`;
+}
+function aboutPage(){
+  return `<div class="in"><div class="art"><h1>このサイトについて</h1>
+  <p class="lead">気功、呼吸、音や周波数、波動、森林浴。目に見えないけれど、世界中で人が真剣に向き合っている健康の方法や器具、施設、取り組みを集めるサイトです。</p>
+  <h2>タグの見方</h2>
+  <ul><li><span class="tag jp">日本</span> 日本の情報</li><li><span class="tag intl">海外・日本語まとめ</span> 海外の情報を日本語の記事にまとめたもの</li><li><span class="tag yt">動画</span> YouTubeの動画</li><li><span class="tag new">NEW</span> 掲載から3日以内</li><li><span class="tag ev">研究の段階</span> その情報がどこまで調べられているか</li></ul>
+  <h2>大事にしていること</h2>
+  <p>「効く」「治る」とは書きません。どこまで研究されていて、何がまだ分かっていないかを一緒に伝えます。同じ方法でも、感じ方は人それぞれです。</p></div></div>`;
+}
+function route(){
+  const h=location.hash.slice(1)||"home";
+  let html, r=h;
+  if(h.startsWith("a-")){const a=ARTICLES.find(x=>x.id===h.slice(2)); html=a?articlePage(a):home(); r=a?(a.region==="jp"?"japan":"world"):"home";}
+  else if(h.startsWith("v-")){const v=VIDEOS.find(x=>x.id===h.slice(2)); html=v?videoPage(v):home(); r="videos";}
+  else if(h==="japan") html=listPage("jp");
+  else if(h==="world") html=listPage("intl");
+  else if(h==="videos") html=videosPage();
+  else if(h==="about") html=aboutPage();
+  else {html=home(); r="home";}
+  document.getElementById("view").innerHTML=html;
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catFilter=b.dataset.c;route();});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>{catFilter="すべて";route();});
+route();
+</script>
+

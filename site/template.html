@@ -1,0 +1,239 @@
+
+<meta name="referrer" content="no-referrer">
+<title>ミエナイ健康アーカイブ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#18232B; --muted:#5B6970; --line:#D8DFE0;
+  --accent:#23715F; --accent-soft:#DCEDE7;
+  --jp:#B4232F; --jp-soft:#FBE5E6; --intl:#1F5FA8; --intl-soft:#E1ECF8; --yt:#C4302B;
+  --new:#C2410C;
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#10171B; --surface:#172127; --ink:#E4ECEE; --muted:#97A7AD; --line:#2A3740;
+  --accent:#6CC3A8; --accent-soft:#1D3530; --jp:#F2727C; --jp-soft:#3A1E21; --intl:#7DB2EE; --intl-soft:#1A2B40; --yt:#FF6B63; --new:#FB8F5A;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.8}
+a{color:inherit}
+img{max-width:100%;display:block}
+.in{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-block:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.04em;text-decoration:none;line-height:1.2}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--muted)}
+nav.g{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.g a{text-decoration:none;font-size:14px;font-weight:500;padding:6px 12px;border-radius:6px}
+nav.g a:hover,nav.g a.on{background:var(--accent-soft);color:var(--accent)}
+.notice{background:var(--accent-soft);color:var(--accent);font-size:12px;padding-block:6px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-block:28px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.feat{position:relative;border-radius:12px;overflow:hidden;text-decoration:none;background:var(--ink);min-height:320px;display:flex;align-items:flex-end}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.feat .cap{position:relative;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;width:100%}
+.feat h2{font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.4;margin:8px 0 4px;text-wrap:balance}
+.feat p{margin:0;font-size:14px;opacity:.9}
+.side h3.lbl{margin:0 0 8px}
+.side ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mini{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;text-decoration:none;align-items:start}
+.mini .th{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--line)}
+.mini .th img{width:100%;height:100%;object-fit:cover}
+.mini h4{margin:2px 0 0;font-size:14px;line-height:1.5}
+.mini.noimg{grid-template-columns:minmax(0,1fr)}
+/* sections */
+section.blk{padding-block:24px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font-family:var(--display);font-size:24px;margin:0;display:flex;align-items:center;gap:10px}
+.sh p{margin:0;font-size:13px;color:var(--muted)}
+.sh a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:700}
+.lbl{font-family:var(--display);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;min-width:0;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card .th{aspect-ratio:16/9;overflow:hidden;background:var(--line);position:relative}
+.card .th img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .th img{transform:scale(1.03)}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:16px;line-height:1.55;text-wrap:balance}
+.card p{margin:0;font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .src{margin-top:auto;font-size:12px;color:var(--muted)}
+.card.noimg .b{padding-top:20px;border-top:4px solid var(--accent)}
+.card.noimg h3{font-family:var(--display);font-size:19px}
+.play{position:absolute;left:50%;top:50%;width:56px;height:40px;margin:-20px 0 0 -28px;border-radius:10px;background:var(--yt);opacity:.92}
+.play::after{content:"";position:absolute;left:23px;top:12px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:1px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.new{background:var(--new);color:#fff}
+.tag.jp{background:var(--jp-soft);color:var(--jp)}
+.tag.intl{background:var(--intl-soft);color:var(--intl)}
+.tag.yt{background:var(--yt);color:#fff}
+.tag.ev{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.feat .tag.ev{color:#fff;border-color:rgba(255,255,255,.5)}
+.date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.feat .date{color:#eee}
+.subh{font-family:var(--display);font-size:17px;margin:22px 0 12px;display:flex;align-items:center;gap:8px}
+/* list page */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{font:inherit;font-size:13px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* article */
+.art{max-width:720px;margin:0 auto;padding-block:28px 40px}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb a{text-decoration:none}
+.art h1{font-family:var(--display);font-size:clamp(26px,4vw,36px);line-height:1.45;margin:12px 0 10px;text-wrap:balance}
+.art .heroimg{margin:20px 0 6px;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--line)}
+.art .heroimg img{width:100%;height:100%;object-fit:cover}
+.art .heroimg.nd img,.card .th.nd img{object-fit:contain}
+.art .credit{font-size:11px;color:var(--muted);margin:0 0 20px}
+.art .lead{font-size:17px;font-weight:500;line-height:1.9;margin:20px 0}
+.art h2{font-family:var(--display);font-size:21px;margin:32px 0 8px;padding-left:12px;border-left:4px solid var(--accent)}
+.art ul{padding-left:1.2em}
+.art li{margin:4px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px}
+.box dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+.box dt{color:var(--muted)} .box dd{margin:0;overflow-wrap:anywhere}
+.btn{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:11px 22px;border-radius:999px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:700}
+.btn.yt{background:var(--yt);color:#fff}
+.say{background:var(--surface);border-left:4px solid var(--intl);padding:12px 16px;margin:18px 0;font-size:14px;border-radius:0 8px 8px 0}
+.say b{color:var(--intl)}
+footer{background:var(--ink);color:var(--bg);margin-top:40px;padding-block:28px;font-size:13px}
+footer p{margin:6px 0;opacity:.85;max-width:720px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="in">
+  <a class="logo" href="#home">ミエナイ健康アーカイブ<small>気功・波動・周波数・ウェルネスを世界から（仮称）</small></a>
+  <nav class="g" id="nav">
+    <a href="#home" data-r="home">ホーム</a>
+    <a href="#japan" data-r="japan">日本の記事</a>
+    <a href="#world" data-r="world">海外の記事</a>
+    <a href="#videos" data-r="videos">動画</a>
+    <a href="#about" data-r="about">このサイトについて</a>
+  </nav>
+</div></header>
+<div class="notice"><div class="in">試作版です。画像は、ライセンスを確認できたものだけを、クレジットつきで載せています。</div></div>
+<main id="view"></main>
+<footer><div class="in">
+  <p><b>ミエナイ健康アーカイブ（仮称）</b></p>
+  <p>まだ科学で評価が定まっていない方法や器具も含めて、世界の情報を紹介するサイトです。紹介は効果を約束するものではありません。体のことで気になる症状があるときは、医療機関に相談してください。</p>
+  <p>画像は Wikimedia Commons などから、ライセンスを1枚ずつ確認して掲載しています。クレジットは各記事ページに表示しています。</p>
+</div></footer>
+
+<script>
+const TODAY = new Date();
+/*__DATA__*/
+/* ===== 表示 ===== */
+const isNew = d => (TODAY - new Date(d)) / 864e5 <= 3;
+const fmt = d => d.replace(/-/g,".");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ytThumb = id => null;
+const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
+const regionTag = r => r==="jp" ? '<span class="tag jp">日本</span>' : '<span class="tag intl">海外・日本語まとめ</span>';
+const img = (src,alt="") => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="noImg(this)">` : "";
+window.noImg = el => { const card = el.closest(".card,.mini"); const par = el.parentElement; if(par.classList.contains("th")) par.remove(); else el.remove(); if(card) card.classList.add("noimg"); };
+
+function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
+function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}<span class="tag">${v.cat}</span></span>`;}
+
+function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="#a-${a.id}">${a.img?`<div class="th">${img(a.img,a.t)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
+function vidCard(v){return `<a class="card noimg" href="#v-${v.id}"><div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
+
+function home(){
+  const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
+  const f=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date))[0];
+  const side=all.filter(x=>x.id!==f.id).slice(0,4);
+  const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
+  return `<div class="in">
+  <div class="hero">
+    <a class="feat" href="#a-${f.id}">${img(f.img,f.t)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
+    <div class="side"><h3 class="lbl">新着</h3><ol>${side.map(x=>{
+      const href=x.k==="a"?`#a-${x.id}`:`#v-${x.id}`, src=x.k==="a"?x.img:ytThumb(x.id);
+      return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
+  </div>
+  <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="#japan">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
+  <section class="blk"><div class="sh"><h2>海外の記事 <span class="tag intl">日本語でまとめ</span></h2><a href="#world">すべて見る →</a></div><div class="grid">${intl.map(artCard).join("")}</div></section>
+  <section class="blk"><div class="sh"><h2>注目の動画</h2><a href="#videos">すべて見る →</a></div>
+    <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャストから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").slice(0,3).map(vidCard).join("")}</div>
+    <h3 class="subh"><span class="tag jp">日本</span>日本のYouTubeから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").slice(0,3).map(vidCard).join("")}</div>
+  </section></div>`;
+}
+let catFilter="すべて";
+function listPage(region){
+  const items=ARTICLES.filter(a=>a.region===region);
+  const cats=["すべて",...new Set(items.map(a=>a.cat))];
+  const shown=items.filter(a=>catFilter==="すべて"||a.cat===catFilter);
+  const title=region==="jp"?"日本の記事":"海外の記事";
+  const desc=region==="jp"?"日本の研究・施設・取り組みを紹介します。":"海外の情報を、英語を読まなくても分かるように日本語の記事にまとめています。元の記事へのリンクも付けています。";
+  return `<div class="in"><section class="blk"><div class="sh"><h2>${title} ${regionTag(region)}</h2><p>${desc}</p></div>
+  <div class="chips">${cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===catFilter}">${c}</button>`).join("")}</div>
+  <div class="grid">${shown.map(artCard).join("")}</div></section></div>`;
+}
+function videosPage(){
+  return `<div class="in"><section class="blk"><div class="sh"><h2>動画</h2><p>世界と日本のYouTubeから、見て楽しめるものを選んでいます。</p></div>
+  <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャスト・研究者</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").map(vidCard).join("")}</div>
+  <h3 class="subh"><span class="tag jp">日本</span>日本のYouTube</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").map(vidCard).join("")}</div></section></div>`;
+}
+function articlePage(a){
+  const rel=ARTICLES.filter(x=>x.region===a.region&&x.id!==a.id).slice(0,3);
+  return `<div class="in"><div class="art">
+  <div class="crumb"><a href="#home">ホーム</a> › <a href="#${a.region==="jp"?"japan":"world"}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
+  <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載</span>
+  ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}</p>`:''}
+  ${a.region==="intl"?`<div class="say"><b>海外の記事を日本語でまとめました。</b> 元の記事は${a.lang}です。正確な内容は元の記事で確認してください。</div>`:''}
+  <p class="lead">${a.lead}</p>
+  ${a.sections.map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}
+  <h2>情報源</h2>
+  <div class="box"><dl><dt>発信元</dt><dd>${a.srcName}</dd><dt>元の言語</dt><dd>${a.lang}</dd><dt>元の掲載</dt><dd>${a.srcDate}</dd><dt>研究の段階</dt><dd>${EV[a.ev]}</dd></dl></div>
+  <a class="btn" href="${esc(a.src)}" target="_blank" rel="noopener">元の記事を読む ↗</a>
+  ${rel.length?`<section class="blk"><div class="sh"><h2>関連する記事</h2></div><div class="grid">${rel.map(artCard).join("")}</div></section>`:''}
+  </div></div>`;
+}
+function videoPage(v){
+  const rel=VIDEOS.filter(x=>x.region===v.region&&x.id!==v.id).slice(0,3);
+  return `<div class="in"><div class="art">
+  <div class="crumb"><a href="#home">ホーム</a> › <a href="#videos">動画</a></div>
+  <h1>${v.t}</h1>${vidTags(v)} <span class="date">${fmt(v.date)} 掲載</span>
+  
+  <p class="lead">${v.note}</p>
+  <div class="box"><dl><dt>チャンネル</dt><dd>${v.ch}</dd><dt>元のタイトル</dt><dd>${esc(v.orig)}</dd></dl></div>
+  <a class="btn yt" href="${ytUrl(v.id)}" target="_blank" rel="noopener">YouTubeで見る ↗</a>
+  ${rel.length?`<section class="blk"><div class="sh"><h2>ほかの動画</h2></div><div class="grid">${rel.map(vidCard).join("")}</div></section>`:''}
+  </div></div>`;
+}
+function aboutPage(){
+  return `<div class="in"><div class="art"><h1>このサイトについて</h1>
+  <p class="lead">気功、呼吸、音や周波数、波動、森林浴。目に見えないけれど、世界中で人が真剣に向き合っている健康の方法や器具、施設、取り組みを集めるサイトです。</p>
+  <h2>タグの見方</h2>
+  <ul><li><span class="tag jp">日本</span> 日本の情報</li><li><span class="tag intl">海外・日本語まとめ</span> 海外の情報を日本語の記事にまとめたもの</li><li><span class="tag yt">動画</span> YouTubeの動画</li><li><span class="tag new">NEW</span> 掲載から3日以内</li><li><span class="tag ev">研究の段階</span> その情報がどこまで調べられているか</li></ul>
+  <h2>大事にしていること</h2>
+  <p>「効く」「治る」とは書きません。どこまで研究されていて、何がまだ分かっていないかを一緒に伝えます。同じ方法でも、感じ方は人それぞれです。</p></div></div>`;
+}
+function route(){
+  const h=location.hash.slice(1)||"home";
+  let html, r=h;
+  if(h.startsWith("a-")){const a=ARTICLES.find(x=>x.id===h.slice(2)); html=a?articlePage(a):home(); r=a?(a.region==="jp"?"japan":"world"):"home";}
+  else if(h.startsWith("v-")){const v=VIDEOS.find(x=>x.id===h.slice(2)); html=v?videoPage(v):home(); r="videos";}
+  else if(h==="japan") html=listPage("jp");
+  else if(h==="world") html=listPage("intl");
+  else if(h==="videos") html=videosPage();
+  else if(h==="about") html=aboutPage();
+  else {html=home(); r="home";}
+  document.getElementById("view").innerHTML=html;
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catFilter=b.dataset.c;route();});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>{catFilter="すべて";route();});
+route();
+</script>
+
