@@ -188,7 +188,7 @@ function articlePage(a){
   return `<div class="in"><div class="art">
   <div class="crumb"><a href="#home">ホーム</a> › <a href="#${a.region==="jp"?"japan":"world"}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
   <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載</span>
-  ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}</p>`:''}
+  ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}${a.imgSource?` ／ <a href="${esc(a.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}${a.imgLicenseUrl?` ／ <a href="${esc(a.imgLicenseUrl)}" target="_blank" rel="noopener">ライセンス</a>`:""}</p>`:''}
   ${a.region==="intl"?`<div class="say"><b>海外の記事を日本語でまとめました。</b> 元の記事は${a.lang}です。正確な内容は元の記事で確認してください。</div>`:''}
   <p class="lead">${a.lead}</p>
   ${a.sections.map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}
