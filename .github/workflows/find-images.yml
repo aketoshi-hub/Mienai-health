@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 画像縮小用のライブラリ
+        run: pip install pillow
       - name: ルールのテスト
         run: python -m unittest discover -s tests -v
       - name: 画像を探す
