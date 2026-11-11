@@ -18,6 +18,7 @@ import argparse
 import json
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -40,18 +41,37 @@ LOCATION_PROPS = ["P131", "P17", "P159", "P276"]      # 所在地、国、本部
 KIND_JA = {"person": "人物", "place": "場所", "org": "組織", "topic": "テーマ"}
 
 
+_last_call = [0.0]
+MIN_INTERVAL = 1.5  # Wikimedia への負荷を抑えるため、リクエストの間を空ける
+
+
+def _throttle() -> None:
+    wait = MIN_INTERVAL - (time.monotonic() - _last_call[0])
+    if wait > 0:
+        time.sleep(wait)
+    _last_call[0] = time.monotonic()
+
+
 def get_json(url: str, params: dict) -> dict:
-    q = urllib.parse.urlencode({**params, "format": "json"})
+    q = urllib.parse.urlencode({**params, "format": "json", "maxlag": 5})
     req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": UA})
-    for attempt in range(3):
+    for attempt in range(6):
+        _throttle()
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
-        except Exception as e:  # ネットワークの一時的な失敗は少し待って再試行
-            if attempt == 2:
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
                 raise
-            print(f"  再試行: {e}", file=sys.stderr)
-            time.sleep(2 * (attempt + 1))
+            retry_after = e.headers.get("Retry-After")
+            wait = int(retry_after) if retry_after and retry_after.isdigit() else 5 * (attempt + 1)
+            print(f"  混雑のため {wait} 秒待って再試行（{e.code}）", file=sys.stderr)
+            time.sleep(min(wait, 60))
+        except urllib.error.URLError as e:
+            if attempt == 5:
+                raise
+            print(f"  通信エラーのため再試行: {e}", file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
     return {}
 
 
@@ -169,6 +189,7 @@ def commons_info(filename: str) -> dict | None:
 
 def download(url: str, path: Path) -> None:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
+    _throttle()
     with urllib.request.urlopen(req, timeout=60) as r:
         path.write_bytes(r.read())
 
@@ -200,7 +221,12 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
                 print(f"  {label} → {qid} に画像の登録なし")
                 report.append({"articleId": a["id"], "entity": label, "wikidata": qid, "result": "no-image", "reason": why})
                 continue
-            info = commons_info(filename)
+            try:
+                info = commons_info(filename)
+            except Exception as e:
+                print(f"  {label} → 画像情報の取得に失敗（{e}）。画像なしで続行")
+                report.append({"articleId": a["id"], "entity": label, "wikidata": qid, "result": "error", "reason": str(e)})
+                continue
             if not info:
                 report.append({"articleId": a["id"], "entity": label, "wikidata": qid, "result": "no-image", "reason": "Commonsで見つからない"})
                 continue
