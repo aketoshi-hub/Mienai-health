@@ -53,13 +53,17 @@ def _throttle() -> None:
 
 
 def get_json(url: str, params: dict) -> dict:
-    q = urllib.parse.urlencode({**params, "format": "json", "maxlag": 5})
+    q = urllib.parse.urlencode({**params, "format": "json"})
     req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": UA})
     for attempt in range(6):
         _throttle()
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+                data = json.load(r)
+            if isinstance(data, dict) and data.get("error"):
+                # API がエラーを返したときは「見つからない」と区別して失敗として扱う
+                raise RuntimeError(f"APIエラー: {data['error'].get('code')} {data['error'].get('info', '')}")
+            return data
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
                 raise
