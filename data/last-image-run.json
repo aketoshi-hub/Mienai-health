@@ -1,0 +1,41 @@
+{
+  "ranAt": "2026-11-11T04:04:39+00:00",
+  "report": [
+    {
+      "articleId": "qigong-nih",
+      "entity": "org:国立補完統合衛生センター",
+      "result": "no-entity",
+      "reason": "一致する項目なし"
+    },
+    {
+      "articleId": "qigong-nih",
+      "entity": "topic:気功",
+      "result": "no-entity",
+      "reason": "一致する項目なし"
+    },
+    {
+      "articleId": "forest-therapy-64",
+      "entity": "person:宮崎良文",
+      "result": "no-entity",
+      "reason": "一致する項目なし"
+    },
+    {
+      "articleId": "forest-therapy-64",
+      "entity": "org:森林セラピーソサエティ",
+      "result": "no-entity",
+      "reason": "一致する項目なし"
+    },
+    {
+      "articleId": "nagano-forest",
+      "entity": "place:赤沢自然休養林",
+      "result": "no-entity",
+      "reason": "一致する項目なし"
+    },
+    {
+      "articleId": "nagano-forest",
+      "entity": "place:信濃町",
+      "result": "no-entity",
+      "reason": "一致する項目なし"
+    }
+  ]
+}
