@@ -48,6 +48,8 @@ def main() -> None:
             a["imgCredit"] = credit_line(r)
             a["imgCaption"] = r.get("caption")
             a["imgNd"] = bool(r.get("noDerivatives"))
+            a["imgSource"] = r.get("sourcePageUrl")
+            a["imgLicenseUrl"] = r.get("licenseUrl")
         else:
             a["img"] = None
 
