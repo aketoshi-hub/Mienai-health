@@ -18,7 +18,7 @@ concurrency:
 jobs:
   find:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,8 +36,10 @@ jobs:
             python scripts/find_images.py
           fi
       - name: 見せる用のページを作る
+        if: always()
         run: python scripts/build.py
       - name: 結果を保存
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
