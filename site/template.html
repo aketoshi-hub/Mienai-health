@@ -1,5 +1,6 @@
 
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noimageindex">
 <title>ミエナイ健康アーカイブ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,6 +77,11 @@ section.blk{padding-block:24px}
 .tag.jp{background:var(--jp-soft);color:var(--jp)}
 .tag.intl{background:var(--intl-soft);color:var(--intl)}
 .tag.yt{background:var(--yt);color:#fff}
+.tag.g-h{background:#E3F1E4;color:#2E6B35}.tag.g-b{background:#F8E4EF;color:#A0346E}.tag.g-m{background:#ECE6F7;color:#5B3FA0}
+@media (prefers-color-scheme: dark){.tag.g-h{background:#1E3322;color:#8FD39A}.tag.g-b{background:#3A1F2E;color:#F09AC8}.tag.g-m{background:#2A2340;color:#B8A4F0}}
+.kiband{background:linear-gradient(135deg,var(--accent-soft),transparent);border-radius:14px;padding:22px 22px 26px;margin-top:8px}
+.kiband .sh{border-bottom-color:var(--accent)}
+.kiband .sh h2{color:var(--accent)}
 .tag.ev{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
 .feat .tag.ev{color:#fff;border-color:rgba(255,255,255,.5)}
 .date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -112,21 +118,22 @@ footer p{margin:6px 0;opacity:.85;max-width:720px}
 </style>
 
 <header class="top"><div class="in">
-  <a class="logo" href="#home">ミエナイ健康アーカイブ<small>気功・波動・周波数・ウェルネスを世界から（仮称）</small></a>
+  <a class="logo" href="#home">ミエナイ健康アーカイブ<small>セレクトした、今あなたに必要なヒーリング情報</small></a>
   <nav class="g" id="nav">
     <a href="#home" data-r="home">ホーム</a>
+    <a href="#ki" data-r="ki">気</a>
     <a href="#japan" data-r="japan">日本の記事</a>
     <a href="#world" data-r="world">海外の記事</a>
     <a href="#videos" data-r="videos">動画</a>
     <a href="#about" data-r="about">このサイトについて</a>
   </nav>
 </div></header>
-<div class="notice"><div class="in">試作版です。画像は、ライセンスを確認できたものだけを、クレジットつきで載せています。</div></div>
+<div class="notice"><div class="in">リンクを知っている人だけに見せている試作版です（一般公開していません）。</div></div>
 <main id="view"></main>
 <footer><div class="in">
   <p><b>ミエナイ健康アーカイブ（仮称）</b></p>
-  <p>まだ科学で評価が定まっていない方法や器具も含めて、世界の情報を紹介するサイトです。紹介は効果を約束するものではありません。体のことで気になる症状があるときは、医療機関に相談してください。</p>
-  <p>画像は Wikimedia Commons などから、ライセンスを1枚ずつ確認して掲載しています。クレジットは各記事ページに表示しています。</p>
+  <p>健康・美容・不思議。気を軸に、まだ科学で評価が定まっていない方法や器具も含めて、世界と日本のヒーリング情報をセレクトして紹介しています。紹介は効果を約束するものではありません。体のことで気になる症状があるときは、医療機関に相談してください。</p>
+  <p>記事の画像は各記事の元サイトから、動画の画像は YouTube のサムネイルを使っています。出典は各ページに表示しています。</p>
 </div></footer>
 
 <script>
@@ -138,12 +145,14 @@ const fmt = d => d.replace(/-/g,".");
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ytThumb = id => null;
 const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
+const KI = x => /気|中医|漢方|レイキ|太極/.test(x.cat||"");
+const genreTag = x => x.genre ? `<span class="tag g-${{'健康':'h','美容':'b','不思議':'m'}[x.genre]||'h'}">${x.genre}</span>` : "";
 const regionTag = r => r==="jp" ? '<span class="tag jp">日本</span>' : '<span class="tag intl">海外・日本語まとめ</span>';
 const img = (src,alt="") => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="noImg(this)">` : "";
 window.noImg = el => { const card = el.closest(".card,.mini"); const par = el.parentElement; if(par.classList.contains("th")) par.remove(); else el.remove(); if(card) card.classList.add("noimg"); };
 
-function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
-function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}<span class="tag">${v.cat}</span></span>`;}
+function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}${genreTag(a)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
+function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}${genreTag(v)}<span class="tag">${v.cat}</span></span>`;}
 
 function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="#a-${a.id}">${a.img?`<div class="th">${img(a.img,a.t)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
 function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="#v-${v.id}">${v.img?`<div class="th${v.imgNd?' nd':''}">${img(v.img,v.t)}</div>`:''}<div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
@@ -160,6 +169,7 @@ function home(){
       const href=x.k==="a"?`#a-${x.id}`:`#v-${x.id}`, src=x.img;
       return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
+  ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="#ki">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
   <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="#japan">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
   <section class="blk"><div class="sh"><h2>海外の記事 <span class="tag intl">日本語でまとめ</span></h2><a href="#world">すべて見る →</a></div><div class="grid">${intl.map(artCard).join("")}</div></section>
   <section class="blk"><div class="sh"><h2>注目の動画</h2><a href="#videos">すべて見る →</a></div>
@@ -170,13 +180,18 @@ function home(){
 let catFilter="すべて";
 function listPage(region){
   const items=ARTICLES.filter(a=>a.region===region);
-  const cats=["すべて",...new Set(items.map(a=>a.cat))];
-  const shown=items.filter(a=>catFilter==="すべて"||a.cat===catFilter);
+  const cats=["すべて",...new Set(items.map(a=>a.genre).filter(Boolean)),...new Set(items.map(a=>a.cat))];
+  const shown=items.filter(a=>catFilter==="すべて"||a.cat===catFilter||a.genre===catFilter);
   const title=region==="jp"?"日本の記事":"海外の記事";
   const desc=region==="jp"?"日本の研究・施設・取り組みを紹介します。":"海外の情報を、英語を読まなくても分かるように日本語の記事にまとめています。元の記事へのリンクも付けています。";
   return `<div class="in"><section class="blk"><div class="sh"><h2>${title} ${regionTag(region)}</h2><p>${desc}</p></div>
   <div class="chips">${cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===catFilter}">${c}</button>`).join("")}</div>
   <div class="grid">${shown.map(artCard).join("")}</div></section></div>`;
+}
+function kiPage(){
+  const items=[...ARTICLES.filter(KI).map(a=>({...a,k:"a"})),...VIDEOS.filter(KI).map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
+  return `<div class="in"><section class="blk"><div class="sh"><h2>気</h2><p>このサイトの軸。気功、中医学・漢方、レイキ、太極拳など、気にまつわる記事と動画を集めています。</p></div>
+  <div class="grid">${items.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section></div>`;
 }
 function videosPage(){
   return `<div class="in"><section class="blk"><div class="sh"><h2>動画</h2><p>世界と日本のYouTubeから、見て楽しめるものを選んでいます。</p></div>
@@ -213,9 +228,11 @@ function videoPage(v){
 }
 function aboutPage(){
   return `<div class="in"><div class="art"><h1>このサイトについて</h1>
-  <p class="lead">気功、呼吸、音や周波数、波動、森林浴。目に見えないけれど、世界中で人が真剣に向き合っている健康の方法や器具、施設、取り組みを集めるサイトです。</p>
+  <p class="lead">セレクトした、今あなたに必要なヒーリング情報。健康・美容・不思議の3つのジャンルで、気を軸に、世界と日本から集めています。</p>
+  <h2>扱うテーマ</h2>
+  <p>気功、中医学・漢方、レイキ、音や周波数、量子力学の観点から見た波動、引き寄せの法則・宇宙の法則、インド哲学、脳科学、マインドフルネス、リトリート（日本と世界のイベント）、八ヶ岳のヒーリング事情、代替療法、ヴィーガン・菜食、食事療法、ケイシー療法など。</p>
   <h2>タグの見方</h2>
-  <ul><li><span class="tag jp">日本</span> 日本の情報</li><li><span class="tag intl">海外・日本語まとめ</span> 海外の情報を日本語の記事にまとめたもの</li><li><span class="tag yt">動画</span> YouTubeの動画</li><li><span class="tag new">NEW</span> 掲載から3日以内</li><li><span class="tag ev">研究の段階</span> その情報がどこまで調べられているか</li></ul>
+  <ul><li><span class="tag jp">日本</span> 日本の情報</li><li><span class="tag intl">海外・日本語まとめ</span> 海外の情報を日本語の記事にまとめたもの</li><li><span class="tag yt">動画</span> YouTubeの動画</li><li><span class="tag g-h">健康</span><span class="tag g-b">美容</span><span class="tag g-m">不思議</span> ジャンル</li><li><span class="tag new">NEW</span> 掲載から3日以内</li><li><span class="tag ev">研究の段階</span> その情報がどこまで調べられているか</li></ul>
   <h2>大事にしていること</h2>
   <p>「効く」「治る」とは書きません。どこまで研究されていて、何がまだ分かっていないかを一緒に伝えます。同じ方法でも、感じ方は人それぞれです。</p></div></div>`;
 }
@@ -224,6 +241,7 @@ function route(){
   let html, r=h;
   if(h.startsWith("a-")){const a=ARTICLES.find(x=>x.id===h.slice(2)); html=a?articlePage(a):home(); r=a?(a.region==="jp"?"japan":"world"):"home";}
   else if(h.startsWith("v-")){const v=VIDEOS.find(x=>x.id===h.slice(2)); html=v?videoPage(v):home(); r="videos";}
+  else if(h==="ki") html=kiPage();
   else if(h==="japan") html=listPage("jp");
   else if(h==="world") html=listPage("intl");
   else if(h==="videos") html=videosPage();
