@@ -91,6 +91,8 @@ def candidates(item: dict) -> list[str]:
         print(f"  元ページを開けませんでした: {e}")
     seen, out = set(), []
     for u in urls:
+        if SKIP_IMG.search(u.split("?")[0]) or u.lower().split("?")[0].endswith(".pdf"):
+            continue  # ロゴやアイコンは記事の写真ではないので使わない
         if u not in seen:
             seen.add(u)
             out.append(u)
