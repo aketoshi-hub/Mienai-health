@@ -178,14 +178,14 @@
   "checkedAt": "2026-11-12T07:33:19+00:00"
  },
  "umn-reiki-research": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.takingcharge.csh.umn.edu/themes/takingcharge/images/ogimg-new.png",
-  "file": "images/src/umn-reiki-research.jpg",
   "cropped": true,
   "kind": "article",
   "sourcePageUrl": "https://takingcharge.csh.umn.edu/explore-healing-practices/reiki/what-does-research-say-about-reiki",
   "sourceName": "Taking Charge of Your Wellbeing（University of Minnesota）",
-  "checkedAt": "2026-11-12T07:33:22+00:00"
+  "checkedAt": "2026-11-12T07:33:22+00:00",
+  "reason": "サイト共通のロゴ画像だったので外した"
  },
  "psi-encyclopedia-edgar-cayce": {
   "ok": true,

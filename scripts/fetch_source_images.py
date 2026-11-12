@@ -64,7 +64,7 @@ class ImgFinder(HTMLParser):
                 self.imgs.append({"src": src, "w": a.get("width", ""), "alt": a.get("alt", "")})
 
 
-SKIP_IMG = re.compile(r"logo|icon|sprite|avatar|banner|badge|button|spacer|pixel|blank|\.svg", re.I)
+SKIP_IMG = re.compile(r"logo|icon|ogimg|og-default|default-og|sprite|avatar|banner|badge|button|spacer|pixel|blank|\.svg", re.I)
 
 
 def candidates(item: dict) -> list[str]:
