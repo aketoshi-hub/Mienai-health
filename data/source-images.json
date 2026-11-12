@@ -158,5 +158,117 @@
   "sourcePageUrl": "https://www.youtube.com/watch?v=3IZHY-BeX4A",
   "sourceName": "angela Official Channel",
   "checkedAt": "2026-11-12T07:23:13+00:00"
+ },
+ "tyojyu-kikou-hachidankin": {
+  "ok": false,
+  "reason": "使える画像が見つからない",
+  "kind": "article",
+  "sourcePageUrl": "https://www.tyojyu.or.jp/net/kenkou-tyoju/shintai-kenkou/kikou.html",
+  "sourceName": "健康長寿ネット（公益財団法人長寿科学振興財団）",
+  "checkedAt": "2026-11-12T07:33:18+00:00"
+ },
+ "medicalnote-kampo-nantonaku-fucho": {
+  "ok": true,
+  "imageUrl": "https://senbei-assets-production.s3-ap-northeast-1.amazonaws.com/uploads/nj_article/image/928/f703deecd5.jpg",
+  "file": "images/src/medicalnote-kampo-nantonaku-fucho.jpg",
+  "cropped": true,
+  "kind": "article",
+  "sourcePageUrl": "https://medicalnote.jp/nj_articles/251110-001-AK",
+  "sourceName": "メディカルノート",
+  "checkedAt": "2026-11-12T07:33:19+00:00"
+ },
+ "umn-reiki-research": {
+  "ok": true,
+  "imageUrl": "https://www.takingcharge.csh.umn.edu/themes/takingcharge/images/ogimg-new.png",
+  "file": "images/src/umn-reiki-research.jpg",
+  "cropped": true,
+  "kind": "article",
+  "sourcePageUrl": "https://takingcharge.csh.umn.edu/explore-healing-practices/reiki/what-does-research-say-about-reiki",
+  "sourceName": "Taking Charge of Your Wellbeing（University of Minnesota）",
+  "checkedAt": "2026-11-12T07:33:22+00:00"
+ },
+ "psi-encyclopedia-edgar-cayce": {
+  "ok": true,
+  "imageUrl": "https://psi-encyclopedia.spr.ac.uk/wp-content/uploads/2019/04/edgar-cayce.jpg",
+  "file": "images/src/psi-encyclopedia-edgar-cayce.jpg",
+  "cropped": true,
+  "kind": "article",
+  "sourcePageUrl": "https://psi-encyclopedia.spr.ac.uk/articles/edgar-cayce",
+  "sourceName": "Psi Encyclopedia（Society for Psychical Research）",
+  "checkedAt": "2026-11-12T07:33:25+00:00"
+ },
+ "yatsugatake-shinrinyoku-kaori-2026": {
+  "ok": true,
+  "imageUrl": "https://image.walkerplus.com/wpimg/walkertouch/wtd/event/30/l2/594930.jpg?x=635&notupsize=1",
+  "file": "images/src/yatsugatake-shinrinyoku-kaori-2026.jpg",
+  "cropped": true,
+  "kind": "article",
+  "sourcePageUrl": "https://summer.walkerplus.com/odekake/detail_e/ar0420e594930/",
+  "sourceName": "ウォーカープラス",
+  "checkedAt": "2026-11-12T07:33:28+00:00"
+ },
+ "global-wellness-summit-2026-phuket": {
+  "ok": false,
+  "reason": "使える画像が見つからない",
+  "kind": "article",
+  "sourcePageUrl": "https://www.globalwellnesssummit.com/2026-gws-schedule/",
+  "sourceName": "Global Wellness Summit 公式サイト",
+  "checkedAt": "2026-11-12T07:33:30+00:00"
+ },
+ "nccih-ayurveda-in-depth": {
+  "ok": true,
+  "imageUrl": "https://files.nccih.nih.gov/mortar-pestle-thinkstockphotos-511064162-square.jpg",
+  "file": "images/src/nccih-ayurveda-in-depth.jpg",
+  "cropped": true,
+  "kind": "article",
+  "sourcePageUrl": "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
+  "sourceName": "NCCIH（米国立補完統合衛生センター）",
+  "checkedAt": "2026-11-12T07:33:32+00:00"
+ },
+ "utokyo-mindfulness-smartwatch-hrv": {
+  "ok": false,
+  "reason": "使える画像が見つからない",
+  "kind": "article",
+  "sourcePageUrl": "https://www.i.u-tokyo.ac.jp/news/files/20260609pr_daily_stress_and.pdf",
+  "sourceName": "東京大学大学院情報理工学系研究科（プレスリリース）",
+  "checkedAt": "2026-11-12T07:33:34+00:00"
+ },
+ "qigong-double-blind-1993": {
+  "ok": false,
+  "reason": "使える画像が見つからない",
+  "kind": "article",
+  "sourcePageUrl": "https://www.jstage.jst.go.jp/article/jmbs/2/1/2_KJ00005469267/_article/-char/ja",
+  "sourceName": "J-STAGE（人体科学 2巻1号）",
+  "checkedAt": "2026-11-12T07:33:37+00:00"
+ },
+ "m8rRzTtP7Tc": {
+  "ok": true,
+  "imageUrl": "https://i.ytimg.com/vi/m8rRzTtP7Tc/sddefault.jpg",
+  "file": "images/src/yt-m8rRzTtP7Tc.jpg",
+  "cropped": false,
+  "kind": "video",
+  "sourcePageUrl": "https://www.youtube.com/watch?v=m8rRzTtP7Tc",
+  "sourceName": "TEDx Talks",
+  "checkedAt": "2026-11-12T07:33:38+00:00"
+ },
+ "Bsa98vRYhrs": {
+  "ok": true,
+  "imageUrl": "https://i.ytimg.com/vi/Bsa98vRYhrs/hqdefault.jpg",
+  "file": "images/src/yt-Bsa98vRYhrs.jpg",
+  "cropped": false,
+  "kind": "video",
+  "sourcePageUrl": "https://www.youtube.com/watch?v=Bsa98vRYhrs",
+  "sourceName": "Mayo Clinic",
+  "checkedAt": "2026-11-12T07:33:39+00:00"
+ },
+ "1G_el6DckcQ": {
+  "ok": true,
+  "imageUrl": "https://i.ytimg.com/vi/1G_el6DckcQ/maxresdefault.jpg",
+  "file": "images/src/yt-1G_el6DckcQ.jpg",
+  "cropped": false,
+  "kind": "video",
+  "sourcePageUrl": "https://www.youtube.com/watch?v=1G_el6DckcQ",
+  "sourceName": "読売新聞オンライン動画",
+  "checkedAt": "2026-11-12T07:33:40+00:00"
  }
 }
