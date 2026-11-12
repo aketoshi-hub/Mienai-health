@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-11T04:46:11+00:00",
+  "ranAt": "2026-11-12T07:23:14+00:00",
   "report": [
     {
       "articleId": "qigong-nih",
@@ -19,24 +19,6 @@
       "entity": "org:UCLAヘルス",
       "result": "no-entity",
       "reason": "一致する項目なし（Q18394900: 名称が一致しない; Q105025171: 名称が一致しない; Q101024355: 名称が一致しない）"
-    },
-    {
-      "articleId": "uclahealth-sound",
-      "entity": "topic:シンギングボウル",
-      "wikidata": "Q1413983",
-      "result": "pending",
-      "license": "CC BY-SA 4.0",
-      "reason": "人物・施設・組織以外の画像は、記事との関連を人が確認する",
-      "page": "https://commons.wikimedia.org/wiki/File:AVIV_TB_0010.jpg"
-    },
-    {
-      "articleId": "uclahealth-sound",
-      "entity": "org:カリフォルニア大学ロサンゼルス校",
-      "wikidata": "Q174710",
-      "result": "approved",
-      "license": "CC BY-SA 3.0",
-      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
-      "page": "https://commons.wikimedia.org/wiki/File:Royce_Hall,_University_of_California,_Los_Angeles_(23-09-2003).jpg"
     },
     {
       "articleId": "gws-2026",
@@ -83,33 +65,6 @@
       "reason": "一致する項目なし"
     },
     {
-      "articleId": "plum-village-japan",
-      "entity": "person:ティク・ナット・ハン",
-      "wikidata": "Q310913",
-      "result": "approved",
-      "license": "CC BY-SA 2.0",
-      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
-      "page": "https://commons.wikimedia.org/wiki/File:Thich_Nhat_Hanh_12_(cropped).jpg"
-    },
-    {
-      "articleId": "plum-village-japan",
-      "entity": "org:プラムヴィレッジ",
-      "wikidata": "Q2099678",
-      "result": "approved",
-      "license": "CC BY-SA 2.0",
-      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
-      "page": "https://commons.wikimedia.org/wiki/File:New_Hamlet_-_Plum_Village4.jpg"
-    },
-    {
-      "articleId": "plum-village-japan",
-      "entity": "place:建長寺",
-      "wikidata": "Q1396078",
-      "result": "approved",
-      "license": "CC BY-SA 3.0",
-      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
-      "page": "https://commons.wikimedia.org/wiki/File:Kenchoji_Sanmon_2009.jpg"
-    },
-    {
       "articleId": "qigong-double-blind-1993",
       "entity": "org:人体科学会",
       "wikidata": "Q11375912",
@@ -131,33 +86,6 @@
       "reason": "氏名と所属（businessman）が一致"
     },
     {
-      "articleId": "_vX-_fq-c50",
-      "entity": "person:ヴィム・ホフ",
-      "wikidata": "Q926482",
-      "result": "approved",
-      "license": "CC BY-SA 3.0 de",
-      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
-      "page": "https://commons.wikimedia.org/wiki/File:2019_Wim_Hof_-_by_2eight_-_DSC6933.jpg"
-    },
-    {
-      "articleId": "GLgKkG44MGo",
-      "entity": "person:アンドリュー・ヒューバーマン",
-      "wikidata": "Q26250970",
-      "result": "approved",
-      "license": "CC BY-SA 4.0",
-      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
-      "page": "https://commons.wikimedia.org/wiki/File:Andrew_D._Huberman,_Ph.D..jpg"
-    },
-    {
-      "articleId": "GLgKkG44MGo",
-      "entity": "person:ジャック・フェルドマン",
-      "wikidata": "Q29653556",
-      "result": "approved",
-      "license": "CC BY-SA 4.0",
-      "reason": "CC BY-SA（クレジット表示と継承条件の明記が必要）",
-      "page": "https://commons.wikimedia.org/wiki/File:JLF-HEADSHOT.jpg"
-    },
-    {
       "articleId": "oNGyNsIRCzU",
       "entity": "person:宮崎良文",
       "wikidata": "Q55172659",
@@ -165,28 +93,10 @@
       "reason": "氏名と所属（千葉大学）が一致"
     },
     {
-      "articleId": "oNGyNsIRCzU",
-      "entity": "place:赤沢自然休養林",
-      "wikidata": "Q11635773",
-      "result": "approved",
-      "license": "CC0",
-      "reason": "CC0",
-      "page": "https://commons.wikimedia.org/wiki/File:Akasawa_Natural_Recreational_Forest-1.jpg"
-    },
-    {
       "articleId": "A8AbMtQL_G0",
       "entity": "topic:練功十八法",
       "result": "no-entity",
       "reason": "一致する項目なし"
-    },
-    {
-      "articleId": "owrejS3QhBY",
-      "entity": "place:赤沢自然休養林",
-      "wikidata": "Q11635773",
-      "result": "approved",
-      "license": "CC0",
-      "reason": "CC0",
-      "page": "https://commons.wikimedia.org/wiki/File:Akasawa_Natural_Recreational_Forest-1.jpg"
     },
     {
       "articleId": "3IZHY-BeX4A",
