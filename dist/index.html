@@ -162,7 +162,7 @@ function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="#v-${v.id}
 
 function home(){
   const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
-  const f=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date))[0];
+  const byDate=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date)); const f=byDate.find(a=>a.img)||byDate[0];
   const side=all.filter(x=>x.id!==f.id).slice(0,4);
   const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
   return `<div class="in">
