@@ -1,6 +1,7 @@
 """data/ と images/ から、見せる用の1枚のHTML（dist/index.html）を作る。
 
-- 画像は「approved（自動公開OK）」か、人が承認した（decidedBy が auto 以外で approved）ものだけを入れる
+- 画像は元記事の画像・YouTube サムネイル（data/source-images.json）を優先し、
+  なければ Wikimedia Commons でライセンス確認できた画像（data/images.json の approved）を使う
 - 画像はファイルの中に埋め込む（Claude のページは外部画像を読めないため）
 - 記事ページには画像ごとのクレジットを表示する
 """
@@ -54,11 +55,26 @@ def main() -> None:
         # 記事の主役（entities の並び順で先に来るもの）を優先するため、最初の1枚だけ使う
         chosen[r["articleId"]] = r
 
+    src_path = ROOT / "data" / "source-images.json"
+    src_images = json.loads(src_path.read_text()) if src_path.exists() else {}
+
     def attach(item):
-        item.pop("sourceOgImage", None)  # 権利未確認の元サイト画像は出力しない
+        item.pop("sourceOgImage", None)
         item.pop("entities", None)
+        s = src_images.get(item["id"])
         r = chosen.get(item["id"])
-        if r:
+        if s and s.get("ok") and (ROOT / s["file"]).exists():
+            # 元記事の画像（トリミング済み）／YouTube の実際のサムネイルを優先する
+            item["img"] = encode_image(ROOT / s["file"], max_width=1000)
+            if s["kind"] == "video":
+                item["imgCredit"] = f"サムネイル：YouTube（{item.get('ch', '')}）"
+            else:
+                item["imgCredit"] = f"画像：{item.get('srcName', '元記事')}（元記事より・トリミング）"
+            item["imgCaption"] = None
+            item["imgNd"] = False
+            item["imgSource"] = s.get("sourcePageUrl")
+            item["imgLicenseUrl"] = None
+        elif r:
             path = ROOT / r["file"]
             item["img"] = encode_image(path)
             item["imgCredit"] = credit_line(r)
