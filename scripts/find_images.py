@@ -213,6 +213,18 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
     records = json.loads(IMAGES.read_text()) if IMAGES.exists() else []
     known = {(r["articleId"], r["sourcePageUrl"]) for r in records}
     done = {(r["articleId"], r["entity"]["name"]) for r in records}  # 調べ済みの人物・施設は飛ばす
+    checks_path = ROOT / "data" / "entity-checks.json"
+    checks = json.loads(checks_path.read_text()) if checks_path.exists() else {}
+    today = datetime.now(timezone.utc).date()
+
+    def recently_checked(item_id: str, name: str) -> bool:
+        d = checks.get(f"{item_id}|{name}")
+        return bool(d) and (today - datetime.fromisoformat(d).date()).days < 30
+
+    def mark_checked(item_id: str, name: str) -> None:
+        checks[f"{item_id}|{name}"] = today.isoformat()
+        if not dry:
+            checks_path.write_text(json.dumps(checks, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
     def save() -> None:
         if not dry:
@@ -225,8 +237,8 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
         print(f"■ {a['id']}  {a.get('t')}")
         for i, entity in enumerate(a.get("entities", [])):
             label = f"{entity['type']}:{entity.get('name')}"
-            if (a["id"], entity.get("name")) in done:
-                continue
+            if (a["id"], entity.get("name")) in done or recently_checked(a["id"], entity.get("name")):
+                continue  # 写真が見つからなかった対象は30日間は調べ直さない
             try:
                 qid, ent, why = find_entity(entity)
             except Exception as e:
@@ -236,11 +248,13 @@ def run(ids: set[str] | None, dry: bool) -> list[dict]:
             if not qid:
                 print(f"  {label} → 使わない: {why}")
                 report.append({"articleId": a["id"], "entity": label, "result": "no-entity", "reason": why})
+                mark_checked(a["id"], entity.get("name"))
                 continue
             filename = claim_string(ent, "P18")
             if not filename:
                 print(f"  {label} → {qid} に画像の登録なし")
                 report.append({"articleId": a["id"], "entity": label, "wikidata": qid, "result": "no-image", "reason": why})
+                mark_checked(a["id"], entity.get("name"))
                 continue
             try:
                 info = commons_info(filename)
