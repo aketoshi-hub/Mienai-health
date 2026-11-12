@@ -1,6 +1,11 @@
 name: 画像を探す（ライセンス確認つき）
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - data/articles.json
+      - data/videos.json
   workflow_dispatch:
     inputs:
       ids:
