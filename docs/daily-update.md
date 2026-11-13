@@ -25,6 +25,7 @@
   - 取れなかった記事だけ、予備として Wikimedia Commons の写真を探す
 - 10分ほど待ってから pull する（Actions が「画像を更新」という commit を push する）
 - 画像が取れなかった記事は画像なしのままでよい。無関係な画像で埋めない
+- pull したら、新しく入った画像（`images/src/<id>.jpg`）を実際に開いて見る。サイト共通のロゴや大学の看板画像など、記事と関係ない画像だったら、`data/source-images.json` のその記事を `"ok": false`、`"manualBlock": true`、`reason` 付きにして画像ファイルを消す（`manualBlock` があると次の実行で取り直さない）
 
 ## 4. 見せる用のページを更新する
 - `python scripts/build.py` で `dist/index.html` を作る

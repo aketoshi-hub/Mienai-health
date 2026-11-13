@@ -200,6 +200,8 @@ def main() -> None:
         if want and iid not in want:
             continue
         old = records.get(iid)
+        if old and old.get("manualBlock"):
+            continue  # 人が見て外した画像（ロゴなど）は取り直さない
         if old and old.get("ok") and not args.force and (ROOT / old["file"]).exists():
             continue
         print(f"[{kind}] {iid}")
