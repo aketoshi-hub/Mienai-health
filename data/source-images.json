@@ -165,7 +165,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.tyojyu.or.jp/net/kenkou-tyoju/shintai-kenkou/kikou.html",
   "sourceName": "健康長寿ネット（公益財団法人長寿科学振興財団）",
-  "checkedAt": "2026-11-12T21:45:01+00:00"
+  "checkedAt": "2026-11-13T21:43:02+00:00"
  },
  "medicalnote-kampo-nantonaku-fucho": {
   "ok": true,
@@ -213,7 +213,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.globalwellnesssummit.com/2026-gws-schedule/",
   "sourceName": "Global Wellness Summit 公式サイト",
-  "checkedAt": "2026-11-12T21:45:04+00:00"
+  "checkedAt": "2026-11-13T21:43:04+00:00"
  },
  "nccih-ayurveda-in-depth": {
   "ok": true,
@@ -231,7 +231,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.i.u-tokyo.ac.jp/news/files/20260609pr_daily_stress_and.pdf",
   "sourceName": "東京大学大学院情報理工学系研究科（プレスリリース）",
-  "checkedAt": "2026-11-12T21:45:06+00:00"
+  "checkedAt": "2026-11-13T21:43:06+00:00"
  },
  "qigong-double-blind-1993": {
   "ok": false,
@@ -239,7 +239,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.jstage.jst.go.jp/article/jmbs/2/1/2_KJ00005469267/_article/-char/ja",
   "sourceName": "J-STAGE（人体科学 2巻1号）",
-  "checkedAt": "2026-11-12T21:45:09+00:00"
+  "checkedAt": "2026-11-13T21:43:09+00:00"
  },
  "m8rRzTtP7Tc": {
   "ok": true,
@@ -272,14 +272,14 @@
   "checkedAt": "2026-11-12T07:33:40+00:00"
  },
  "acc-baduanjin-blood-pressure-trial": {
-  "ok": false,
+  "ok": true,
   "imageUrl": "http://www.acc.org/-/media/9E7FA8BE7B44449AB9993CC9237EF455.png",
+  "file": "images/src/acc-baduanjin-blood-pressure-trial.jpg",
   "cropped": true,
   "kind": "article",
   "sourcePageUrl": "https://www.acc.org/about-acc/press-releases/2026/02/18/14/58/ancient-mind-body-practice-proven-to-lower-blood-pressure-in-clinical-trial",
   "sourceName": "American College of Cardiology（米国心臓病学会）",
-  "checkedAt": "2026-11-12T21:44:53+00:00",
-  "reason": "サイト共通のロゴ画像だったので外した"
+  "checkedAt": "2026-11-13T21:43:00+00:00"
  },
  "kyoto-su-yamaga-onsen-study": {
   "ok": true,
@@ -300,5 +300,33 @@
   "sourcePageUrl": "https://www.cmu.edu/news/stories/archives/2025/may/a-massage-for-the-brain-scottie-sound-bath-soothes-the-stress-of-everyday-life",
   "sourceName": "Carnegie Mellon University News",
   "checkedAt": "2026-11-12T21:44:59+00:00"
+ },
+ "illinois-taichi-balance-eeg-vr": {
+  "ok": true,
+  "imageUrl": "https://medicine.illinois.edu/_sitemanager/viewphoto.aspx?id=109300&s=1200",
+  "file": "images/src/illinois-taichi-balance-eeg-vr.jpg",
+  "cropped": true,
+  "kind": "article",
+  "sourcePageUrl": "https://medicine.illinois.edu/news/ci-med-research-tracks-the-secret-sauce-of-tai-chis-effect-on-balance-in-aging",
+  "sourceName": "カール・イリノイ医学部（米イリノイ大学）",
+  "checkedAt": "2026-11-13T21:42:53+00:00"
+ },
+ "gifu-u-ninjinyoeito-frailty-mice": {
+  "ok": false,
+  "reason": "使える画像が見つからない",
+  "kind": "article",
+  "sourcePageUrl": "https://www.gifu-u.ac.jp/news/research/uploads/20260212press01.pdf",
+  "sourceName": "岐阜大学（プレスリリース）",
+  "checkedAt": "2026-11-13T21:42:56+00:00"
+ },
+ "keio-chill-brain-music-interface": {
+  "ok": true,
+  "imageUrl": "https://www.keio.ac.jp/ogp-keio.webp",
+  "file": "images/src/keio-chill-brain-music-interface.jpg",
+  "cropped": true,
+  "kind": "article",
+  "sourcePageUrl": "https://www.keio.ac.jp/en/org/kgri/news/20260126-01/",
+  "sourceName": "慶應義塾大学",
+  "checkedAt": "2026-11-13T21:42:58+00:00"
  }
 }
