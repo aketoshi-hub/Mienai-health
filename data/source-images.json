@@ -272,14 +272,15 @@
   "checkedAt": "2026-11-12T07:33:40+00:00"
  },
  "acc-baduanjin-blood-pressure-trial": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "http://www.acc.org/-/media/9E7FA8BE7B44449AB9993CC9237EF455.png",
-  "file": "images/src/acc-baduanjin-blood-pressure-trial.jpg",
   "cropped": true,
   "kind": "article",
   "sourcePageUrl": "https://www.acc.org/about-acc/press-releases/2026/02/18/14/58/ancient-mind-body-practice-proven-to-lower-blood-pressure-in-clinical-trial",
   "sourceName": "American College of Cardiology（米国心臓病学会）",
-  "checkedAt": "2026-11-13T21:43:00+00:00"
+  "checkedAt": "2026-11-13T21:43:00+00:00",
+  "manualBlock": true,
+  "reason": "サイト共通のロゴ画像だったので外した（人が確認、取り直さない）"
  },
  "kyoto-su-yamaga-onsen-study": {
   "ok": true,
@@ -320,13 +321,14 @@
   "checkedAt": "2026-11-13T21:42:56+00:00"
  },
  "keio-chill-brain-music-interface": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.keio.ac.jp/ogp-keio.webp",
-  "file": "images/src/keio-chill-brain-music-interface.jpg",
   "cropped": true,
   "kind": "article",
   "sourcePageUrl": "https://www.keio.ac.jp/en/org/kgri/news/20260126-01/",
   "sourceName": "慶應義塾大学",
-  "checkedAt": "2026-11-13T21:42:58+00:00"
+  "checkedAt": "2026-11-13T21:42:58+00:00",
+  "manualBlock": true,
+  "reason": "サイト共通のロゴ画像だったので外した（人が確認、取り直さない）"
  }
 }
