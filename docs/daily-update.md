@@ -9,7 +9,7 @@
 - 3本のうち、少なくとも1本は日本、1本は海外の情報にする。動画（YouTube）を1本入れてもよい（その場合は `data/videos.json` に追加）
 - `data/articles.json` と `data/videos.json` の `src` / `id` と重複しないこと
 - 信頼できる発信元を優先（公的機関、大学、学術誌、公式サイト、自治体、報道機関、主催団体）。商品の宣伝ページは避ける
-- 写真のある記事を優先する（元記事の画像をサムネに使うため）
+- リンクカード画像（og:image）のある記事を優先する
 - 元のページを実際に開いて読む。検索結果の抜粋だけで書かない
 
 ## 2. 記事を書く（`data/articles.json` の先頭に追加）
@@ -20,11 +20,11 @@
 
 ## 3. 画像を集める
 - 変更を main に commit・push すると、GitHub Actions の「画像を集める」（`find-images.yml`）が自動で動く
-  - 記事：元記事の画像（og:image など）を取ってきて、少し寄るようにトリミングする（`scripts/fetch_source_images.py`）
-  - 動画：YouTube の実際のサムネイルをそのまま使う
-  - 取れなかった記事だけ、予備として Wikimedia Commons の写真を探す
+  - 記事：元サイトがSNS共有用に用意しているリンクカード画像（og:image）を、加工せずに使う（`scripts/fetch_source_images.py`）。本文の写真は使わない
+  - 動画：YouTube の公式サムネイルをそのまま使う
+  - リンクカード画像がない記事は、サイトが記事の題材に合わせて描くイメージ画像になる。題材を自動で選べないときは記事データに `art`（herb / flow / sound / forest / mind / points / globe / star）を入れてよい
 - 10分ほど待ってから pull する（Actions が「画像を更新」という commit を push する）
-- 画像が取れなかった記事は画像なしのままでよい。無関係な画像で埋めない
+- 一般公開ページ（Cloudflare Pages）は main への push で自動的に作り直される（ビルドコマンド `python3 scripts/build.py --public`）
 - pull したら、新しく入った画像（`images/src/<id>.jpg`）を実際に開いて見る。サイト共通のロゴや大学の看板画像など、記事と関係ない画像だったら、`data/source-images.json` のその記事を `"ok": false`、`"manualBlock": true`、`reason` 付きにして画像ファイルを消す（`manualBlock` があると次の実行で取り直さない）
 
 ## 4. 見せる用のページを更新する

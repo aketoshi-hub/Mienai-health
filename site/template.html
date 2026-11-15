@@ -133,23 +133,67 @@ footer p{margin:6px 0;opacity:.85;max-width:720px}
 <footer><div class="in">
   <p><b>ミエナイ健康アーカイブ（仮称）</b></p>
   <p>健康・美容・不思議。気を軸に、まだ科学で評価が定まっていない方法や器具も含めて、世界と日本のヒーリング情報をセレクトして紹介しています。紹介は効果を約束するものではありません。体のことで気になる症状があるときは、医療機関に相談してください。</p>
-  <p>記事の画像は各記事の元サイトから、動画の画像は YouTube のサムネイルを使っています。出典は各ページに表示しています。</p>
+  <p>記事の画像は、各記事の元サイトがSNS共有用に用意しているリンクカード画像を、動画の画像は YouTube の公式サムネイルを使っています。出典は各ページに表示しています。</p>
 </div></footer>
 
 <script>
 const TODAY = new Date();
 /*__DATA__*/
 /* ===== 表示 ===== */
+const KI = x => /気|中医|漢方|レイキ|太極/.test(x.cat||"");
+/* リンクカード画像がない記事には、このサイトで作ったジャンル別のイメージ画像を出す */
+const GENRE_ART = {
+  "気":   {c1:"#1F6F5C", c2:"#9AD3BE", mark:"気"},
+  "健康": {c1:"#2E6B35", c2:"#BFE3B4", mark:"健"},
+  "美容": {c1:"#A0346E", c2:"#F6C9DE", mark:"美"},
+  "不思議": {c1:"#3B2A7A", c2:"#B9A8F0", mark:"玄"}
+};
+/* 記事の題材に合わせた絵柄（元画像の構図はまねず、題材だけ合わせる）。記事データの art で指定もできる */
+const W = 'fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"';
+const MOTIFS = {
+  herb:   `<g ${W} stroke-opacity=".75" stroke-width="4"><path d="M380 300 Q420 170 520 90"/><path d="M430 210 q-60 -10 -80 -60 q60 0 80 60z"/><path d="M455 165 q50 -40 100 -20 q-40 45 -100 20z"/><path d="M470 140 q-30 -50 0 -90 q35 40 0 90z"/><path d="M405 255 q55 -20 95 10 q-50 35 -95 -10z"/></g><g ${W} stroke-opacity=".6" stroke-width="4"><path d="M470 300 h140 q-10 50 -70 50 q-60 0 -70 -50z"/></g>`,
+  flow:   `<g ${W} stroke-opacity=".55" stroke-width="3"><path d="M300 250 C380 120 470 330 560 160 S640 60 660 120"/><path d="M300 200 C380 70 470 280 560 110"/><path d="M300 300 C380 170 470 380 560 210"/></g><circle cx="470" cy="150" r="46" fill="#fff" fill-opacity=".22"/><circle cx="470" cy="150" r="90" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>`,
+  sound:  `<g ${W} stroke-opacity=".6" stroke-width="3"><path d="M280 190 q20 -60 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g><g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"><circle cx="500" cy="190" r="40"/><circle cx="500" cy="190" r="80"/><circle cx="500" cy="190" r="125"/><circle cx="500" cy="190" r="175"/></g><path d="M440 250 h120 q-8 45 -60 45 q-52 0 -60 -45z" fill="#fff" fill-opacity=".35"/>`,
+  forest: `<g fill="#fff"><path d="M300 360 L410 150 L520 360z" fill-opacity=".18"/><path d="M420 360 L540 120 L660 360z" fill-opacity=".25"/></g><g fill="#fff" fill-opacity=".55"><path d="M470 330 l30 -90 l30 90z"/><path d="M520 330 l40 -130 l40 130z"/><path d="M590 330 l25 -70 l25 70z"/></g><circle cx="560" cy="80" r="26" fill="#fff" fill-opacity=".5"/>`,
+  mind:   `<g ${W} stroke-opacity=".7" stroke-width="3"><path d="M480 290 q-60 -60 0 -150 q60 90 0 150z"/><path d="M480 290 q-110 -20 -120 -110 q80 10 120 110z"/><path d="M480 290 q110 -20 120 -110 q-80 10 -120 110z"/><path d="M400 300 h160"/></g><circle cx="480" cy="90" r="22" fill="#fff" fill-opacity=".45"/>`,
+  points: `<g fill="#fff" fill-opacity=".7"><circle cx="420" cy="110" r="7"/><circle cx="480" cy="160" r="7"/><circle cx="540" cy="120" r="7"/><circle cx="500" cy="230" r="7"/><circle cx="440" cy="270" r="7"/><circle cx="580" cy="250" r="7"/></g><g ${W} stroke-opacity=".4" stroke-width="2"><path d="M420 110 L480 160 L540 120 M480 160 L500 230 L440 270 M500 230 L580 250"/></g><g ${W} stroke-opacity=".6" stroke-width="2"><path d="M560 60 L600 20 M380 330 L350 360"/></g>`,
+  globe:  `<g ${W} stroke-opacity=".55" stroke-width="2.5"><circle cx="490" cy="180" r="120"/><ellipse cx="490" cy="180" rx="50" ry="120"/><ellipse cx="490" cy="180" rx="95" ry="120"/><path d="M370 180 h240 M385 120 h210 M385 240 h210"/></g>`,
+  star:   `<path d="M520 70 a80 80 0 1 0 60 140 a64 64 0 1 1 -60 -140z" fill="#fff" fill-opacity=".55"/><g fill="#fff"><circle cx="380" cy="90" r="3"/><circle cx="430" cy="250" r="2.5"/><circle cx="600" cy="280" r="3"/><circle cx="340" cy="190" r="2"/><circle cx="620" cy="60" r="2.5"/><path d="M420 150 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill-opacity=".8"/></g>`
+};
+const MOTIF_RULES = [
+  [/漢方|中医|生薬|食事|菜食|ヴィーガン|アーユル|ハーブ|薬膳|大建中湯/, "herb"],
+  [/鍼|ツボ|経絡|指圧/, "points"],
+  [/音|周波数|波動|サウンド|ボウル|ソルフェジオ/, "sound"],
+  [/森|八ヶ岳|リトリート|自然|山|温泉/, "forest"],
+  [/瞑想|マインドフル|脳|呼吸|ヨガ/, "mind"],
+  [/イベント|サミット|世界|トレンド|フェス/, "globe"],
+  [/ケイシー|宇宙|引き寄せ|量子|不思議|遠隔|リーディング/, "star"],
+  [/気功|気|太極|レイキ|八段錦/, "flow"]
+];
+const GENRE_MOTIF = {"気":"flow","健康":"herb","美容":"forest","不思議":"star"};
+function genreArt(x){
+  const key = KI(x) ? "気" : (GENRE_ART[x.genre] ? x.genre : "健康");
+  const g = GENRE_ART[key];
+  const text = (x.cat||"") + " " + (x.t||"");
+  let m = x.art && MOTIFS[x.art] ? x.art : null;
+  if(!m){ for(const [re,k] of MOTIF_RULES){ if(re.test(text)){ m=k; break; } } }
+  m = m || GENRE_MOTIF[key];
+  const label = (x.cat||key).slice(0,12);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${g.c1}"/><stop offset="1" stop-color="${g.c2}"/></linearGradient><radialGradient id="r" cx=".75" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="640" height="360" fill="url(#g)"/><rect width="640" height="360" fill="url(#r)"/>${MOTIFS[m]}<text x="44" y="300" font-family="Shippori Mincho B1,Hiragino Mincho ProN,Yu Mincho,serif" font-size="120" font-weight="800" fill="#fff" fill-opacity=".92">${g.mark}</text><text x="48" y="80" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#fff" fill-opacity=".9">${label.replace(/[&<>]/g,"")}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+for (const x of [...ARTICLES, ...VIDEOS]) {
+  if (!x.img) { x.img = genreArt(x); x.imgCaption = "イメージ画像（このサイトで作成）"; x.imgCredit = ""; x.imgNd = false; x.imgSource = null; }
+}
 const isNew = d => (TODAY - new Date(d)) / 864e5 <= 3;
 const fmt = d => d.replace(/-/g,".");
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ytThumb = id => null;
 const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
-const KI = x => /気|中医|漢方|レイキ|太極/.test(x.cat||"");
 const genreTag = x => x.genre ? `<span class="tag g-${{'健康':'h','美容':'b','不思議':'m'}[x.genre]||'h'}">${x.genre}</span>` : "";
 const regionTag = r => r==="jp" ? '<span class="tag jp">日本</span>' : '<span class="tag intl">海外・日本語まとめ</span>';
 const img = (src,alt="") => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="noImg(this)">` : "";
-window.noImg = el => { const card = el.closest(".card,.mini"); const par = el.parentElement; if(par.classList.contains("th")) par.remove(); else el.remove(); if(card) card.classList.add("noimg"); };
+window.noImg = el => { if(!el.dataset.fb && el.dataset.g){ el.dataset.fb=1; el.src=el.dataset.g; return; } const card = el.closest(".card,.mini"); const par = el.parentElement; if(par.classList.contains("th")) par.remove(); else el.remove(); if(card) card.classList.add("noimg"); };
 
 function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}${genreTag(a)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
 function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}${genreTag(v)}<span class="tag">${v.cat}</span></span>`;}
