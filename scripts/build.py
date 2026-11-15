@@ -1,7 +1,8 @@
 """data/ と images/ から、見せる用の1枚のHTML（dist/index.html）を作る。
 
-- 画像は元記事の画像・YouTube サムネイル（data/source-images.json）を優先し、
+- 画像は元記事のリンクカード画像（og:image）・YouTube 公式サムネイル（data/source-images.json）を優先し、
   なければ Wikimedia Commons でライセンス確認できた画像（data/images.json の approved）を使う
+- --public を付けると一般公開用の public/index.html を作る（画像は元のURLをそのまま表示）
 - 画像はファイルの中に埋め込む（Claude のページは外部画像を読めないため）
 - 記事ページには画像ごとのクレジットを表示する
 """
@@ -11,6 +12,7 @@ import base64
 import io
 import json
 import mimetypes
+import re
 import sys
 from pathlib import Path
 
@@ -41,6 +43,10 @@ def load(name):
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--public", action="store_true", help="一般公開用（public/index.html）。画像は元のURLを表示する")
+    public = ap.parse_args().public
     articles = load("articles.json")
     videos = load("videos.json")
     ev = load("evidence-levels.json")
@@ -63,18 +69,19 @@ def main() -> None:
         item.pop("entities", None)
         s = src_images.get(item["id"])
         r = chosen.get(item["id"])
-        if s and s.get("ok") and (ROOT / s["file"]).exists():
-            # 元記事の画像（トリミング済み）／YouTube の実際のサムネイルを優先する
-            item["img"] = encode_image(ROOT / s["file"], max_width=1000)
+        if s and s.get("ok") and s.get("ogCard") and (public or (ROOT / s["file"]).exists()):
+            # 元記事のリンクカード画像（og:image）／YouTube の公式サムネイル。加工なし
+            # 一般公開ページは元のURLをそのまま表示、Claude の見せるページは埋め込み（外部画像を読めないため）
+            item["img"] = s["imageUrl"] if public else encode_image(ROOT / s["file"], max_width=1000)
             if s["kind"] == "video":
                 item["imgCredit"] = f"サムネイル：YouTube（{item.get('ch', '')}）"
             else:
-                item["imgCredit"] = f"画像：{item.get('srcName', '元記事')}（元記事より・トリミング）"
+                item["imgCredit"] = f"画像：{item.get('srcName', '元記事')} のリンクカード画像"
             item["imgCaption"] = None
-            item["imgNd"] = False
+            item["imgNd"] = s["kind"] != "video"  # 記事の画像は切り取らずに全体を表示
             item["imgSource"] = s.get("sourcePageUrl")
             item["imgLicenseUrl"] = None
-        elif r:
+        elif r and not public:
             path = ROOT / r["file"]
             item["img"] = encode_image(path)
             item["imgCredit"] = credit_line(r)
@@ -95,9 +102,21 @@ def main() -> None:
     )
     tpl = (ROOT / "site" / "template.html").read_text()
     out = tpl.replace("/*__DATA__*/", data)
-    (ROOT / "dist").mkdir(exist_ok=True)
-    (ROOT / "dist" / "index.html").write_text(out)
-    print(f"dist/index.html を作成（記事 {len(articles)}、動画 {len(videos)}、画像つき {sum(1 for x in articles + videos if x.get('img'))}）")
+    if public:
+        out = out.replace('<meta name="referrer" content="no-referrer">\n', "")
+        out = out.replace('<meta name="robots" content="noindex,nofollow,noimageindex">\n', "")
+        out = out.replace(' referrerpolicy="no-referrer"', "")
+        out = re.sub(r'<div class="notice">.*?</div></div>\n', "", out)
+        out = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
+               '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+               '<meta name="description" content="セレクトした、今あなたに必要なヒーリング情報。気を軸に、健康・美容・不思議の情報を世界と日本から。">\n'
+               '</head>\n<body>\n' + out + '\n</body>\n</html>\n')
+        dest = ROOT / "public" / "index.html"
+    else:
+        dest = ROOT / "dist" / "index.html"
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(out)
+    print(f"{dest.relative_to(ROOT)} を作成（記事 {len(articles)}、動画 {len(videos)}、画像つき {sum(1 for x in articles + videos if x.get('img'))}）")
 
 
 if __name__ == "__main__":

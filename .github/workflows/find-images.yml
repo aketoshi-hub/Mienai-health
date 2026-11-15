@@ -1,4 +1,4 @@
-name: 画像を集める（元記事の画像・YouTubeサムネ）
+name: 画像を集める（リンクカード画像・YouTube公式サムネ）
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - data/articles.json
       - data/videos.json
+      - scripts/fetch_source_images.py
   workflow_dispatch:
     inputs:
       ids:

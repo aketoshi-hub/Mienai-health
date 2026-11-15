@@ -1,14 +1,13 @@
-"""元記事の画像（og:image など）と YouTube のサムネイルを取ってきて images/src/ に保存する。
+"""元記事のリンクカード画像（og:image）と YouTube の公式サムネイルを取ってきて images/src/ に保存する。
 
-- 記事：元ページの og:image → twitter:image → 本文の最初の大きな画像 の順に探す
+- 記事：元サイトがSNS共有用に用意している og:image → twitter:image だけを使う（本文の画像は使わない）
   （記事データに sourceOgImage があればそれを最初に試す）
-- 記事の画像は少し寄るように、上下左右を切り落として 16:9 にトリミングする
-- 動画：YouTube の実際のサムネイル（maxresdefault → sddefault → hqdefault）。
-  黒帯が入る小さいサイズのときだけ黒帯を切り落とす
+- 加工はしない（縮小のみ）。一般公開ページでは元のURLをそのまま表示し、ファイルは Claude の見せるページ用
+- 動画：YouTube の公式サムネイル（maxresdefault → sddefault → hqdefault）をそのまま
 - 結果は data/source-images.json に記録する。失敗しても止めずに次へ進む
 - 取得済みのものは飛ばす（--force で取り直し）
 
-このサイトは一般公開せず、リンクを知っている人だけに見せる前提（Aketoshiさんの判断、2026-11-12）。
+2026-11-15 Aketoshiさんの判断で、記事はリンクカード画像（加工なし）・動画は公式サムネで一般公開する。
 """
 from __future__ import annotations
 
@@ -75,18 +74,10 @@ def candidates(item: dict) -> list[str]:
         body, final = fetch(item["src"])
         p = ImgFinder()
         p.feed(body.decode("utf-8", "replace"))
-        for k in ("og:image", "og:image:secure_url", "og:image:url", "twitter:image", "twitter:image:src", "image_src"):
+        # 元サイトがSNS共有用に用意しているリンクカード画像（og:image / twitter:image）だけを使う
+        for k in ("og:image", "og:image:secure_url", "og:image:url", "twitter:image", "twitter:image:src"):
             if k in p.meta:
                 urls.append(urllib.parse.urljoin(final, p.meta[k]))
-        for im in p.imgs:
-            if SKIP_IMG.search(im["src"]):
-                continue
-            w = re.sub(r"\D", "", im["w"])
-            if w and int(w) < 300:
-                continue
-            urls.append(urllib.parse.urljoin(final, im["src"]))
-            if len(urls) > 8:
-                break
     except Exception as e:  # noqa: BLE001
         print(f"  元ページを開けませんでした: {e}")
     seen, out = set(), []
@@ -156,8 +147,8 @@ def article_image(item: dict) -> dict:
             print(f"  小さすぎるので飛ばします: {url} {im.size}")
             continue
         path = OUT_DIR / f"{item['id']}.jpg"
-        save_jpeg(crop_zoom(im), path)
-        return {"ok": True, "imageUrl": url, "file": str(path.relative_to(ROOT)), "cropped": True}
+        save_jpeg(im, path)  # トリミングなどの加工はしない（縮小のみ）
+        return {"ok": True, "imageUrl": url, "file": str(path.relative_to(ROOT)), "cropped": False, "ogCard": True}
     return {"ok": False, "reason": "使える画像が見つからない"}
 
 
@@ -174,11 +165,9 @@ def video_image(vid: str) -> dict:
             continue
         if size == "maxresdefault" and im.width <= 120:  # 存在しないときの灰色の小さい画像
             continue
-        if size != "maxresdefault":
-            im = trim_black_bars(im)
         path = OUT_DIR / f"yt-{vid}.jpg"
-        save_jpeg(im, path)
-        return {"ok": True, "imageUrl": url, "file": str(path.relative_to(ROOT)), "cropped": False}
+        save_jpeg(im, path)  # 公式サムネイルをそのまま（縮小のみ）
+        return {"ok": True, "imageUrl": url, "file": str(path.relative_to(ROOT)), "cropped": False, "ogCard": True}
     return {"ok": False, "reason": "サムネイルを取得できない"}
 
 
@@ -202,7 +191,7 @@ def main() -> None:
         old = records.get(iid)
         if old and old.get("manualBlock"):
             continue  # 人が見て外した画像（ロゴなど）は取り直さない
-        if old and old.get("ok") and not args.force and (ROOT / old["file"]).exists():
+        if old and old.get("ok") and old.get("ogCard") and not args.force and (ROOT / old["file"]).exists():
             continue
         print(f"[{kind}] {iid}")
         try:
