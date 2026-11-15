@@ -3,161 +3,177 @@
   "ok": true,
   "imageUrl": "https://files.nccih.nih.gov/new-qi-gong-tai-chi-gettyimages-1311602647-square.jpg",
   "file": "images/src/qigong-nih.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.nccih.nih.gov/health/qigong-what-you-need-to-know",
   "sourceName": "NCCIH（米国国立補完統合衛生センター）",
-  "checkedAt": "2026-11-12T07:22:35+00:00"
+  "checkedAt": "2026-11-15T08:20:34+00:00"
  },
  "uclahealth-sound": {
   "ok": true,
   "imageUrl": "https://www.uclahealth.org/sites/default/files/styles/landscape_16x9_030000_1200x675/public/images/6d/soundbath-blog.jpg?f=41077141&itok=OzOXDEhr",
   "file": "images/src/uclahealth-sound.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.uclahealth.org/news/article/what-sound-therapy-and-could-it-benefit-your-health",
   "sourceName": "UCLA Health",
-  "checkedAt": "2026-11-12T07:22:37+00:00"
+  "checkedAt": "2026-11-15T08:20:36+00:00"
  },
  "gws-2026": {
   "ok": true,
   "imageUrl": "https://www.globalwellnesssummit.com/wp-content/uploads/2026/02/2026Trends-scaled.png",
   "file": "images/src/gws-2026.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.globalwellnesssummit.com/2026trends/",
   "sourceName": "Global Wellness Summit",
-  "checkedAt": "2026-11-12T07:22:46+00:00"
+  "checkedAt": "2026-11-15T08:20:42+00:00"
  },
  "heartmath-coherence": {
   "ok": true,
   "imageUrl": "https://www.frontiersin.org/api/ipx/w=1200&f=png/https://www.frontiersin.org/files/Articles/290543/fpubh-05-00267-HTML/image_m/fpubh-05-00267-g001.jpg",
   "file": "images/src/heartmath-coherence.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2017.00267/full",
   "sourceName": "Frontiers in Public Health（HeartMath研究所）",
-  "checkedAt": "2026-11-12T07:22:49+00:00"
+  "checkedAt": "2026-11-15T08:20:45+00:00"
  },
  "gwi-mental-2026": {
   "ok": true,
   "imageUrl": "https://globalwellnessinstitute.org/wp-content/uploads/2026/03/Mentail-Wellness-Image.jpeg",
   "file": "images/src/gwi-mental-2026.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://globalwellnessinstitute.org/global-wellness-institute-blog/2026/03/30/mental-wellness-initiative-trends-for-2026/",
   "sourceName": "Global Wellness Institute",
-  "checkedAt": "2026-11-12T07:22:50+00:00"
+  "checkedAt": "2026-11-15T08:20:46+00:00"
  },
  "forest-therapy-64": {
   "ok": true,
   "imageUrl": "https://www.data-max.co.jp/image/article/large/1/0/6/d/106ded97d652d062f229d14859a54dab.jpg",
   "file": "images/src/forest-therapy-64.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.data-max.co.jp/article/29823",
   "sourceName": "NetIB-News（データ・マックス）",
-  "checkedAt": "2026-11-12T07:22:56+00:00"
+  "checkedAt": "2026-11-15T08:20:52+00:00"
  },
  "nagano-forest": {
   "ok": true,
   "imageUrl": "https://www.go-nagano.net/hubfs/Imported_Blog_Media/16526_ext_01_0_L.jpg",
   "file": "images/src/nagano-forest.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.go-nagano.net/hot-springs-and-relaxation/id16526",
   "sourceName": "Go! NAGANO 長野県公式観光サイト",
-  "checkedAt": "2026-11-12T07:22:58+00:00"
+  "checkedAt": "2026-11-15T08:20:54+00:00"
  },
  "plum-village-japan": {
   "ok": true,
   "imageUrl": "https://plumvillage.org/wp-content/uploads/2025/04/RobWalshMedia_L1009910.jpg",
   "file": "images/src/plum-village-japan.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://plumvillage.org/event/tour/plum-village-japan-teaching-tour-2026",
   "sourceName": "Plum Village（公式サイト）",
-  "checkedAt": "2026-11-12T07:23:00+00:00"
+  "checkedAt": "2026-11-15T08:20:55+00:00"
  },
  "G4hkYDjPSFs": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/G4hkYDjPSFs/maxresdefault.jpg",
   "file": "images/src/yt-G4hkYDjPSFs.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=G4hkYDjPSFs",
   "sourceName": "The Diary Of A CEO",
-  "checkedAt": "2026-11-12T07:23:05+00:00"
+  "checkedAt": "2026-11-15T08:21:03+00:00"
  },
  "_vX-_fq-c50": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/_vX-_fq-c50/maxresdefault.jpg",
   "file": "images/src/yt-_vX-_fq-c50.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=_vX-_fq-c50",
   "sourceName": "The Diary Of A CEO",
-  "checkedAt": "2026-11-12T07:23:06+00:00"
+  "checkedAt": "2026-11-15T08:21:04+00:00"
  },
  "GLgKkG44MGo": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/GLgKkG44MGo/maxresdefault.jpg",
   "file": "images/src/yt-GLgKkG44MGo.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=GLgKkG44MGo",
   "sourceName": "Andrew Huberman",
-  "checkedAt": "2026-11-12T07:23:07+00:00"
+  "checkedAt": "2026-11-15T08:21:05+00:00"
  },
  "oNGyNsIRCzU": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/oNGyNsIRCzU/sddefault.jpg",
   "file": "images/src/yt-oNGyNsIRCzU.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=oNGyNsIRCzU",
   "sourceName": "KEEN（キーン）",
-  "checkedAt": "2026-11-12T07:23:09+00:00"
+  "checkedAt": "2026-11-15T08:21:06+00:00"
  },
  "A8AbMtQL_G0": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/A8AbMtQL_G0/maxresdefault.jpg",
   "file": "images/src/yt-A8AbMtQL_G0.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=A8AbMtQL_G0",
   "sourceName": "竹内太極拳 taichichuan",
-  "checkedAt": "2026-11-12T07:23:10+00:00"
+  "checkedAt": "2026-11-15T08:21:08+00:00"
  },
  "owrejS3QhBY": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/owrejS3QhBY/maxresdefault.jpg",
   "file": "images/src/yt-owrejS3QhBY.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=owrejS3QhBY",
   "sourceName": "BOTANIST（ボタニスト）",
-  "checkedAt": "2026-11-12T07:23:11+00:00"
+  "checkedAt": "2026-11-15T08:21:09+00:00"
  },
  "N8CpSLRpcHY": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/N8CpSLRpcHY/maxresdefault.jpg",
   "file": "images/src/yt-N8CpSLRpcHY.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=N8CpSLRpcHY",
   "sourceName": "現代気功師かとう",
-  "checkedAt": "2026-11-12T07:23:12+00:00"
+  "checkedAt": "2026-11-15T08:21:10+00:00"
  },
  "3IZHY-BeX4A": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/3IZHY-BeX4A/maxresdefault.jpg",
   "file": "images/src/yt-3IZHY-BeX4A.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=3IZHY-BeX4A",
   "sourceName": "angela Official Channel",
-  "checkedAt": "2026-11-12T07:23:13+00:00"
+  "checkedAt": "2026-11-15T08:21:11+00:00"
  },
  "tyojyu-kikou-hachidankin": {
   "ok": false,
@@ -165,47 +181,48 @@
   "kind": "article",
   "sourcePageUrl": "https://www.tyojyu.or.jp/net/kenkou-tyoju/shintai-kenkou/kikou.html",
   "sourceName": "健康長寿ネット（公益財団法人長寿科学振興財団）",
-  "checkedAt": "2026-11-14T21:43:07+00:00"
+  "checkedAt": "2026-11-15T08:20:18+00:00"
  },
  "medicalnote-kampo-nantonaku-fucho": {
   "ok": true,
   "imageUrl": "https://senbei-assets-production.s3-ap-northeast-1.amazonaws.com/uploads/nj_article/image/928/f703deecd5.jpg",
   "file": "images/src/medicalnote-kampo-nantonaku-fucho.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://medicalnote.jp/nj_articles/251110-001-AK",
   "sourceName": "メディカルノート",
-  "checkedAt": "2026-11-12T07:33:19+00:00"
+  "checkedAt": "2026-11-15T08:20:20+00:00"
  },
  "umn-reiki-research": {
-  "ok": true,
-  "imageUrl": "https://www.takingcharge.csh.umn.edu/sites/default/files/styles/related_article/public/2-%20stock%20images%202023/anxiety%20and%20depression%20iStock-1455844146.jpg.webp?itok=wIqesyik",
-  "file": "images/src/umn-reiki-research.jpg",
-  "cropped": true,
+  "ok": false,
+  "reason": "使える画像が見つからない",
   "kind": "article",
   "sourcePageUrl": "https://takingcharge.csh.umn.edu/explore-healing-practices/reiki/what-does-research-say-about-reiki",
   "sourceName": "Taking Charge of Your Wellbeing（University of Minnesota）",
-  "checkedAt": "2026-11-12T21:45:02+00:00"
+  "checkedAt": "2026-11-15T08:20:21+00:00"
  },
  "psi-encyclopedia-edgar-cayce": {
   "ok": true,
   "imageUrl": "https://psi-encyclopedia.spr.ac.uk/wp-content/uploads/2019/04/edgar-cayce.jpg",
   "file": "images/src/psi-encyclopedia-edgar-cayce.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://psi-encyclopedia.spr.ac.uk/articles/edgar-cayce",
   "sourceName": "Psi Encyclopedia（Society for Psychical Research）",
-  "checkedAt": "2026-11-12T07:33:25+00:00"
+  "checkedAt": "2026-11-15T08:20:24+00:00"
  },
  "yatsugatake-shinrinyoku-kaori-2026": {
   "ok": true,
   "imageUrl": "https://image.walkerplus.com/wpimg/walkertouch/wtd/event/30/l2/594930.jpg?x=635&notupsize=1",
   "file": "images/src/yatsugatake-shinrinyoku-kaori-2026.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://summer.walkerplus.com/odekake/detail_e/ar0420e594930/",
   "sourceName": "ウォーカープラス",
-  "checkedAt": "2026-11-12T07:33:28+00:00"
+  "checkedAt": "2026-11-15T08:20:26+00:00"
  },
  "global-wellness-summit-2026-phuket": {
   "ok": false,
@@ -213,17 +230,18 @@
   "kind": "article",
   "sourcePageUrl": "https://www.globalwellnesssummit.com/2026-gws-schedule/",
   "sourceName": "Global Wellness Summit 公式サイト",
-  "checkedAt": "2026-11-14T21:43:09+00:00"
+  "checkedAt": "2026-11-15T08:20:28+00:00"
  },
  "nccih-ayurveda-in-depth": {
   "ok": true,
   "imageUrl": "https://files.nccih.nih.gov/mortar-pestle-thinkstockphotos-511064162-square.jpg",
   "file": "images/src/nccih-ayurveda-in-depth.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth",
   "sourceName": "NCCIH（米国立補完統合衛生センター）",
-  "checkedAt": "2026-11-12T07:33:32+00:00"
+  "checkedAt": "2026-11-15T08:20:30+00:00"
  },
  "utokyo-mindfulness-smartwatch-hrv": {
   "ok": false,
@@ -231,7 +249,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.i.u-tokyo.ac.jp/news/files/20260609pr_daily_stress_and.pdf",
   "sourceName": "東京大学大学院情報理工学系研究科（プレスリリース）",
-  "checkedAt": "2026-11-14T21:43:12+00:00"
+  "checkedAt": "2026-11-15T08:20:32+00:00"
  },
  "qigong-double-blind-1993": {
   "ok": false,
@@ -239,37 +257,40 @@
   "kind": "article",
   "sourcePageUrl": "https://www.jstage.jst.go.jp/article/jmbs/2/1/2_KJ00005469267/_article/-char/ja",
   "sourceName": "J-STAGE（人体科学 2巻1号）",
-  "checkedAt": "2026-11-14T21:43:15+00:00"
+  "checkedAt": "2026-11-15T08:20:58+00:00"
  },
  "m8rRzTtP7Tc": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/m8rRzTtP7Tc/sddefault.jpg",
   "file": "images/src/yt-m8rRzTtP7Tc.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=m8rRzTtP7Tc",
   "sourceName": "TEDx Talks",
-  "checkedAt": "2026-11-12T07:33:38+00:00"
+  "checkedAt": "2026-11-15T08:20:59+00:00"
  },
  "Bsa98vRYhrs": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/Bsa98vRYhrs/hqdefault.jpg",
   "file": "images/src/yt-Bsa98vRYhrs.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=Bsa98vRYhrs",
   "sourceName": "Mayo Clinic",
-  "checkedAt": "2026-11-12T07:33:39+00:00"
+  "checkedAt": "2026-11-15T08:21:01+00:00"
  },
  "1G_el6DckcQ": {
   "ok": true,
   "imageUrl": "https://i.ytimg.com/vi/1G_el6DckcQ/maxresdefault.jpg",
   "file": "images/src/yt-1G_el6DckcQ.jpg",
   "cropped": false,
+  "ogCard": true,
   "kind": "video",
   "sourcePageUrl": "https://www.youtube.com/watch?v=1G_el6DckcQ",
   "sourceName": "読売新聞オンライン動画",
-  "checkedAt": "2026-11-12T07:33:40+00:00"
+  "checkedAt": "2026-11-15T08:21:02+00:00"
  },
  "acc-baduanjin-blood-pressure-trial": {
   "ok": false,
@@ -286,31 +307,34 @@
   "ok": true,
   "imageUrl": "https://digitalpr.jp/simg/719/131064/715_400_2026031920093469bbd96eb26c3.jpg",
   "file": "images/src/kyoto-su-yamaga-onsen-study.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://digitalpr.jp/r/131064",
   "sourceName": "京都産業大学（大学プレスセンター経由）",
-  "checkedAt": "2026-11-12T21:44:57+00:00"
+  "checkedAt": "2026-11-15T08:20:14+00:00"
  },
  "cmu-scottie-sound-bath": {
   "ok": true,
   "imageUrl": "https://www.cmu.edu/news/sites/default/files/styles/embedded_max/public/2025-05/soundbath-MWH-1865.jpg.webp?itok=AHrebV70",
   "file": "images/src/cmu-scottie-sound-bath.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.cmu.edu/news/stories/archives/2025/may/a-massage-for-the-brain-scottie-sound-bath-soothes-the-stress-of-everyday-life",
   "sourceName": "Carnegie Mellon University News",
-  "checkedAt": "2026-11-12T21:44:59+00:00"
+  "checkedAt": "2026-11-15T08:20:16+00:00"
  },
  "illinois-taichi-balance-eeg-vr": {
   "ok": true,
   "imageUrl": "https://medicine.illinois.edu/_sitemanager/viewphoto.aspx?id=109300&s=1200",
   "file": "images/src/illinois-taichi-balance-eeg-vr.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://medicine.illinois.edu/news/ci-med-research-tracks-the-secret-sauce-of-tai-chis-effect-on-balance-in-aging",
   "sourceName": "カール・イリノイ医学部（米イリノイ大学）",
-  "checkedAt": "2026-11-13T21:42:53+00:00"
+  "checkedAt": "2026-11-15T08:20:05+00:00"
  },
  "gifu-u-ninjinyoeito-frailty-mice": {
   "ok": false,
@@ -318,7 +342,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.gifu-u.ac.jp/news/research/uploads/20260212press01.pdf",
   "sourceName": "岐阜大学（プレスリリース）",
-  "checkedAt": "2026-11-14T21:43:06+00:00"
+  "checkedAt": "2026-11-15T08:20:09+00:00"
  },
  "keio-chill-brain-music-interface": {
   "ok": false,
@@ -335,21 +359,23 @@
   "ok": true,
   "imageUrl": "https://digitalpr.jp/simg/673/139313/715_400_202607151420126a57188cd49d2.jpg",
   "file": "images/src/showa-daikenchuto-trpv1-bloodflow.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://digitalpr.jp/r/139313",
   "sourceName": "昭和医科大学（プレスリリース）",
-  "checkedAt": "2026-11-14T21:42:57+00:00"
+  "checkedAt": "2026-11-15T08:20:00+00:00"
  },
  "rmit-panda-acupuncture-emergency": {
   "ok": true,
   "imageUrl": "https://www.rmit.edu.au/assets/rmit-images/news/2026/oct/panda/panda-1220x732.jpg",
   "file": "images/src/rmit-panda-acupuncture-emergency.jpg",
-  "cropped": true,
+  "cropped": false,
+  "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/oct/acupuncture-emergency-department",
   "sourceName": "RMIT大学（オーストラリア）",
-  "checkedAt": "2026-11-14T21:43:01+00:00"
+  "checkedAt": "2026-11-15T08:20:03+00:00"
  },
  "ucsd-dispenza-7day-retreat-study": {
   "ok": false,
