@@ -24,7 +24,8 @@
   - 動画：YouTube の公式サムネイルをそのまま使う
   - リンクカード画像がない記事は、サイトが記事の題材に合わせて描くイメージ画像になる。題材を自動で選べないときは記事データに `art`（herb / flow / sound / forest / mind / points / globe / star）を入れてよい
 - 10分ほど待ってから pull する（Actions が「画像を更新」という commit を push する）
-- 一般公開ページ（Cloudflare Pages）は main への push で自動的に作り直される（ビルドコマンド `python3 scripts/build.py --public`）
+- 一般公開サイト https://mienai-health.pages.dev （Cloudflare Pages）は main への push で自動的に作り直される（ビルドコマンド `python3 scripts/build.py --public`）。記事ごとのページ `/articles/<id>/`・動画 `/videos/<id>/`・sitemap.xml も自動で増える
+- 記事の `id` は公開URLになるので、英小文字・数字・ハイフンだけにし、あとから変えない
 - pull したら、新しく入った画像（`images/src/<id>.jpg`）を実際に開いて見る。サイト共通のロゴや大学の看板画像など、記事と関係ない画像だったら、`data/source-images.json` のその記事を `"ok": false`、`"manualBlock": true`、`reason` 付きにして画像ファイルを消す（`manualBlock` があると次の実行で取り直さない）
 
 ## 4. 見せる用のページを更新する
