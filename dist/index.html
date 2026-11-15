@@ -186,6 +186,7 @@ function genreArt(x){
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 for (const x of [...ARTICLES, ...VIDEOS]) {
+  x.fb = genreArt(x);  // 元の画像が表示できなかったときの代わり
   if (!x.img) { x.img = genreArt(x); x.imgCaption = "イメージ画像（このサイトで作成）"; x.imgCredit = ""; x.imgNd = false; x.imgSource = null; }
 }
 const isNew = d => (TODAY - new Date(d)) / 864e5 <= 3;
@@ -195,26 +196,26 @@ const ytThumb = id => null;
 const ytUrl = id => `https://www.youtube.com/watch?v=${id}`;
 const genreTag = x => x.genre ? `<span class="tag g-${{'健康':'h','美容':'b','不思議':'m'}[x.genre]||'h'}">${x.genre}</span>` : "";
 const regionTag = r => r==="jp" ? '<span class="tag jp">日本</span>' : '<span class="tag intl">海外・日本語まとめ</span>';
-const img = (src,alt="") => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="noImg(this)">` : "";
+const img = (src,alt="",fb="") => src ? `<img src="${esc(src)}" alt="${esc(alt)}"${fb&&fb!==src?` data-g="${fb}"`:""} loading="lazy" referrerpolicy="no-referrer" onerror="noImg(this)">` : "";
 window.noImg = el => { if(!el.dataset.fb && el.dataset.g){ el.dataset.fb=1; el.src=el.dataset.g; return; } const card = el.closest(".card,.mini"); const par = el.parentElement; if(par.classList.contains("th")) par.remove(); else el.remove(); if(card) card.classList.add("noimg"); };
 
 function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}${genreTag(a)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
 function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}${genreTag(v)}<span class="tag">${v.cat}</span></span>`;}
 
-function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="#a-${a.id}">${a.img?`<div class="th">${img(a.img,a.t)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
-function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="#v-${v.id}">${v.img?`<div class="th${v.imgNd?' nd':''}">${img(v.img,v.t)}</div>`:''}<div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
+function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="#a-${a.id}">${a.img?`<div class="th">${img(a.img,a.t,a.fb)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
+function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="#v-${v.id}">${v.img?`<div class="th${v.imgNd?' nd':''}">${img(v.img,v.t,v.fb)}</div>`:''}<div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
 
 function home(){
   const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
-  const byDate=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date)); const f=byDate.find(a=>a.img)||byDate[0];
+  const byDate=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date)); const f=byDate.find(a=>a.img&&a.img!==a.fb)||byDate[0];
   const side=all.filter(x=>x.id!==f.id).slice(0,4);
   const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
   return `<div class="in">
   <div class="hero">
-    <a class="feat" href="#a-${f.id}">${img(f.img,f.t)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
+    <a class="feat" href="#a-${f.id}">${img(f.img,f.t,f.fb)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
     <div class="side"><h3 class="lbl">新着</h3><ol>${side.map(x=>{
       const href=x.k==="a"?`#a-${x.id}`:`#v-${x.id}`, src=x.img;
-      return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
+      return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
   ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="#ki">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
   <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="#japan">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
@@ -250,7 +251,7 @@ function articlePage(a){
   return `<div class="in"><div class="art">
   <div class="crumb"><a href="#home">ホーム</a> › <a href="#${a.region==="jp"?"japan":"world"}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
   <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載</span>
-  ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}${a.imgSource?` ／ <a href="${esc(a.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}${a.imgLicenseUrl?` ／ <a href="${esc(a.imgLicenseUrl)}" target="_blank" rel="noopener">ライセンス</a>`:""}</p>`:''}
+  ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t,a.fb)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}${a.imgSource?` ／ <a href="${esc(a.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}${a.imgLicenseUrl?` ／ <a href="${esc(a.imgLicenseUrl)}" target="_blank" rel="noopener">ライセンス</a>`:""}</p>`:''}
   ${a.region==="intl"?`<div class="say"><b>海外の記事を日本語でまとめました。</b> 元の記事は${a.lang}です。正確な内容は元の記事で確認してください。</div>`:''}
   <p class="lead">${a.lead}</p>
   ${a.sections.map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}
@@ -265,7 +266,7 @@ function videoPage(v){
   return `<div class="in"><div class="art">
   <div class="crumb"><a href="#home">ホーム</a> › <a href="#videos">動画</a></div>
   <h1>${v.t}</h1>${vidTags(v)} <span class="date">${fmt(v.date)} 掲載</span>
-  ${v.img?`<div class="heroimg${v.imgNd?" nd":""}">${img(v.img,v.t)}</div><p class="credit">${v.imgCaption?esc(v.imgCaption)+"。":""}${esc(v.imgCredit||"")}${v.imgSource?` ／ <a href="${esc(v.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}</p>`:""}
+  ${v.img?`<div class="heroimg${v.imgNd?" nd":""}">${img(v.img,v.t,v.fb)}</div><p class="credit">${v.imgCaption?esc(v.imgCaption)+"。":""}${esc(v.imgCredit||"")}${v.imgSource?` ／ <a href="${esc(v.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}</p>`:""}
   
   <p class="lead">${v.note}</p>
   <div class="box"><dl><dt>チャンネル</dt><dd>${v.ch}</dd><dt>元のタイトル</dt><dd>${esc(v.orig)}</dd></dl></div>
