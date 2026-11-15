@@ -1,7 +1,7 @@
 
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noimageindex">
-<title>ミエナイ健康アーカイブ</title>
+<title>__SITE_NAME__</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -118,7 +118,7 @@ footer p{margin:6px 0;opacity:.85;max-width:720px}
 </style>
 
 <header class="top"><div class="in">
-  <a class="logo" href="#home">ミエナイ健康アーカイブ<small>セレクトした、今あなたに必要なヒーリング情報</small></a>
+  <a class="logo" href="#home">__SITE_NAME__<small>セレクトした、今あなたに必要なヒーリング情報</small></a>
   <nav class="g" id="nav">
     <a href="#home" data-r="home">ホーム</a>
     <a href="#ki" data-r="ki">気</a>
@@ -131,13 +131,17 @@ footer p{margin:6px 0;opacity:.85;max-width:720px}
 <div class="notice"><div class="in">リンクを知っている人だけに見せている試作版です（一般公開していません）。</div></div>
 <main id="view"></main>
 <footer><div class="in">
-  <p><b>ミエナイ健康アーカイブ（仮称）</b></p>
+  <p><b>__SITE_NAME__</b></p>
   <p>健康・美容・不思議。気を軸に、まだ科学で評価が定まっていない方法や器具も含めて、世界と日本のヒーリング情報をセレクトして紹介しています。紹介は効果を約束するものではありません。体のことで気になる症状があるときは、医療機関に相談してください。</p>
   <p>記事の画像は、各記事の元サイトがSNS共有用に用意しているリンクカード画像を、動画の画像は YouTube の公式サムネイルを使っています。出典は各ページに表示しています。</p>
+  <p>運営：__OPERATOR__ ／ __CONTACT_HTML__</p>
 </div></footer>
 
 <script>
 const TODAY = new Date();
+const isStatic = () => typeof SITE_STATIC !== "undefined" && SITE_STATIC === true;
+/* リンク先：試作ページ（1ファイル）は #a-記事ID、一般公開サイトは /articles/記事ID/ のような本当のURL */
+const H = r => !isStatic() ? "#"+r : r==="home" ? "/" : r.startsWith("a-") ? `/articles/${r.slice(2)}/` : r.startsWith("v-") ? `/videos/${r.slice(2)}/` : `/${r}/`;
 /*__DATA__*/
 /* ===== 表示 ===== */
 const KI = x => /気|中医|漢方|レイキ|太極/.test(x.cat||"");
@@ -199,8 +203,8 @@ window.noImg = el => { if(!el.dataset.fb && el.dataset.g){ el.dataset.fb=1; el.s
 function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}${genreTag(a)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
 function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}${genreTag(v)}<span class="tag">${v.cat}</span></span>`;}
 
-function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="#a-${a.id}">${a.img?`<div class="th">${img(a.img,a.t,a.fb)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
-function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="#v-${v.id}">${v.img?`<div class="th${v.imgNd?' nd':''}">${img(v.img,v.t,v.fb)}</div>`:''}<div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
+function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="${H("a-"+a.id)}">${a.img?`<div class="th">${img(a.img,a.t,a.fb)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
+function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="${H("v-"+v.id)}">${v.img?`<div class="th${v.imgNd?' nd':''}">${img(v.img,v.t,v.fb)}</div>`:''}<div class="b">${vidTags(v)}<h3>${v.t}</h3><span class="src">${v.ch} ・ ${fmt(v.date)}</span></div></a>`;}
 
 function home(){
   const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
@@ -209,15 +213,15 @@ function home(){
   const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
   return `<div class="in">
   <div class="hero">
-    <a class="feat" href="#a-${f.id}">${img(f.img,f.t,f.fb)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
+    <a class="feat" href="${H("a-"+f.id)}">${img(f.img,f.t,f.fb)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
     <div class="side"><h3 class="lbl">新着</h3><ol>${side.map(x=>{
-      const href=x.k==="a"?`#a-${x.id}`:`#v-${x.id}`, src=x.img;
+      const href=H((x.k==="a"?"a-":"v-")+x.id), src=x.img;
       return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
-  ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="#ki">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
-  <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="#japan">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
-  <section class="blk"><div class="sh"><h2>海外の記事 <span class="tag intl">日本語でまとめ</span></h2><a href="#world">すべて見る →</a></div><div class="grid">${intl.map(artCard).join("")}</div></section>
-  <section class="blk"><div class="sh"><h2>注目の動画</h2><a href="#videos">すべて見る →</a></div>
+  ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="${H("ki")}">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
+  <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="${H("japan")}">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
+  <section class="blk"><div class="sh"><h2>海外の記事 <span class="tag intl">日本語でまとめ</span></h2><a href="${H("world")}">すべて見る →</a></div><div class="grid">${intl.map(artCard).join("")}</div></section>
+  <section class="blk"><div class="sh"><h2>注目の動画</h2><a href="${H("videos")}">すべて見る →</a></div>
     <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャストから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").slice(0,3).map(vidCard).join("")}</div>
     <h3 class="subh"><span class="tag jp">日本</span>日本のYouTubeから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").slice(0,3).map(vidCard).join("")}</div>
   </section></div>`;
@@ -246,8 +250,8 @@ function videosPage(){
 function articlePage(a){
   const rel=ARTICLES.filter(x=>x.region===a.region&&x.id!==a.id).slice(0,3);
   return `<div class="in"><div class="art">
-  <div class="crumb"><a href="#home">ホーム</a> › <a href="#${a.region==="jp"?"japan":"world"}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
-  <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載</span>
+  <div class="crumb"><a href="${H("home")}">ホーム</a> › <a href="${H(a.region==="jp"?"japan":"world")}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
+  <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載 ・ 文：${esc(a.author||SITE.author)}</span>
   ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t,a.fb)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}${a.imgSource?` ／ <a href="${esc(a.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}${a.imgLicenseUrl?` ／ <a href="${esc(a.imgLicenseUrl)}" target="_blank" rel="noopener">ライセンス</a>`:""}</p>`:''}
   ${a.region==="intl"?`<div class="say"><b>海外の記事を日本語でまとめました。</b> 元の記事は${a.lang}です。正確な内容は元の記事で確認してください。</div>`:''}
   <p class="lead">${a.lead}</p>
@@ -261,7 +265,7 @@ function articlePage(a){
 function videoPage(v){
   const rel=VIDEOS.filter(x=>x.region===v.region&&x.id!==v.id).slice(0,3);
   return `<div class="in"><div class="art">
-  <div class="crumb"><a href="#home">ホーム</a> › <a href="#videos">動画</a></div>
+  <div class="crumb"><a href="${H("home")}">ホーム</a> › <a href="${H("videos")}">動画</a></div>
   <h1>${v.t}</h1>${vidTags(v)} <span class="date">${fmt(v.date)} 掲載</span>
   ${v.img?`<div class="heroimg${v.imgNd?" nd":""}">${img(v.img,v.t,v.fb)}</div><p class="credit">${v.imgCaption?esc(v.imgCaption)+"。":""}${esc(v.imgCredit||"")}${v.imgSource?` ／ <a href="${esc(v.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}</p>`:""}
   
@@ -271,6 +275,12 @@ function videoPage(v){
   ${rel.length?`<section class="blk"><div class="sh"><h2>ほかの動画</h2></div><div class="grid">${rel.map(vidCard).join("")}</div></section>`:''}
   </div></div>`;
 }
+function contactHtml(){
+  const c=SITE.contact||"";
+  if(!c) return "準備中";
+  const href=/^https?:/.test(c)?c:"mailto:"+c;
+  return `<a href="${esc(href)}">${esc(c.replace(/^mailto:/,""))}</a>`;
+}
 function aboutPage(){
   return `<div class="in"><div class="art"><h1>このサイトについて</h1>
   <p class="lead">セレクトした、今あなたに必要なヒーリング情報。健康・美容・不思議の3つのジャンルで、気を軸に、世界と日本から集めています。</p>
@@ -279,10 +289,21 @@ function aboutPage(){
   <h2>タグの見方</h2>
   <ul><li><span class="tag jp">日本</span> 日本の情報</li><li><span class="tag intl">海外・日本語まとめ</span> 海外の情報を日本語の記事にまとめたもの</li><li><span class="tag yt">動画</span> YouTubeの動画</li><li><span class="tag g-h">健康</span><span class="tag g-b">美容</span><span class="tag g-m">不思議</span> ジャンル</li><li><span class="tag new">NEW</span> 掲載から3日以内</li><li><span class="tag ev">研究の段階</span> その情報がどこまで調べられているか</li></ul>
   <h2>大事にしていること</h2>
-  <p>「効く」「治る」とは書きません。どこまで研究されていて、何がまだ分かっていないかを一緒に伝えます。同じ方法でも、感じ方は人それぞれです。</p></div></div>`;
+  <p>「効く」「治る」とは書きません。どこまで研究されていて、何がまだ分かっていないかを一緒に伝えます。同じ方法でも、感じ方は人それぞれです。</p>
+  <h2>運営者・お問い合わせ</h2>
+  <div class="box"><dl><dt>サイト名</dt><dd>${esc(SITE.name)}</dd><dt>運営</dt><dd>${esc(SITE.operator)}</dd><dt>記事</dt><dd>${esc(SITE.author)}</dd><dt>お問い合わせ</dt><dd>${contactHtml()}</dd></dl></div>
+  <p>掲載内容・画像についてのご連絡（削除や修正のご依頼を含む）は、上のお問い合わせ先までお寄せください。確認のうえ、すみやかに対応します。</p></div></div>`;
 }
-function route(){
-  const h=location.hash.slice(1)||"home";
+function curRoute(){
+  if(!isStatic()) return location.hash.slice(1)||"home";
+  const p=location.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+  if(!p.length) return "home";
+  if(p[0]==="articles"&&p[1]) return "a-"+p[1];
+  if(p[0]==="videos"&&p[1]) return "v-"+p[1];
+  return p[0];
+}
+function route(first){
+  const h=curRoute();
   let html, r=h;
   if(h.startsWith("a-")){const a=ARTICLES.find(x=>x.id===h.slice(2)); html=a?articlePage(a):home(); r=a?(a.region==="jp"?"japan":"world"):"home";}
   else if(h.startsWith("v-")){const v=VIDEOS.find(x=>x.id===h.slice(2)); html=v?videoPage(v):home(); r="videos";}
@@ -295,9 +316,15 @@ function route(){
   document.getElementById("view").innerHTML=html;
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catFilter=b.dataset.c;route();});
-  window.scrollTo(0,0);
+  if(!(isStatic()&&first)) window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",()=>{catFilter="すべて";route();});
-route();
+if(isStatic()){
+  /* 古い #a-記事ID などのリンクは、新しいURLへ移す */
+  const old=location.hash.match(/^#((?:a|v)-.+|home|ki|japan|world|videos|about)$/);
+  if(old) location.replace(H(decodeURIComponent(old[1])));
+} else {
+  window.addEventListener("hashchange",()=>{catFilter="すべて";route();});
+}
+route(true);
 </script>
 

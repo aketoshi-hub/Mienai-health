@@ -2,7 +2,8 @@
 
 - 画像は元記事のリンクカード画像（og:image）・YouTube 公式サムネイル（data/source-images.json）を優先し、
   なければ Wikimedia Commons でライセンス確認できた画像（data/images.json の approved）を使う
-- --public を付けると一般公開用の public/index.html を作る（画像は元のURLをそのまま表示）
+- --public を付けると一般公開用の public/ を作る（記事・動画・一覧ごとのページ、robots.txt、sitemap.xml、404。
+  画像は元のURLをそのまま表示）。中身は scripts/build_public.py
 - 画像はファイルの中に埋め込む（Claude のページは外部画像を読めないため）
 - 記事ページには画像ごとのクレジットを表示する
 """
@@ -95,29 +96,40 @@ def main() -> None:
     for item in articles + videos:
         attach(item)
 
+    site = load("site.json")
     data = (
+        (f"const SITE_STATIC = true;\n" if public else "")
+        + f"const SITE = {json.dumps(site, ensure_ascii=False)};\n"
         f"const EV = {json.dumps(ev, ensure_ascii=False)};\n"
         f"const ARTICLES = {json.dumps(articles, ensure_ascii=False)};\n"
         f"const VIDEOS = {json.dumps(videos, ensure_ascii=False)};\n"
     )
     tpl = (ROOT / "site" / "template.html").read_text()
     out = tpl.replace("/*__DATA__*/", data)
+    out = fill_site(out, site)
+    n_img = sum(1 for x in articles + videos if x.get("img"))
     if public:
-        out = out.replace('<meta name="referrer" content="no-referrer">\n', "")
-        out = out.replace('<meta name="robots" content="noindex,nofollow,noimageindex">\n', "")
-        out = out.replace(' referrerpolicy="no-referrer"', "")
-        out = re.sub(r'<div class="notice">.*?</div></div>\n', "", out)
-        out = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
-               '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-               '<meta name="description" content="セレクトした、今あなたに必要なヒーリング情報。気を軸に、健康・美容・不思議の情報を世界と日本から。">\n'
-               '</head>\n<body>\n' + out + '\n</body>\n</html>\n')
-        dest = ROOT / "public" / "index.html"
-    else:
-        dest = ROOT / "dist" / "index.html"
-    dest.parent.mkdir(exist_ok=True)
-    dest.write_text(out)
-    print(f"{dest.relative_to(ROOT)} を作成（記事 {len(articles)}、動画 {len(videos)}、画像つき {sum(1 for x in articles + videos if x.get('img'))}）")
+        from build_public import build_public
+        build_public(out, articles, videos, site, ROOT)
+        print(f"public/ を作成（記事 {len(articles)}、動画 {len(videos)}、画像つき {n_img}）")
+        return
+    (ROOT / "dist").mkdir(exist_ok=True)
+    (ROOT / "dist" / "index.html").write_text(out)
+    print(f"dist/index.html を作成（記事 {len(articles)}、動画 {len(videos)}、画像つき {n_img}）")
 
+
+def fill_site(html_text: str, site: dict) -> str:
+    """テンプレートの __SITE_NAME__ などを data/site.json の値で埋める。"""
+    from html import escape
+    c = site.get("contact") or ""
+    if c:
+        href = c if c.startswith(("http://", "https://", "mailto:")) else "mailto:" + c
+        contact = f'<a href="{escape(href)}">掲載内容・画像についてのご連絡はこちら</a>'
+    else:
+        contact = "お問い合わせ先：準備中"
+    return (html_text.replace("__SITE_NAME__", escape(site["name"]))
+            .replace("__OPERATOR__", escape(site["operator"]))
+            .replace("__CONTACT_HTML__", contact))
 
 if __name__ == "__main__":
     main()
