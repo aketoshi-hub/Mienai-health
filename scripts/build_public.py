@@ -66,13 +66,15 @@ def split_shell(page_html: str) -> tuple[str, str]:
 
 
 def page(head: str, body: str, *, title: str, desc: str, url: str, image: str, og_type: str,
-         site_name: str, view: str = "", nav: str = "", noindex: bool = False) -> str:
+         site_name: str, view: str = "", nav: str = "", noindex: bool = False, verify: str = "") -> str:
     meta = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
         f"<title>{escape(title)}</title>",
         f'<meta name="description" content="{escape(desc)}">',
     ]
+    if verify:
+        meta.append(f'<meta name="google-site-verification" content="{escape(verify)}">')
     if noindex:
         meta.append('<meta name="robots" content="noindex">')
     else:
@@ -144,7 +146,8 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
     newest = max([x["date"] for x in articles + videos] or ["2026-01-01"])
     for path, key, title, desc, typ, nav in lists:
         write(path, page(head, body, title=title, desc=desc, url=base + path, image=site_img,
-                         og_type=typ, view=rendered[key], nav=nav, **common))
+                         og_type=typ, view=rendered[key], nav=nav,
+                         verify=site.get("googleVerification", "") if path == "/" else "", **common))
         sitemap.append((base + path, newest))
     for a in articles:
         path = f"/articles/{a['id']}/"
