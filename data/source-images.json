@@ -181,7 +181,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.tyojyu.or.jp/net/kenkou-tyoju/shintai-kenkou/kikou.html",
   "sourceName": "健康長寿ネット（公益財団法人長寿科学振興財団）",
-  "checkedAt": "2026-11-15T08:20:18+00:00"
+  "checkedAt": "2026-11-15T21:44:58+00:00"
  },
  "medicalnote-kampo-nantonaku-fucho": {
   "ok": true,
@@ -200,7 +200,7 @@
   "kind": "article",
   "sourcePageUrl": "https://takingcharge.csh.umn.edu/explore-healing-practices/reiki/what-does-research-say-about-reiki",
   "sourceName": "Taking Charge of Your Wellbeing（University of Minnesota）",
-  "checkedAt": "2026-11-15T08:20:21+00:00"
+  "checkedAt": "2026-11-15T21:45:00+00:00"
  },
  "psi-encyclopedia-edgar-cayce": {
   "ok": true,
@@ -230,7 +230,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.globalwellnesssummit.com/2026-gws-schedule/",
   "sourceName": "Global Wellness Summit 公式サイト",
-  "checkedAt": "2026-11-15T08:20:28+00:00"
+  "checkedAt": "2026-11-15T21:45:02+00:00"
  },
  "nccih-ayurveda-in-depth": {
   "ok": true,
@@ -249,7 +249,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.i.u-tokyo.ac.jp/news/files/20260609pr_daily_stress_and.pdf",
   "sourceName": "東京大学大学院情報理工学系研究科（プレスリリース）",
-  "checkedAt": "2026-11-15T08:20:32+00:00"
+  "checkedAt": "2026-11-15T21:45:04+00:00"
  },
  "qigong-double-blind-1993": {
   "ok": false,
@@ -257,7 +257,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.jstage.jst.go.jp/article/jmbs/2/1/2_KJ00005469267/_article/-char/ja",
   "sourceName": "J-STAGE（人体科学 2巻1号）",
-  "checkedAt": "2026-11-15T08:20:58+00:00"
+  "checkedAt": "2026-11-15T21:45:07+00:00"
  },
  "m8rRzTtP7Tc": {
   "ok": true,
@@ -342,7 +342,7 @@
   "kind": "article",
   "sourcePageUrl": "https://www.gifu-u.ac.jp/news/research/uploads/20260212press01.pdf",
   "sourceName": "岐阜大学（プレスリリース）",
-  "checkedAt": "2026-11-15T08:20:09+00:00"
+  "checkedAt": "2026-11-15T21:44:57+00:00"
  },
  "keio-chill-brain-music-interface": {
   "ok": false,
@@ -387,5 +387,35 @@
   "checkedAt": "2026-11-14T21:43:03+00:00",
   "manualBlock": true,
   "reason": "ScienceDailyのストック写真（Shutterstock）で研究そのものの画像ではないため外した"
+ },
+ "rutgers-taichi-qigong-sleep-older-men": {
+  "ok": false,
+  "reason": "使える画像が見つからない",
+  "kind": "article",
+  "sourcePageUrl": "https://www.eurekalert.org/news-releases/1150936",
+  "sourceName": "EurekAlert!（Genomic Press／ラトガース大学がん研究所の研究）",
+  "checkedAt": "2026-11-15T21:44:45+00:00"
+ },
+ "aeaj-hinoki-oil-older-adults-sleep": {
+  "ok": true,
+  "imageUrl": "https://digitalpr.jp/simg/2593/143227/715_400_202609091956596aa13b7b86e8e.png",
+  "file": "images/src/aeaj-hinoki-oil-older-adults-sleep.jpg",
+  "cropped": false,
+  "ogCard": true,
+  "kind": "article",
+  "sourcePageUrl": "https://digitalpr.jp/r/143227",
+  "sourceName": "日本アロマ環境協会（プレスリリース）",
+  "checkedAt": "2026-11-15T21:44:49+00:00"
+ },
+ "mpib-vr-forest-bathing-multisensory": {
+  "ok": true,
+  "imageUrl": "https://www.mpg.de/25020594/original-1752134697.png?t=ZXlKM2FXUjBhQ0k2TVRJd01Dd2lhR1ZwWjJoMElqcHVkV3hzTENKbWFYUWlPbTUxYkd3c0ltOWlhbDlwWkNJNk1qVXdNakExT1RSOS0tMzJhNzFlM2Q0ZWVhZWZjNTI5MDU4NGZjOWUwMWVkODk2YTdmMGQwMw",
+  "file": "images/src/mpib-vr-forest-bathing-multisensory.jpg",
+  "cropped": false,
+  "ogCard": true,
+  "kind": "article",
+  "sourcePageUrl": "https://www.mpg.de/25020718/virtual-forest-bathing-alleviates-stress",
+  "sourceName": "マックス・プランク協会（ドイツ）",
+  "checkedAt": "2026-11-15T21:44:54+00:00"
  }
 }
