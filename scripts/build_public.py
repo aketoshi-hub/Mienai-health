@@ -114,6 +114,12 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
     rendered = prerender(page_html)
     head, body = split_shell(page_html)
 
+    # site/static/ のファイルはそのままサイトのルートに置く（Search Console の確認ファイルなど。消さないこと）
+    static_src = root / "site" / "static"
+    if static_src.exists():
+        for f in static_src.iterdir():
+            if f.is_file():
+                shutil.copy2(f, out_dir / f.name)
     # 画像がない記事は、ジャンル別のシェア用画像（site/og/）を使う
     og_src = root / "site" / "og"
     if og_src.exists():
