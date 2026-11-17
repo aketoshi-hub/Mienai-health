@@ -126,7 +126,8 @@
     "lang": "英語",
     "srcDate": "2026-10-08",
     "entities": [],
-    "sourceOgImage": "https://media.timeout.com/images/106455013/image.jpg"
+    "sourceOgImage": "https://media.timeout.com/images/106455013/image.jpg",
+    "top": true
   },
   {
     "id": "beppu-onsen-academia-2025-report",

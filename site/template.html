@@ -36,11 +36,19 @@ nav.g a:hover,nav.g a.on{background:var(--accent-soft);color:var(--accent)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding-block:28px}
 @media (max-width:820px){.hero{grid-template-columns:1fr}}
-.feat{position:relative;border-radius:12px;overflow:hidden;text-decoration:none;background:var(--ink);min-height:320px;display:flex;align-items:flex-end}
+.feat{position:sticky;top:90px;align-self:start;aspect-ratio:4/3;border-radius:12px;overflow:hidden;text-decoration:none;background:var(--ink);min-height:320px;display:flex;align-items:flex-end}
 .feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
 .feat .cap{position:relative;padding:24px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;width:100%}
 .feat h2{font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.4;margin:8px 0 4px;text-wrap:balance}
 .feat p{margin:0;font-size:14px;opacity:.9}
+.feat img,.feat .cap{transition:opacity .35s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.feat.swap img{opacity:0;transform:scale(1.06)}
+.feat.swap .cap{opacity:0;transform:translateY(10px)}
+.mini{border-radius:8px;padding:4px;margin:-4px;transition:background .25s}
+.mini .th img{transition:transform .4s ease}
+.mini.on{background:var(--accent-soft)}
+.mini.on .th img,.mini:hover .th img{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.feat img,.feat .cap{transition:opacity .2s}.feat.swap img,.feat.swap .cap{transform:none}}
 .side h3.lbl{margin:0 0 8px}
 .side ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .mini{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;text-decoration:none;align-items:start}
@@ -239,15 +247,18 @@ function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="${H("v-"+v
 
 function home(){
   const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
-  const byDate=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date)); const f=byDate.find(a=>a.img&&a.img!==a.fb)||byDate[0];
-  const side=all.filter(x=>x.id!==f.id).slice(0,4);
+  const byDate=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date));
+  /* 記事データに "top": true があれば、その記事をトップの大きな枠に出す */
+  const f=ARTICLES.find(a=>a.top)||byDate.find(a=>a.img&&a.img!==a.fb)||byDate[0];
+  const side=[{...f,k:"a"},...all.filter(x=>x.id!==f.id).slice(0,4)];
+  HERO=side;
   const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
   return `<div class="in">
   <div class="hero">
-    <a class="feat" href="${H("a-"+f.id)}">${img(f.img,f.t,f.fb)}<div class="cap">${artTags(f)}<h2>${f.t}</h2><p>${f.srcName}</p></div></a>
-    <div class="side"><h3 class="lbl">新着</h3><ol>${side.map(x=>{
+    <a class="feat" id="feat" href="${H("a-"+f.id)}">${featInner(side[0])}</a>
+    <div class="side"><h3 class="lbl">ピックアップと新着</h3><ol>${side.map((x,i)=>{
       const href=H((x.k==="a"?"a-":"v-")+x.id), src=x.img;
-      return `<li><a class="mini${src?'':' noimg'}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
+      return `<li><a class="mini${src?'':' noimg'}${i===0?' on':''}" data-i="${i}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
   ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="${H("ki")}">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
   <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="${H("japan")}">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
@@ -256,6 +267,24 @@ function home(){
     <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャストから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").slice(0,3).map(vidCard).join("")}</div>
     <h3 class="subh"><span class="tag jp">日本</span>日本のYouTubeから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").slice(0,3).map(vidCard).join("")}</div>
   </section></div>`;
+}
+let HERO=[];
+function featInner(x){ return `${img(x.img,x.t,x.fb)}<div class="cap">${x.k==="v"?vidTags(x):artTags(x)}<h2>${x.t}</h2><p>${x.k==="v"?x.ch:x.srcName}</p></div>`; }
+/* 新着のサムネにカーソルを乗せる（キーボードならフォーカス）と、上の大きな枠がその記事にぬるっと切り替わる */
+function bindHero(){
+  const feat=document.getElementById("feat"); if(!feat||!feat.classList) return;
+  let cur=0, timer=null;
+  const show=i=>{
+    if(i===cur) return; cur=i; const x=HERO[i];
+    document.querySelectorAll(".mini[data-i]").forEach(m=>m.classList.toggle("on",+m.dataset.i===i));
+    clearTimeout(timer); feat.classList.add("swap");
+    timer=setTimeout(()=>{ feat.innerHTML=featInner(x); feat.href=H((x.k==="v"?"v-":"a-")+x.id);
+      void feat.offsetWidth; feat.classList.remove("swap"); },220);
+  };
+  document.querySelectorAll(".mini[data-i]").forEach(m=>{
+    if(window.matchMedia&&window.matchMedia("(hover:hover)").matches) m.addEventListener("mouseenter",()=>show(+m.dataset.i));
+    m.addEventListener("focus",()=>show(+m.dataset.i));
+  });
 }
 let catFilter="すべて";
 function listPage(region){
@@ -353,6 +382,7 @@ function route(first){
   document.getElementById("view").innerHTML=html;
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catFilter=b.dataset.c;route();});
+  bindHero();
   if(!(isStatic()&&first)) window.scrollTo(0,0);
 }
 if(isStatic()){
