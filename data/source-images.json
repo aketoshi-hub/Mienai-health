@@ -490,15 +490,16 @@
   "checkedAt": "2026-11-17T21:43:42+00:00"
  },
  "waseda-far-infrared-wear-sleep-study": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.waseda.jp/inst/cro/assets/uploads/2026/01/shutterstock_2614879825-940x627.jpg",
-  "file": "images/src/waseda-far-infrared-wear-sleep-study.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.waseda.jp/inst/cro/news/2026/01/16/20740",
   "sourceName": "早稲田大学 総合研究機構（睡眠研究所）",
-  "checkedAt": "2026-11-17T21:43:51+00:00"
+  "checkedAt": "2026-11-17T21:43:51+00:00",
+  "manualBlock": true,
+  "reason": "og:imageがShutterstockのマイクの写真で記事と関係ないため外す"
  },
  "axios-gen-z-digital-detox-boom": {
   "ok": false,
