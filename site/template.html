@@ -46,8 +46,7 @@ nav.g a:hover,nav.g a.on{background:var(--accent-soft);color:var(--accent)}
 .feat.swap .cap{opacity:0;transform:translateY(10px)}
 .mini{border-radius:8px;padding:4px;margin:-4px;transition:background .25s}
 .mini .th img{transition:transform .4s ease}
-.mini.on{background:var(--accent-soft)}
-.mini.on .th img,.mini:hover .th img{transform:scale(1.06)}
+
 @media (prefers-reduced-motion:reduce){.feat img,.feat .cap{transition:opacity .2s}.feat.swap img,.feat.swap .cap{transform:none}}
 .side h3.lbl{margin:0 0 8px}
 .side ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -130,6 +129,17 @@ footer p{margin:6px 0;opacity:.85;max-width:720px}
 .fav.big.on{color:var(--ink);border-color:#E0A100;background:#FFF4D6}
 @media (prefers-color-scheme: dark){.fav.big.on{background:#3A2F12}}
 .fav.big .s{font-size:18px;color:#E0A100}
+/* カーソルを乗せると、カードがサムネごとふわっと大きくなる（PCなどカーソルのある端末だけ） */
+@media (hover:hover){
+  .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .15s;will-change:transform}
+  .card:hover,.card:focus-visible{transform:scale(1.07);z-index:3;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+  .card:hover .th img{transform:none}
+  .mini{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .35s}
+  .mini:hover,.mini:focus-visible{transform:scale(1.05);z-index:3;background:var(--surface);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+  .feat{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+  .feat:hover{transform:scale(1.02);box-shadow:0 20px 44px rgba(0,0,0,.25)}
+}
+@media (hover:hover) and (prefers-reduced-motion:reduce){.card:hover,.mini:hover,.feat:hover,.mini:hover{transform:none}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -256,9 +266,9 @@ function home(){
   return `<div class="in">
   <div class="hero">
     <a class="feat" id="feat" href="${H("a-"+f.id)}">${featInner(side[0])}</a>
-    <div class="side"><h3 class="lbl">ピックアップと新着</h3><ol>${side.map((x,i)=>{
+    <div class="side"><h3 class="lbl">新着</h3><ol>${side.map((x,i)=>{
       const href=H((x.k==="a"?"a-":"v-")+x.id), src=x.img;
-      return `<li><a class="mini${src?'':' noimg'}${i===0?' on':''}" data-i="${i}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
+      return `<li><a class="mini${src?'':' noimg'}" data-i="${i}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
   ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="${H("ki")}">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
   <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="${H("japan")}">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
@@ -382,7 +392,6 @@ function route(first){
   document.getElementById("view").innerHTML=html;
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r));
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{catFilter=b.dataset.c;route();});
-  bindHero();
   if(!(isStatic()&&first)) window.scrollTo(0,0);
 }
 if(isStatic()){
