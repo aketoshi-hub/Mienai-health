@@ -343,15 +343,16 @@ function home(){
   /* トップの大きな枠はいつも最新の日付の記事。"top": true は、その記事が最新の日付のときだけ効く（翌日の更新で自動的に外れる） */
   const latest=byDate[0].date;
   const f=ARTICLES.find(a=>a.top&&a.date===latest)||byDate.find(a=>a.date===latest&&a.img&&a.img!==a.fb)||byDate.find(a=>a.img&&a.img!==a.fb)||byDate[0];
-  const side=[{...f,k:"a"},...all.filter(x=>x.id!==f.id).slice(0,4)];
-  HERO=side;
+  /* 右の新着リストには、大きな枠に出した記事を入れない */
+  const side=all.filter(x=>x.id!==f.id).slice(0,5);
+  HERO=[{...f,k:"a"},...side];
   const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
   return `<div class="in">
   <div class="hero">
-    <a class="feat" id="feat" href="${H("a-"+f.id)}">${featInner(side[0])}</a>
+    <a class="feat" id="feat" href="${H("a-"+f.id)}">${featInner({...f,k:"a"})}</a>
     <div class="side"><h3 class="lbl">新着</h3><ol>${side.map((x,i)=>{
       const href=H((x.k==="a"?"a-":"v-")+x.id), src=x.img;
-      return `<li><a class="mini${src?'':' noimg'}" data-i="${i}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
+      return `<li><a class="mini${src?'':' noimg'}" data-i="${i+1}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
   ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="${H("ki")}">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
   <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="${H("japan")}">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
