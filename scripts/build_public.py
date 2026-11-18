@@ -28,7 +28,7 @@ NODE_DUMP = """
 ;(() => {
   const out = {
     home: home(), ki: kiPage(), japan: (catFilter="すべて", listPage("jp")),
-    world: (catFilter="すべて", listPage("intl")), videos: videosPage(), favs: favsPage(), about: aboutPage(),
+    world: (catFilter="すべて", listPage("intl")), videos: videosPage(), favs: favsPage(), saved: savedPage(), about: aboutPage(),
     a: {}, v: {}, img: {}
   };
   for (const a of ARTICLES) { out.a[a.id] = articlePage(a); out.img[a.id] = a.img; }
@@ -37,7 +37,7 @@ NODE_DUMP = """
 })();
 """
 
-NAV = {"home": "/", "ki": "/ki/", "japan": "/japan/", "world": "/world/", "videos": "/videos/", "favs": "/favs/", "about": "/about/"}
+NAV = {"home": "/", "ki": "/ki/", "japan": "/japan/", "world": "/world/", "videos": "/videos/", "favs": "/favs/", "saved": "/saved/", "about": "/about/"}
 
 
 def prerender(page_html: str) -> dict:
@@ -156,7 +156,9 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
                          verify=site.get("googleVerification", "") if path == "/" else "", **common))
         sitemap.append((base + path, newest))
     # お気に入り（閲覧者のブラウザに保存）：検索には載せない
-    write("/favs/", page(head, body, title=f"お気に入り｜{name}", desc=site["description"], url=base + "/favs/",
+    write("/saved/", page(head, body, title=f"保存した記事｜{name}", desc=site["description"], url=base + "/saved/",
+                         image=site_img, og_type="website", view=rendered["saved"], nav="saved", noindex=True, **common))
+    write("/favs/", page(head, body, title=f"いいね｜{name}", desc=site["description"], url=base + "/favs/",
                          image=site_img, og_type="website", view=rendered["favs"], nav="favs", noindex=True, **common))
     for a in articles:
         path = f"/articles/{a['id']}/"
