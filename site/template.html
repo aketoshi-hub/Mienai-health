@@ -258,8 +258,9 @@ function vidCard(v){return `<a class="card${v.img?'':' noimg'}" href="${H("v-"+v
 function home(){
   const all=[...ARTICLES.map(a=>({...a,k:"a"})),...VIDEOS.map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
   const byDate=[...ARTICLES].sort((x,y)=>y.date.localeCompare(x.date));
-  /* 記事データに "top": true があれば、その記事をトップの大きな枠に出す */
-  const f=ARTICLES.find(a=>a.top)||byDate.find(a=>a.img&&a.img!==a.fb)||byDate[0];
+  /* トップの大きな枠はいつも最新の日付の記事。"top": true は、その記事が最新の日付のときだけ効く（翌日の更新で自動的に外れる） */
+  const latest=byDate[0].date;
+  const f=ARTICLES.find(a=>a.top&&a.date===latest)||byDate.find(a=>a.date===latest&&a.img&&a.img!==a.fb)||byDate.find(a=>a.img&&a.img!==a.fb)||byDate[0];
   const side=[{...f,k:"a"},...all.filter(x=>x.id!==f.id).slice(0,4)];
   HERO=side;
   const jp=ARTICLES.filter(a=>a.region==="jp").slice(0,3), intl=ARTICLES.filter(a=>a.region==="intl").slice(0,3);
