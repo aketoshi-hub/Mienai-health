@@ -116,6 +116,11 @@ section.blk{padding-block:24px}
 .box dt{color:var(--muted)} .box dd{margin:0;overflow-wrap:anywhere}
 .btn{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:11px 22px;border-radius:999px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:700}
 .btn.yt{background:var(--yt);color:#fff}
+.view{margin:36px 0 8px;background:var(--accent-soft);border-radius:12px;padding:18px 20px 8px}
+.art .view .vh,.view .vh{font-family:var(--display);font-size:20px;margin:0 0 4px;color:var(--accent);padding-left:0;border-left:0}
+.view .vn{font-size:12px;color:var(--muted);margin:0 0 10px}
+.view h3{font-size:14px;margin:14px 0 2px;color:var(--accent)}
+.view p{margin:0 0 10px}
 .say{background:var(--surface);border-left:4px solid var(--intl);padding:12px 16px;margin:18px 0;font-size:14px;border-radius:0 8px 8px 0}
 .say b{color:var(--intl)}
 footer{background:var(--ink);color:var(--bg);margin-top:40px;padding-block:28px;font-size:13px}
@@ -282,7 +287,7 @@ function saveBtn(k, big){ const on=isSaved(k); return big
   : `<button type="button" class="sv${on?' on':''}" data-sv="${k}" aria-pressed="${on}" aria-label="保存" onclick="toggleSave(event)">${on?BM_ON:BM_OFF}</button>`; }
 function snapshot(k){
   const t=k.slice(0,1), id=k.slice(2), x=(t==="a"?ARTICLES:VIDEOS).find(y=>y.id===id); if(!x) return null;
-  const keep=t==="a"?["id","region","cat","genre","ev","date","t","lead","sections","src","srcName","lang","srcDate"]:["id","region","cat","genre","date","t","note","ch","orig"];
+  const keep=t==="a"?["id","region","cat","genre","ev","date","t","lead","sections","view","src","srcName","lang","srcDate"]:["id","region","cat","genre","date","t","note","ch","orig"];
   const d={}; keep.forEach(f=>{ if(x[f]!==undefined) d[f]=x[f]; });
   return {k, savedAt:new Date().toISOString(), d};
 }
@@ -321,7 +326,7 @@ function savedPage(){
   const fmtAt=s=>{ const d=new Date(s); return isNaN(d)?"":`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`; };
   const one=x=>{ const d=x.d, isA=x.k[0]==="a", live=(isA?ARTICLES:VIDEOS).some(y=>y.id===d.id);
     const body=isA
-      ? `<p class="lead">${d.lead||""}</p>${(d.sections||[]).map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}<p class="meta">発信元：${d.srcName||""}（${d.srcDate||""}）</p>`
+      ? `<p class="lead">${d.lead||""}</p>${(d.sections||[]).map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}${viewHtml(d.view)}<p class="meta">発信元：${d.srcName||""}（${d.srcDate||""}）</p>`
       : `<p class="lead">${d.note||""}</p><p class="meta">チャンネル：${d.ch||""}</p>`;
     return `<details class="saved"><summary>${isA?'':'<span class="tag yt">動画</span> '}<h3>${d.t}</h3><span class="meta">${fmt(d.date)} 掲載 ・ ${fmtAt(x.savedAt)} に保存</span></summary>
     <div class="body">${body}<div class="acts">${live?`<a class="sbtn" href="${H((isA?"a-":"v-")+d.id)}">記事ページを開く</a>`:''}<a class="sbtn" href="${esc(isA?d.src:ytUrl(d.id))}" target="_blank" rel="noopener">${isA?'元の記事':'YouTube'} ↗</a><button type="button" class="sbtn del" onclick="removeSaved('${x.k}')">保存をやめる</button></div></div></details>`; };
@@ -406,6 +411,7 @@ function videosPage(){
   <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャスト・研究者</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").map(vidCard).join("")}</div>
   <h3 class="subh"><span class="tag jp">日本</span>日本のYouTube</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").map(vidCard).join("")}</div></section></div>`;
 }
+function viewHtml(v){ return v?`<section class="view"><h2 class="vh">フラリの見解</h2><p class="vn">元の記事に書かれていることを、客観的に整理しました。</p><h3>どんな内容か</h3><p>${v.about}</p><h3>まとめ</h3><p>${v.sum}</p></section>`:""; }
 function articlePage(a){
   const rel=ARTICLES.filter(x=>x.region===a.region&&x.id!==a.id).slice(0,3);
   return `<div class="in"><div class="art">
@@ -415,6 +421,7 @@ function articlePage(a){
   ${a.region==="intl"?`<div class="say"><b>海外の記事を日本語でまとめました。</b> 元の記事は${a.lang}です。正確な内容は元の記事で確認してください。</div>`:''}
   <p class="lead">${a.lead}</p>
   ${a.sections.map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}
+  ${viewHtml(a.view)}
   <h2>情報源</h2>
   <div class="box"><dl><dt>発信元</dt><dd>${a.srcName}</dd><dt>元の言語</dt><dd>${a.lang}</dd><dt>元の掲載</dt><dd>${a.srcDate}</dd><dt>研究の段階</dt><dd>${EV[a.ev]}</dd></dl></div>
   <a class="btn" href="${esc(a.src)}" target="_blank" rel="noopener">元の記事を読む ↗</a>
