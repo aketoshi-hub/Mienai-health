@@ -120,7 +120,9 @@ section.blk{padding-block:24px}
 .art .view .vh,.view .vh{font-family:var(--display);font-size:20px;margin:0 0 4px;color:var(--accent);padding-left:0;border-left:0}
 .view .vn{font-size:12px;color:var(--muted);margin:0 0 10px}
 .view h3{font-size:14px;margin:14px 0 2px;color:var(--accent)}
-.view p{margin:0 0 10px}
+.view p{margin:0 0 12px}
+.view .vt{font-family:var(--display);font-size:18px;line-height:1.5;margin:4px 0 2px;color:var(--ink)}
+.view .vsum{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 .say{background:var(--surface);border-left:4px solid var(--intl);padding:12px 16px;margin:18px 0;font-size:14px;border-radius:0 8px 8px 0}
 .say b{color:var(--intl)}
 footer{background:var(--ink);color:var(--bg);margin-top:40px;padding-block:28px;font-size:13px}
@@ -411,7 +413,9 @@ function videosPage(){
   <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャスト・研究者</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").map(vidCard).join("")}</div>
   <h3 class="subh"><span class="tag jp">日本</span>日本のYouTube</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").map(vidCard).join("")}</div></section></div>`;
 }
-function viewHtml(v){ return v?`<section class="view"><h2 class="vh">フラリの見解</h2><p class="vn">元の記事に書かれていることを、客観的に整理しました。</p><h3>どんな内容か</h3><p>${v.about}</p><h3>まとめ</h3><p>${v.sum}</p></section>`:""; }
+function viewHtml(v){ if(!v) return "";
+  const body=v.p?v.p.map(x=>`<p>${x}</p>`).join(""):`<p>${v.about||""}</p>`;
+  return `<section class="view"><h2 class="vh">フラリの見解</h2>${v.title?`<p class="vt">${v.title}</p>`:""}<p class="vn">元の記事に書かれていることを、客観的に整理しました。</p>${body}<div class="vsum"><h3>まとめ</h3><p>${v.sum}</p></div></section>`; }
 function articlePage(a){
   const rel=ARTICLES.filter(x=>x.region===a.region&&x.id!==a.id).slice(0,3);
   return `<div class="in"><div class="art">
