@@ -419,7 +419,7 @@ function videosPage(){
 }
 function viewHtml(v){ if(!v) return "";
   const body=v.p?v.p.map(x=>`<p>${x}</p>`).join(""):`<p>${v.about||""}</p>`;
-  return `<section class="view"><h2 class="vh">フラリの見解</h2>${v.title?`<p class="vt">${v.title}</p>`:""}<p class="vn">元の記事に書かれていることを、客観的に整理しました。</p>${body}<div class="vsum"><h3>まとめ</h3><p>${v.sum}</p></div></section>`; }
+  return `<section class="view"><h2 class="vh">編集局の見解</h2>${v.title?`<p class="vt">${v.title}</p>`:""}<p class="vn">元の記事に書かれていることを、客観的に整理しました。</p>${body}<div class="vsum"><h3>まとめ</h3><p>${v.sum}</p></div></section>`; }
 function articlePage(a){
   const rel=ARTICLES.filter(x=>x.region===a.region&&x.id!==a.id).slice(0,3);
   return `<div class="in"><div class="art">
