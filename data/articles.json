@@ -110,7 +110,8 @@
     "lang": "日本語",
     "srcDate": "2022-12-21",
     "entities": [],
-    "sourceOgImage": "https://www.kyushu-u.ac.jp/contents_file/contents_files/loader/1/Research/860/icon_img/7edd5669287cd623295c69a179f7a3459855ac13/default/eyecatch.png"
+    "sourceOgImage": "https://www.kyushu-u.ac.jp/contents_file/contents_files/loader/1/Research/860/icon_img/7edd5669287cd623295c69a179f7a3459855ac13/default/eyecatch.png",
+    "art": "flow"
   },
   {
     "id": "uh-connor-integrative-oncology-group-acupuncture",
@@ -165,7 +166,8 @@
     "lang": "英語",
     "srcDate": "2026-07-13",
     "entities": [],
-    "sourceOgImage": "https://cdn.ecancer.org/22688-m.jpg"
+    "sourceOgImage": "https://cdn.ecancer.org/22688-m.jpg",
+    "art": "points"
   },
   {
     "id": "tus-kampo-maoto-goreisan-aquaporin-lecture",
