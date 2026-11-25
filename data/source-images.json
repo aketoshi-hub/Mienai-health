@@ -740,14 +740,15 @@
   "checkedAt": "2026-11-25T21:47:47+00:00"
  },
  "berlin-breathwork-psychedelic-like-therapists": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.psypost.org/wp-content/uploads/2024/02/man-with-closed-eyes-meditating-in-lotus-pose-on-yoga-mat.jpg",
-  "file": "images/src/berlin-breathwork-psychedelic-like-therapists.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.psypost.org/breathwork-can-induce-altered-states-comparable-to-moderate-psychedelic-doses-study-finds/",
   "sourceName": "PsyPost",
-  "checkedAt": "2026-11-25T21:47:48+00:00"
+  "checkedAt": "2026-11-25T21:47:48+00:00",
+  "manualBlock": true,
+  "reason": "Adobe Stockの瞑想イメージ写真で、記事の題材（ブレスワークの研究）そのものではないため外した"
  }
 }
