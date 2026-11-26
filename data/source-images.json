@@ -774,14 +774,15 @@
   "checkedAt": "2026-11-26T21:46:03+00:00"
  },
  "works-singing-bowl-low-frequency-room-shape": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://d2csxpduxe849s.cloudfront.net/media/E32629C6-9347-4F84-81FEAEF7BFA342B3/3E97E346-1F07-4F8C-8AFCDE31F7815679/E04E60B2-42FF-4681-B1D9366EE60BE1B3/WebsiteWebP_XL-FCOGN_Main%20visual_Purple.webp",
-  "file": "images/src/works-singing-bowl-low-frequency-room-shape.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.frontiersin.org/journals/cognition/articles/10.3389/fcogn.2026.1806052/full",
   "sourceName": "Frontiers in Cognition（The Works Research Institute・テュービンゲン大学ほか）",
-  "checkedAt": "2026-11-26T21:46:06+00:00"
+  "checkedAt": "2026-11-26T21:46:06+00:00",
+  "manualBlock": true,
+  "reason": "Frontiers誌の共通ビジュアル（チェスの写真）で記事と関係ないため外した"
  }
 }
