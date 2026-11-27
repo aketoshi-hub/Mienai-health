@@ -27,7 +27,7 @@ var document = {getElementById(){ return __view; }, querySelectorAll(){ return [
 NODE_DUMP = """
 ;(() => {
   const out = {
-    home: home(), ki: kiPage(), japan: (catFilter="すべて", listPage("jp")),
+    home: home(), ki: kiPage(), cancer: (catFilter="すべて", cancerPage()), japan: (catFilter="すべて", listPage("jp")),
     world: (catFilter="すべて", listPage("intl")), videos: videosPage(), favs: favsPage(), saved: savedPage(), about: aboutPage(),
     a: {}, v: {}, img: {}
   };
@@ -37,7 +37,7 @@ NODE_DUMP = """
 })();
 """
 
-NAV = {"home": "/", "ki": "/ki/", "japan": "/japan/", "world": "/world/", "videos": "/videos/", "favs": "/favs/", "saved": "/saved/", "about": "/about/"}
+NAV = {"home": "/", "ki": "/ki/", "cancer": "/cancer/", "japan": "/japan/", "world": "/world/", "videos": "/videos/", "favs": "/favs/", "saved": "/saved/", "about": "/about/"}
 
 
 def prerender(page_html: str) -> dict:
@@ -143,6 +143,7 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
     lists = [
         ("/", "home", f"{name}｜{site['tagline']}", site["description"], "website", "home"),
         ("/ki/", "ki", f"気｜{name}", "このサイトの軸、気。気功・中医学・漢方・レイキ・太極拳など、気にまつわる記事と動画。", "website", "ki"),
+        ("/cancer/", "cancer", f"がんと民間療法｜{name}", "気功、食事療法、ハーブ、ケイシー療法など、がんと向き合う人のあいだで語られてきた民間療法を世界中から集め、分かっていることと分かっていないことを整理しています。標準治療の代わりではありません。", "website", "cancer"),
         ("/japan/", "japan", f"日本の記事｜{name}", "日本の研究・施設・取り組みを紹介します。", "website", "japan"),
         ("/world/", "world", f"海外の記事｜{name}", "海外のヒーリング情報を、日本語の記事にまとめています。", "website", "world"),
         ("/videos/", "videos", f"動画｜{name}", "世界と日本のYouTubeから、見て楽しめるヒーリングの動画を選んでいます。", "website", "videos"),
