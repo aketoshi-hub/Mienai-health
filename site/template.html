@@ -11,13 +11,14 @@
   --accent:#23715F; --accent-soft:#DCEDE7;
   --jp:#B4232F; --jp-soft:#FBE5E6; --intl:#1F5FA8; --intl-soft:#E1ECF8; --yt:#C4302B;
   --new:#C2410C;
+  --ca:#8E3B5E; --ca-soft:#F7E9EF; --ca-line:#E9CBD8;
   --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
   --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#10171B; --surface:#172127; --ink:#E4ECEE; --muted:#97A7AD; --line:#2A3740;
-  --accent:#6CC3A8; --accent-soft:#1D3530; --jp:#F2727C; --jp-soft:#3A1E21; --intl:#7DB2EE; --intl-soft:#1A2B40; --yt:#FF6B63; --new:#FB8F5A;
+  --accent:#6CC3A8; --accent-soft:#1D3530; --jp:#F2727C; --jp-soft:#3A1E21; --intl:#7DB2EE; --intl-soft:#1A2B40; --yt:#FF6B63; --new:#FB8F5A; --ca:#F29BBE; --ca-soft:#2E1B24; --ca-line:#4A2C3A;
   color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.8}
@@ -89,6 +90,14 @@ section.blk{padding-block:24px}
 .kiband{background:linear-gradient(135deg,var(--accent-soft),transparent);border-radius:14px;padding:22px 22px 26px;margin-top:8px}
 .kiband .sh{border-bottom-color:var(--accent)}
 .kiband .sh h2{color:var(--accent)}
+.caband{background:var(--ca-soft);border:1px solid var(--ca-line);border-radius:14px;padding:22px 22px 26px;margin-top:28px}
+.caband .sh{border-bottom-color:var(--ca)}
+.caband .sh h2{color:var(--ca)}
+.caband .sh a{color:var(--ca)}
+.canote{font-size:13px;line-height:1.75;color:var(--ink);background:var(--surface);border-left:4px solid var(--ca);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 18px}
+.tag.ca{background:var(--ca);color:#fff}
+nav.g a.ca{color:var(--ca);font-weight:700}
+nav.g a.ca:hover,nav.g a.ca.on{background:var(--ca-soft);color:var(--ca)}
 .tag.ev{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
 .feat .tag.ev{color:#fff;border-color:rgba(255,255,255,.5)}
 .date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -176,6 +185,7 @@ footer p{margin:6px 0;opacity:.85;max-width:720px}
   <nav class="g" id="nav">
     <a href="#home" data-r="home">ホーム</a>
     <a href="#ki" data-r="ki">気</a>
+    <a href="#cancer" data-r="cancer" class="ca">がんと民間療法</a>
     <a href="#japan" data-r="japan">日本の記事</a>
     <a href="#world" data-r="world">海外の記事</a>
     <a href="#videos" data-r="videos">動画</a>
@@ -201,6 +211,8 @@ const H = r => !isStatic() ? "#"+r : r==="home" ? "/" : r.startsWith("a-") ? `/a
 /*__DATA__*/
 /* ===== 表示 ===== */
 const KI = x => /気|中医|漢方|レイキ|太極/.test(x.cat||"");
+const CA = x => x.cancer === true;
+const CA_NOTE = `ここで紹介する方法は、がんの標準治療（手術・薬物療法・放射線治療など）の代わりになるものではありません。研究の段階や、公的機関が示している注意点もあわせて載せています。試してみたいものがあるときは、まず主治医に相談してください。標準治療をやめて代替療法だけを選んだ人は、生存率が下がったという研究もあります。`;
 /* リンクカード画像がない記事には、このサイトで作ったジャンル別のイメージ画像を出す */
 const GENRE_ART = {
   "気":   {c1:"#1F6F5C", c2:"#9AD3BE", mark:"気"},
@@ -338,7 +350,7 @@ function savedPage(){
   <div class="acts"><button type="button" class="sbtn" onclick="exportSaved()">書き出す</button><label class="sbtn">読み込む<input type="file" accept="application/json,.json" onchange="importSaved(event)" hidden></label></div><p id="svmsg" class="meta" role="status"></p></div>
   </section></div>`;
 }
-function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${regionTag(a.region)}${genreTag(a)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
+function artTags(a){return `<span class="tags">${isNew(a.date)?'<span class="tag new">NEW</span>':''}${CA(a)?'<span class="tag ca">がん</span>':''}${regionTag(a.region)}${genreTag(a)}<span class="tag">${a.cat}</span><span class="tag ev">${EV[a.ev]}</span></span>`;}
 function vidTags(v){return `<span class="tags">${isNew(v.date)?'<span class="tag new">NEW</span>':''}<span class="tag yt">動画</span>${v.region==="jp"?'<span class="tag jp">日本</span>':'<span class="tag intl">海外</span>'}${genreTag(v)}<span class="tag">${v.cat}</span></span>`;}
 
 function artCard(a){return `<a class="card${a.img?'':' noimg'}" href="${H("a-"+a.id)}">${favBtn("a:"+a.id)}${saveBtn("a:"+a.id)}${a.img?`<div class="th">${img(a.img,a.t,a.fb)}</div>`:''}<div class="b">${artTags(a)}<h3>${a.t}</h3><p>${a.lead}</p><span class="src">${a.srcName} ・ ${fmt(a.date)}</span></div></a>`;}
@@ -362,6 +374,7 @@ function home(){
       return `<li><a class="mini${src?'':' noimg'}" data-i="${i+1}" href="${href}">${src?`<div class="th">${img(src,'',x.fb)}</div>`:''}<div>${x.k==="a"?artTags(x):vidTags(x)}<h4>${x.t}</h4><span class="date">${fmt(x.date)}</span></div></a></li>`}).join("")}</ol></div>
   </div>
   ${(()=>{const k=all.filter(KI).slice(0,6); return k.length?`<section class="blk kiband"><div class="sh"><h2>軸は、気。</h2><a href="${H("ki")}">気の記事をすべて見る →</a></div><div class="grid">${k.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section>`:""})()}
+  ${(()=>{const c=ARTICLES.filter(CA).sort((x,y)=>y.date.localeCompare(x.date)).slice(0,6); return c.length?`<section class="blk caband"><div class="sh"><h2>がんと民間療法</h2><a href="${H("cancer")}">${ARTICLES.filter(CA).length}本の記事をすべて見る →</a></div><p class="canote">気功、食事療法、ハーブ、ケイシー療法、海外のクリニックまで。がんと向き合う人のあいだで語られてきた方法を、世界中から集めています。標準治療の代わりではありません。</p><div class="grid">${c.map(artCard).join("")}</div></section>`:""})()}
   <section class="blk"><div class="sh"><h2>日本の記事 <span class="tag jp">日本</span></h2><a href="${H("japan")}">すべて見る →</a></div><div class="grid">${jp.map(artCard).join("")}</div></section>
   <section class="blk"><div class="sh"><h2>海外の記事 <span class="tag intl">日本語でまとめ</span></h2><a href="${H("world")}">すべて見る →</a></div><div class="grid">${intl.map(artCard).join("")}</div></section>
   <section class="blk"><div class="sh"><h2>注目の動画</h2><a href="${H("videos")}">すべて見る →</a></div>
@@ -403,6 +416,16 @@ function kiPage(){
   return `<div class="in"><section class="blk"><div class="sh"><h2>気</h2><p>このサイトの軸。気功、中医学・漢方、レイキ、太極拳など、気にまつわる記事と動画を集めています。</p></div>
   <div class="grid">${items.map(x=>x.k==="a"?artCard(x):vidCard(x)).join("")}</div></section></div>`;
 }
+function cancerPage(){
+  const items=ARTICLES.filter(CA).sort((x,y)=>y.date.localeCompare(x.date));
+  const cats=["すべて","日本","海外",...new Set(items.map(a=>a.cat))];
+  const shown=items.filter(a=>catFilter==="すべて"||(catFilter==="日本"&&a.region==="jp")||(catFilter==="海外"&&a.region==="intl")||a.cat===catFilter);
+  return `<div class="in"><section class="blk caband" style="margin-top:28px"><div class="sh"><h2>がんと民間療法</h2><p>${items.length}本</p></div>
+  <p class="canote">${CA_NOTE}</p>
+  <p class="meta" style="margin:0 0 14px;font-size:13px;color:var(--muted)">気功・太極拳、食事療法、ハーブやキノコ、ケイシー療法、ヤドリギ、高濃度ビタミンC、海外の代替療法クリニックなど、がんと向き合う人のあいだで語られてきた方法を世界中から集め、分かっていることと分かっていないことを整理しています。</p>
+  <div class="chips">${cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===catFilter}">${c}</button>`).join("")}</div>
+  <div class="grid">${shown.map(artCard).join("")}</div></section></div>`;
+}
 function favsPage(){
   const items=getFavs().map(k=>{ const [t,id]=[k.slice(0,1),k.slice(2)]; const x=(t==="a"?ARTICLES:VIDEOS).find(y=>y.id===id); return x?{...x,k:t}:null; }).filter(Boolean);
   return `<div class="in"><section class="blk"><div class="sh"><h2>★ いいね</h2><p>記事や動画の ☆ を押すと、ここに集まります。新しくいいねしたものが上です。本文ごと残したい記事は、保存ボタンで「保存した記事」へ。</p></div>
@@ -422,6 +445,7 @@ function articlePage(a){
   <div class="crumb"><a href="${H("home")}">ホーム</a> › <a href="${H(a.region==="jp"?"japan":"world")}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
   <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載 ・ 文：${esc(a.author||SITE.author)}</span><br>${favBtn("a:"+a.id,true)}${saveBtn("a:"+a.id,true)}
   ${a.img?`<div class="heroimg${a.imgNd?" nd":""}">${img(a.img,a.t,a.fb)}</div><p class="credit">${a.imgCaption?esc(a.imgCaption)+"。":""}${esc(a.imgCredit||"")}${a.imgSource?` ／ <a href="${esc(a.imgSource)}" target="_blank" rel="noopener">画像の出典ページ</a>`:""}${a.imgLicenseUrl?` ／ <a href="${esc(a.imgLicenseUrl)}" target="_blank" rel="noopener">ライセンス</a>`:""}</p>`:''}
+  ${CA(a)?`<p class="canote" style="margin-top:14px">${CA_NOTE}</p>`:''}
   ${a.region==="intl"?`<div class="say"><b>海外の記事を日本語でまとめました。</b> 元の記事は${a.lang}です。正確な内容は元の記事で確認してください。</div>`:''}
   <p class="lead">${a.lead}</p>
   ${a.sections.map(s=>`<h2>${s.h}</h2>${(s.p||[]).map(p=>`<p>${p}</p>`).join("")}${s.list?`<ul>${s.list.map(l=>`<li>${l}</li>`).join("")}</ul>`:''}`).join("")}
@@ -478,6 +502,7 @@ function route(first){
   if(h.startsWith("a-")){const a=ARTICLES.find(x=>x.id===h.slice(2)); html=a?articlePage(a):home(); r=a?(a.region==="jp"?"japan":"world"):"home";}
   else if(h.startsWith("v-")){const v=VIDEOS.find(x=>x.id===h.slice(2)); html=v?videoPage(v):home(); r="videos";}
   else if(h==="ki") html=kiPage();
+  else if(h==="cancer") html=cancerPage();
   else if(h==="japan") html=listPage("jp");
   else if(h==="world") html=listPage("intl");
   else if(h==="videos") html=videosPage();
@@ -492,7 +517,7 @@ function route(first){
 }
 if(isStatic()){
   /* 古い #a-記事ID などのリンクは、新しいURLへ移す */
-  const old=location.hash.match(/^#((?:a|v)-.+|home|ki|japan|world|videos|favs|saved|about)$/);
+  const old=location.hash.match(/^#((?:a|v)-.+|home|ki|cancer|japan|world|videos|favs|saved|about)$/);
   if(old) location.replace(H(decodeURIComponent(old[1])));
 } else {
   window.addEventListener("hashchange",()=>{catFilter="すべて";route();});
