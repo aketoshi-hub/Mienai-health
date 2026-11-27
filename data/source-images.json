@@ -832,7 +832,7 @@
   "checkedAt": "2026-11-27T22:12:34+00:00"
  },
  "science-feedback-castor-oil-cayce-tumors": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://science.feedback.org/wp-content/uploads/2024/03/castor-oil-only-medically-recognized-laxative-other-alleged-medical-benefits-treating-cancer-lack-scientific-support.png",
   "file": "images/src/science-feedback-castor-oil-cayce-tumors.jpg",
   "cropped": false,
@@ -840,7 +840,9 @@
   "kind": "article",
   "sourcePageUrl": "https://science.feedback.org/review/castor-oil-only-medically-recognized-laxative-other-alleged-medical-benefits-treating-cancer-lack-scientific-support/",
   "sourceName": "Science Feedback",
-  "checkedAt": "2026-11-27T22:12:36+00:00"
+  "checkedAt": "2026-11-27T22:12:36+00:00",
+  "manualBlock": true,
+  "reason": "検証対象の個人のSNS動画のスクリーンショット"
  },
  "yale-alternative-medicine-only-cancer-survival": {
   "ok": true,
@@ -927,7 +929,7 @@
   "checkedAt": "2026-11-27T22:12:54+00:00"
  },
  "ncc-central-hospital-acupuncture-palliative-research": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.ncc.go.jp/ogp/ncch.png",
   "file": "images/src/ncc-central-hospital-acupuncture-palliative-research.jpg",
   "cropped": false,
@@ -935,10 +937,12 @@
   "kind": "article",
   "sourcePageUrl": "https://www.ncc.go.jp/jp/ncch/clinic/palliative_care/020/index.html",
   "sourceName": "国立がん研究センター中央病院",
-  "checkedAt": "2026-11-27T22:13:00+00:00"
+  "checkedAt": "2026-11-27T22:13:00+00:00",
+  "manualBlock": true,
+  "reason": "病院共通のOGP画像（ロゴ）"
  },
  "chiba-cancer-center-hyperthermia-outpatient": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.pref.chiba.lg.jp/shared/site_gan/images/common/ogp.png",
   "file": "images/src/chiba-cancer-center-hyperthermia-outpatient.jpg",
   "cropped": false,
@@ -946,7 +950,9 @@
   "kind": "article",
   "sourcePageUrl": "https://www.pref.chiba.lg.jp/gan/shinryoka/haipasamia.html",
   "sourceName": "千葉県がんセンター",
-  "checkedAt": "2026-11-27T22:13:03+00:00"
+  "checkedAt": "2026-11-27T22:13:03+00:00",
+  "manualBlock": true,
+  "reason": "サイト共通のOGP画像（ロゴ）"
  },
  "mhlw-agaricus-qa-health-food-safety": {
   "ok": false,
