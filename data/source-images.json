@@ -1004,14 +1004,15 @@
   "checkedAt": "2026-11-28T21:43:46+00:00"
  },
  "fitt-gen-z-alpha-wellness-without-extremes": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://insider.fitt.co/wp-content/uploads/2026/08/meg-aghamyan-PKkhMQLDiLo-unsplash-e1787329574927.jpg",
-  "file": "images/src/fitt-gen-z-alpha-wellness-without-extremes.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://insider.fitt.co/younger-consumers-want-wellness-without-extremes/",
   "sourceName": "Fitt Insider（フィット・インサイダー）",
-  "checkedAt": "2026-11-28T21:43:47+00:00"
+  "checkedAt": "2026-11-28T21:43:47+00:00",
+  "manualBlock": true,
+  "reason": "Unsplashの汎用写真（バスケをする若者）で記事の題材そのものではない"
  }
 }
