@@ -237,6 +237,23 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
         f'<language>ja</language><atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>'
         + (f"<lastBuildDate>{rfc822(newest)}</lastBuildDate>" if newest else "") + "".join(items) + "</channel></rss>\n")
 
+    # SNS自動投稿用のRSS（Metricoolが読む）。Xの文字数に収まるよう、本文は「見出し＋リードの1文目」を100字以内に
+    def social_text(a):
+        text = a["t"]
+        first = a["lead"].split("。")[0] + "。" if "。" in a["lead"] else ""
+        if first and len(text) + 1 + len(first) <= 100:
+            text = f"{text}\n{first}"
+        return text
+    sitems = []
+    for a in sorted(articles, key=lambda x: x["date"], reverse=True)[:30]:
+        u = f"{base}/articles/{a['id']}/"
+        sitems.append(f"<item><title>{escape(a['t'])}</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid>"
+                      f"<pubDate>{rfc822(a['date'])}</pubDate><description>{escape(social_text(a))}</description></item>")
+    (out_dir / "social.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        f"<title>{escape(name)}</title><link>{base}/</link><description>{escape(site['description'])}</description>"
+        "<language>ja</language>" + "".join(sitems) + "</channel></rss>\n")
+
     (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
     urls = "\n".join(f"  <url><loc>{escape(u)}</loc><lastmod>{d}</lastmod></url>" for u, d in sitemap)
     (out_dir / "sitemap.xml").write_text(
