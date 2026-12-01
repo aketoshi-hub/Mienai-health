@@ -29,7 +29,7 @@ NODE_DUMP = """
   const out = {
     home: home(), ki: kiPage(), cancer: (catFilter="すべて", cancerPage()), japan: (catFilter="すべて", listPage("jp")),
     world: (catFilter="すべて", listPage("intl")), videos: videosPage(), favs: favsPage(), saved: savedPage(), about: aboutPage(),
-    a: {}, v: {}, img: {}
+    a: {}, v: {}, img: {}, t: Object.fromEntries(Object.keys(THEMES).map(k=>[k, themePage(k)]))
   };
   for (const a of ARTICLES) { out.a[a.id] = articlePage(a); out.img[a.id] = a.img; }
   for (const v of VIDEOS) { out.v[v.id] = videoPage(v); out.img[v.id] = v.img; }
@@ -196,6 +196,13 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
             **({"isBasedOn": a["src"]} if a.get("src") else {}),
         }
 
+    themes = json.loads((root / "data" / "themes.json").read_text())
+    for k, t in themes.items():
+        path = f"/theme/{k}/"
+        write(path, page(head, body, title=f"{t['name']}の研究と取り組み まとめ｜{name}", desc=short(t["intro"]), url=base + path,
+                         image=f"{base}/og/ki.jpg" if k in ("qigong", "taichi", "kampo") else site_img, og_type="website",
+                         view=rendered["t"][k], **common))
+        sitemap.append((base + path, newest))
     for a in articles:
         path = f"/articles/{a['id']}/"
         write(path, page(head, body, title=f"{a['t']}｜{name}", desc=short(a["lead"]), url=base + path,

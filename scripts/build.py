@@ -103,6 +103,7 @@ def main() -> None:
         f"const EV = {json.dumps(ev, ensure_ascii=False)};\n"
         f"const ARTICLES = {json.dumps(articles, ensure_ascii=False)};\n"
         f"const VIDEOS = {json.dumps(videos, ensure_ascii=False)};\n"
+        f"const THEMES = {json.dumps(load('themes.json'), ensure_ascii=False)};\n"
     )
     tpl = (ROOT / "site" / "template.html").read_text()
     out = tpl.replace("/*__DATA__*/", data)
