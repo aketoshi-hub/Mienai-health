@@ -3,7 +3,7 @@
 使い方: python3 scripts/post_x.py <前のコミット>
 - 前のコミットの data/articles.json と今の data/articles.json を比べ、増えた記事だけ投稿する
 - 鍵は環境変数 X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_SECRET（GitHub の Secrets）。なければ何もしない
-- 1回の実行で最大 5 本（暴走よけ）
+- 費用（リンク付き1本0.2ドル）を抑えるため、増えた記事をまとめて1投稿にする
 """
 from __future__ import annotations
 
@@ -80,15 +80,29 @@ def main() -> None:
     base = site["url"].rstrip("/")
     tag = site.get("xHashtags", "")
     print(f"新しい記事 {len(added)} 本")
-    for a in added[:MAX_POSTS]:
-        text = make_text(a, base, tag)
-        print(text.replace("\n", " / "))
-        try:
-            post(text)
-        except urllib.error.HTTPError as e:
-            print("失敗", e.code, e.read()[:300])
-        time.sleep(20)
-
+    if not added:
+        return
+    # 費用を抑えるため、新着をまとめて1投稿（リンクは1本）にする
+    items = added[-3:]
+    head = "今朝の新着" if len(items) > 1 else "新着記事"
+    url = f"{base}/articles/{items[-1]['id']}/" if len(items) == 1 else f"{base}/"
+    budget = 280 - 23 - weight(head) - weight(tag) - 6
+    per = max(20, budget // len(items) - 3)
+    lines = []
+    for a in items:
+        t = a["t"].strip()
+        if weight(t) > per:
+            while weight(t + "…") > per:
+                t = t[:-1]
+            t += "…"
+        lines.append("・" + t)
+    text = "\n".join([head, *lines] + ([tag] if tag else []) + [url])
+    print(text.replace("\n", " / "), weight(text) - weight(url) + 23)
+    try:
+        post(text)
+    except urllib.error.HTTPError as e:
+        print("失敗", e.code, e.read()[:300])
+        raise
 
 if __name__ == "__main__":
     main()
