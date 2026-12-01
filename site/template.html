@@ -438,8 +438,11 @@ function videosPage(){
 function viewHtml(v){ if(!v) return "";
   const body=v.p?v.p.map(x=>`<p>${x}</p>`).join(""):`<p>${v.about||""}</p>`;
   return `<section class="view"><h2 class="vh">編集局の見解</h2>${v.title?`<p class="vt">${v.title}</p>`:""}<p class="vn">元の記事に書かれていることを、客観的に整理しました。</p>${body}<div class="vsum"><h3>まとめ</h3><p>${v.sum}</p></div></section>`; }
+const __bg=t=>{const c=String(t||"").replace(/<[^>]+>/g,"").replace(/[\s、。「」『』（）()・！？!?,.:：…ー-]/g,"");const o=new Set();for(let i=0;i<c.length-1;i++)o.add(c.slice(i,i+2));return o;};
+function relatedOf(a,score,n){const ba=__bg(a.t+(a.lead||""));return ARTICLES.filter(x=>x.id!==a.id).map(x=>{const bx=__bg(x.t+(x.lead||""));let sh=0;for(const k of bx)if(ba.has(k))sh++;return [score(a,x)+Math.min(sh,30)*0.25,x];}).sort((p,q)=>q[0]-p[0]||(q[1].date>p[1].date?1:-1)).slice(0,n).map(v=>v[1]);}
+function newerOf(a,skip,n){const ids=new Set(skip.map(x=>x.id));return ARTICLES.filter(x=>x.id!==a.id&&!ids.has(x.id)).sort((p,q)=>q.date>p.date?1:q.date<p.date?-1:0).slice(0,n);}
 function articlePage(a){
-  const rel=ARTICLES.filter(x=>x.region===a.region&&x.id!==a.id).slice(0,3);
+  const rel=relatedOf(a,(a,x)=>(x.cat===a.cat?5:0)+(x.genre===a.genre?1.5:0)+(x.cancer&&a.cancer?4:0)+(x.region===a.region?0.5:0),6), nw=newerOf(a,rel,4);
   return `<div class="in"><div class="art">
   <div class="crumb"><a href="${H("home")}">ホーム</a> › <a href="${H(a.region==="jp"?"japan":"world")}">${a.region==="jp"?"日本の記事":"海外の記事"}</a></div>
   <h1>${a.t}</h1>${artTags(a)} <span class="date">${fmt(a.date)} 掲載 ・ 文：${esc(a.author||SITE.author)}</span><br>${favBtn("a:"+a.id,true)}${saveBtn("a:"+a.id,true)}
@@ -453,6 +456,7 @@ function articlePage(a){
   <div class="box"><dl><dt>発信元</dt><dd>${a.srcName}</dd><dt>元の言語</dt><dd>${a.lang}</dd><dt>元の掲載</dt><dd>${a.srcDate}</dd><dt>研究の段階</dt><dd>${EV[a.ev]}</dd></dl></div>
   <a class="btn" href="${esc(a.src)}" target="_blank" rel="noopener">元の記事を読む ↗</a>
   ${rel.length?`<section class="blk"><div class="sh"><h2>関連する記事</h2></div><div class="grid">${rel.map(artCard).join("")}</div></section>`:''}
+  ${nw.length?`<section class="blk"><div class="sh"><h2>新着記事</h2></div><div class="grid">${nw.map(artCard).join("")}</div></section>`:''}
   </div></div>`;
 }
 function videoPage(v){

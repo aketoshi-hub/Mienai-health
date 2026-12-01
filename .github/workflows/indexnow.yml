@@ -1,0 +1,31 @@
+name: 新着をBingに知らせる（IndexNow）
+on:
+  push:
+    branches: [main]
+    paths: [data/articles.json, data/videos.json]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cloudflare Pages の公開を待つ
+        run: sleep 240
+      - name: 新しい記事のURLを送る
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          base = "https://mienai-health.pages.dev"
+          a = json.load(open("data/articles.json"))
+          a.sort(key=lambda x: x["date"], reverse=True)
+          urls = [base + "/"] + [f"{base}/articles/{x['id']}/" for x in a[:20]]
+          body = json.dumps({"host": "mienai-health.pages.dev", "key": "14b33e68a418433681479a008c4e09bb", "keyLocation": f"{base}/14b33e68a418433681479a008c4e09bb.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              r = urllib.request.urlopen(req, timeout=30)
+              print("status", r.status, len(urls), "urls")
+          except urllib.error.HTTPError as e:
+              print("status", e.code, e.read()[:300])
+              if e.code not in (200, 202):
+                  raise
+          PY
