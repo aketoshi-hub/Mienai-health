@@ -206,7 +206,7 @@ footer p{margin:6px 0;opacity:.85;max-width:720px}
 const TODAY = new Date();
 const isStatic = () => typeof SITE_STATIC !== "undefined" && SITE_STATIC === true;
 /* リンク先：試作ページ（1ファイル）は #a-記事ID、一般公開サイトは /articles/記事ID/ のような本当のURL */
-const H = r => !isStatic() ? "#"+r : r==="home" ? "/" : r.startsWith("a-") ? `/articles/${r.slice(2)}/` : r.startsWith("v-") ? `/videos/${r.slice(2)}/` : `/${r}/`;
+const H = r => !isStatic() ? "#"+r : r==="home" ? "/" : r.startsWith("a-") ? `/articles/${r.slice(2)}/` : r.startsWith("v-") ? `/videos/${r.slice(2)}/` : r.startsWith("t-") ? `/theme/${r.slice(2)}/` : `/${r}/`;
 /*__DATA__*/
 /* ===== 表示 ===== */
 const KI = x => /気|中医|漢方|レイキ|太極/.test(x.cat||"");
@@ -379,7 +379,7 @@ function home(){
   <section class="blk"><div class="sh"><h2>注目の動画</h2><a href="${H("videos")}">すべて見る →</a></div>
     <h3 class="subh"><span class="tag intl">海外</span>世界のポッドキャストから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="intl").slice(0,3).map(vidCard).join("")}</div>
     <h3 class="subh"><span class="tag jp">日本</span>日本のYouTubeから</h3><div class="grid">${VIDEOS.filter(v=>v.region==="jp").slice(0,3).map(vidCard).join("")}</div>
-  </section></div>`;
+  </section>${themeLinks('')}</div>`;
 }
 let HERO=[];
 function featInner(x){ return `${img(x.img,x.t,x.fb)}<div class="cap">${x.k==="v"?vidTags(x):artTags(x)}<h2>${x.t}</h2><p>${x.k==="v"?x.ch:x.srcName}</p></div>`; }
@@ -409,6 +409,21 @@ function listPage(region){
   return `<div class="in"><section class="blk"><div class="sh"><h2>${title} ${regionTag(region)}</h2><p>${desc}</p></div>
   <div class="chips">${cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===catFilter}">${c}</button>`).join("")}</div>
   <div class="grid">${shown.map(artCard).join("")}</div></section></div>`;
+}
+const themeItems=k=>{const re=new RegExp(THEMES[k].match);return ARTICLES.filter(a=>re.test(a.cat||"")).sort((x,y)=>y.date.localeCompare(x.date));};
+const themesOf=a=>Object.keys(THEMES).filter(k=>new RegExp(THEMES[k].match).test(a.cat||""));
+function themeLinks(cur){return `<section class="blk"><div class="sh"><h2>テーマ別まとめ</h2></div><div class="chips">${Object.keys(THEMES).filter(k=>themeItems(k).length).map(k=>`<a class="chip" href="${H("t-"+k)}"${k===cur?' aria-pressed="true"':''}>${THEMES[k].name}（${themeItems(k).length}）</a>`).join("")}</div></section>`;}
+function themePage(k){
+  const t=THEMES[k], items=themeItems(k), cnt={};
+  items.forEach(a=>cnt[a.ev]=(cnt[a.ev]||0)+1);
+  const jp=items.filter(a=>a.region==="jp").length;
+  return `<div class="in"><div class="art" style="max-width:none">
+  <div class="crumb"><a href="${H("home")}">ホーム</a> › テーマ別まとめ</div>
+  <h1>${t.name}の研究と取り組み まとめ</h1>
+  <p class="lead">${t.intro}</p>
+  <div class="box"><dl><dt>記事の数</dt><dd>${items.length}本（日本${jp}・海外${items.length-jp}）</dd><dt>研究の段階</dt><dd>${Object.entries(cnt).sort((x,y)=>y[1]-x[1]).map(([e,n])=>`${EV[e]||e} ${n}本`).join("、")}</dd><dt>最新の掲載</dt><dd>${items[0]?fmt(items[0].date):""}</dd></dl></div>
+  <p style="font-size:13px;color:var(--muted)">新しい記事が入るたびに、このページも更新されます。同じ方法でも、合う合わないは人によって違います。</p>
+  </div><section class="blk"><div class="grid">${items.map(artCard).join("")}</div></section>${themeLinks(k)}</div>`;
 }
 function kiPage(){
   const items=[...ARTICLES.filter(KI).map(a=>({...a,k:"a"})),...VIDEOS.filter(KI).map(v=>({...v,k:"v"}))].sort((x,y)=>y.date.localeCompare(x.date));
@@ -455,6 +470,7 @@ function articlePage(a){
   <h2>情報源</h2>
   <div class="box"><dl><dt>発信元</dt><dd>${a.srcName}</dd><dt>元の言語</dt><dd>${a.lang}</dd><dt>元の掲載</dt><dd>${a.srcDate}</dd><dt>研究の段階</dt><dd>${EV[a.ev]}</dd></dl></div>
   <a class="btn" href="${esc(a.src)}" target="_blank" rel="noopener">元の記事を読む ↗</a>
+  ${themesOf(a).map(k=>`<p style="margin-top:14px"><a href="${H("t-"+k)}">${THEMES[k].name}の記事まとめを見る（${themeItems(k).length}本） →</a></p>`).join("")}
   ${rel.length?`<section class="blk"><div class="sh"><h2>関連する記事</h2></div><div class="grid">${rel.map(artCard).join("")}</div></section>`:''}
   ${nw.length?`<section class="blk"><div class="sh"><h2>新着記事</h2></div><div class="grid">${nw.map(artCard).join("")}</div></section>`:''}
   </div></div>`;
@@ -497,6 +513,7 @@ function curRoute(){
   if(!p.length) return "home";
   if(p[0]==="articles"&&p[1]) return "a-"+p[1];
   if(p[0]==="videos"&&p[1]) return "v-"+p[1];
+  if(p[0]==="theme"&&p[1]) return "t-"+p[1];
   return p[0];
 }
 function route(first){
@@ -504,6 +521,7 @@ function route(first){
   let html, r=h;
   if(h.startsWith("a-")){const a=ARTICLES.find(x=>x.id===h.slice(2)); html=a?articlePage(a):home(); r=a?(a.region==="jp"?"japan":"world"):"home";}
   else if(h.startsWith("v-")){const v=VIDEOS.find(x=>x.id===h.slice(2)); html=v?videoPage(v):home(); r="videos";}
+  else if(h.startsWith("t-")&&THEMES[h.slice(2)]) html=themePage(h.slice(2));
   else if(h==="ki") html=kiPage();
   else if(h==="cancer") html=cancerPage();
   else if(h==="japan") html=listPage("jp");
