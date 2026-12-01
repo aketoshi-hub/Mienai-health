@@ -1,0 +1,25 @@
+name: 新着記事をXに投稿
+on:
+  push:
+    branches: [main]
+    paths: [data/articles.json]
+  workflow_dispatch:
+concurrency:
+  group: post-x
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Cloudflare Pages の公開を待つ
+        run: sleep 240
+      - name: 増えた記事を投稿
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python3 scripts/post_x.py "${{ github.event.before || 'HEAD~1' }}"
