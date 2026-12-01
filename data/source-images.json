@@ -1095,14 +1095,15 @@
   "checkedAt": "2026-12-01T21:47:51+00:00"
  },
  "montreal-thai-forest-monks-meditation-meg-criticality": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgFB9bguo4O6hTlhGY8feJi6yJvJ-Y4kn-xUeAaAKcn3_RM__o2k5Lfyih8V7ct0lOwME_sbMKGnbViNheiFWQ6d_5b9LrBEojVyPeo6FNnjAzjhdzO7A05O6AT224-wBuj_JDJqMZz7QC7_vheGKzxHdDkSzzHxgTXCnsnj1BMD7NYwTMIDJ3XEIpQ3kc/w1200-h630-p-k-no-nu/innns010526_01_%20(1).jpg",
-  "file": "images/src/montreal-thai-forest-monks-meditation-meg-criticality.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.sflorg.com/2026/01/ns01052601.html",
   "sourceName": "Scientific Frontline（モントリオール大学の発表／論文：Neuroscience of Consciousness）",
-  "checkedAt": "2026-12-01T21:47:53+00:00"
+  "checkedAt": "2026-12-01T21:47:53+00:00",
+  "manualBlock": true,
+  "reason": "元ページのog:imageは生成AIで作った僧侶のイメージ図（研究者のプロンプト）。実在の参加者の写真と誤解されないよう外す"
  }
 }
