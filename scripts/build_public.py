@@ -66,7 +66,7 @@ def split_shell(page_html: str) -> tuple[str, str]:
 
 
 def page(head: str, body: str, *, title: str, desc: str, url: str, image: str, og_type: str,
-         site_name: str, view: str = "", nav: str = "", noindex: bool = False, verify: str = "") -> str:
+         site_name: str, view: str = "", nav: str = "", noindex: bool = False, verify: str = "", ld: dict | None = None) -> str:
     meta = [
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -91,12 +91,35 @@ def page(head: str, body: str, *, title: str, desc: str, url: str, image: str, o
             f'<meta name="twitter:title" content="{escape(title)}">',
             f'<meta name="twitter:description" content="{escape(desc)}">',
             f'<meta name="twitter:image" content="{escape(image)}">',
+            f'<link rel="alternate" type="application/rss+xml" title="{escape(site_name)}" href="{escape(FEED_URL[0])}">',
         ]
+        if ld:
+            meta.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     b = body.replace('<main id="view"></main>', f'<main id="view">{view}</main>', 1)
     if nav:
         b = b.replace(f'data-r="{nav}">', f'data-r="{nav}" class="on">', 1)
     return ("<!doctype html>\n<html lang=\"ja\">\n<head>\n" + "\n".join(meta) + "\n" + head
             + "</head>\n<body>\n" + b + "\n</body>\n</html>\n")
+
+
+FEED_URL = [""]
+
+
+def iso_date(d: str) -> str:
+    """記事の日付（日本時間の日付）を、朝7時（JST）の時刻つきにする"""
+    return f"{d}T07:00:00+09:00"
+
+
+def rfc822(d: str) -> str:
+    y, m, dd = (int(x) for x in d.split("-"))
+    wd = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][__import__("datetime").date(y, m, dd).weekday()]
+    mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]
+    return f"{wd}, {dd:02d} {mon} {y} 07:00:00 +0900"
+
+
+def org(site: dict) -> dict:
+    o = {"@type": "Organization", "name": site.get("publisher") or site["operator"], "url": site["url"]}
+    return o
 
 
 def short(text: str, n: int = 120) -> str:
@@ -111,6 +134,7 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
     out_dir.mkdir()
     base = site["url"].rstrip("/")
     name = site["name"]
+    FEED_URL[0] = f"{base}/feed.xml"
     rendered = prerender(page_html)
     head, body = split_shell(page_html)
 
@@ -154,17 +178,28 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
     for path, key, title, desc, typ, nav in lists:
         write(path, page(head, body, title=title, desc=desc, url=base + path, image=site_img,
                          og_type=typ, view=rendered[key], nav=nav,
-                         verify=site.get("googleVerification", "") if path == "/" else "", **common))
+                         verify=site.get("googleVerification", "") if path == "/" else "", ld=({"@context": "https://schema.org", "@type": "WebSite", "name": name, "url": base + "/", "description": site["description"], "inLanguage": "ja", "publisher": org(site)} if path == "/" else None), **common))
         sitemap.append((base + path, newest))
     # お気に入り（閲覧者のブラウザに保存）：検索には載せない
     write("/saved/", page(head, body, title=f"保存した記事｜{name}", desc=site["description"], url=base + "/saved/",
                          image=site_img, og_type="website", view=rendered["saved"], nav="saved", noindex=True, **common))
     write("/favs/", page(head, body, title=f"いいね｜{name}", desc=site["description"], url=base + "/favs/",
                          image=site_img, og_type="website", view=rendered["favs"], nav="favs", noindex=True, **common))
+    def article_ld(a):
+        return {
+            "@context": "https://schema.org", "@type": "NewsArticle",
+            "headline": a["t"][:110], "description": short(a["lead"], 200),
+            "image": [og_image(a)], "datePublished": iso_date(a["date"]), "dateModified": iso_date(a["date"]),
+            "inLanguage": "ja", "mainEntityOfPage": f"{base}/articles/{a['id']}/",
+            "author": {"@type": "Organization", "name": site.get("author") or name, "url": base + "/about/"},
+            "publisher": org(site),
+            **({"isBasedOn": a["src"]} if a.get("src") else {}),
+        }
+
     for a in articles:
         path = f"/articles/{a['id']}/"
         write(path, page(head, body, title=f"{a['t']}｜{name}", desc=short(a["lead"]), url=base + path,
-                         image=og_image(a), og_type="article", view=rendered["a"][a["id"]],
+                         image=og_image(a), og_type="article", view=rendered["a"][a["id"]], ld=article_ld(a),
                          nav="japan" if a["region"] == "jp" else "world", **common))
         sitemap.append((base + path, a["date"]))
     for v in videos:
@@ -182,6 +217,18 @@ def build_public(page_html: str, articles: list, videos: list, site: dict, root:
     # 404 ページでは表示用 JavaScript を動かさない（トップページの中身に書き換わらないように）
     nf_page = nf_page[: nf_page.rindex("<script>")] + nf_page[nf_page.rindex("</script>") + len("</script>"):]
     (out_dir / "404.html").write_text(nf_page)
+
+    # RSS：新しい記事30本。ニュースアプリやRSSリーダーがここから記事を拾う
+    items = []
+    for a in sorted(articles, key=lambda x: x["date"], reverse=True)[:30]:
+        u = f"{base}/articles/{a['id']}/"
+        items.append(f"<item><title>{escape(a['t'])}</title><link>{u}</link><guid isPermaLink=\"true\">{u}</guid>"
+                     f"<pubDate>{rfc822(a['date'])}</pubDate><description>{escape(short(a['lead'], 300))}</description></item>")
+    (out_dir / "feed.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+        f"<title>{escape(name)}</title><link>{base}/</link><description>{escape(site['description'])}</description>"
+        f'<language>ja</language><atom:link href="{base}/feed.xml" rel="self" type="application/rss+xml"/>'
+        + (f"<lastBuildDate>{rfc822(newest)}</lastBuildDate>" if newest else "") + "".join(items) + "</channel></rss>\n")
 
     (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n")
     urls = "\n".join(f"  <url><loc>{escape(u)}</loc><lastmod>{d}</lastmod></url>" for u, d in sitemap)
