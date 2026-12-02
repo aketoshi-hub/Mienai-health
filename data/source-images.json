@@ -1126,14 +1126,15 @@
   "checkedAt": "2026-12-02T21:45:19+00:00"
  },
  "korea-genz-longevity-consumption": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://img.hankyung.com/photo/202609/AD.45534769.1.jpg",
-  "file": "images/src/korea-genz-longevity-consumption.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://magazine.hankyung.com/business/article/202609020263b",
   "sourceName": "韓経BUSINESS（韓国経済新聞グループ）",
-  "checkedAt": "2026-12-02T21:45:23+00:00"
+  "checkedAt": "2026-12-02T21:45:23+00:00",
+  "manualBlock": true,
+  "reason": "記事の題材（Z世代の長寿消費）と直接関係しない汎用のヨガ写真のため"
  }
 }
