@@ -125,6 +125,12 @@ nav.g a.ca:hover,nav.g a.ca.on{background:var(--ca-soft);color:var(--ca)}
 .box dt{color:var(--muted)} .box dd{margin:0;overflow-wrap:anywhere}
 .btn{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:11px 22px;border-radius:999px;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:700}
 .btn.yt{background:var(--yt);color:#fff}
+.hulali{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px 18px;margin:28px 0;background:var(--surface);font-size:15px}
+.hulali .k{display:block;font-size:12px;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.hulali p{margin:6px 0}
+.hulali .hb{display:inline-block;margin:8px 8px 0 0;padding:9px 16px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
+.hulali .hb.main{background:var(--accent);color:var(--surface)}
+.hulali small{display:block;color:var(--muted);margin-top:10px;font-size:12px}
 .view{margin:36px 0 8px;background:var(--accent-soft);border-radius:12px;padding:18px 20px 8px}
 .art .view .vh,.view .vh{font-family:var(--display);font-size:20px;margin:0 0 4px;color:var(--accent);padding-left:0;border-left:0}
 .view .vn{font-size:12px;color:var(--muted);margin:0 0 10px}
@@ -456,6 +462,10 @@ function viewHtml(v){ if(!v) return "";
 const __bg=t=>{const c=String(t||"").replace(/<[^>]+>/g,"").replace(/[\s、。「」『』（）()・！？!?,.:：…ー-]/g,"");const o=new Set();for(let i=0;i<c.length-1;i++)o.add(c.slice(i,i+2));return o;};
 function relatedOf(a,score,n){const ba=__bg(a.t+(a.lead||""));return ARTICLES.filter(x=>x.id!==a.id).map(x=>{const bx=__bg(x.t+(x.lead||""));let sh=0;for(const k of bx)if(ba.has(k))sh++;return [score(a,x)+Math.min(sh,30)*0.25,x];}).sort((p,q)=>q[0]-p[0]||(q[1].date>p[1].date?1:-1)).slice(0,n).map(v=>v[1]);}
 function newerOf(a,skip,n){const ids=new Set(skip.map(x=>x.id));return ARTICLES.filter(x=>x.id!==a.id&&!ids.has(x.id)).sort((p,q)=>q.date>p.date?1:q.date<p.date?-1:0).slice(0,n);}
+const HULALI={salon:"https://yoor.jp/door/QigongForest",line:"https://lin.ee/RR93wuL",note:"https://note.com/qigongforest"};
+function hulaliBox(){
+  return `<div class="hulali"><span class="k">FROM HULALI</span><p><b>読んで終わりにしない人へ。</b></p><p>気は、本で読むより自分の手で扱ったほうが早くわかる。仙道気功家の宗像朱利（HULALI）が、オンラインサロンで気功の稽古を続けている。ベーシックは月3,000円、15分の同時遠隔気功つき。</p><a class="hb main" href="${HULALI.salon}" target="_blank" rel="noopener">オンラインサロンを見る</a><a class="hb" href="${HULALI.line}" target="_blank" rel="noopener">公式LINE</a><a class="hb" href="${HULALI.note}" target="_blank" rel="noopener">Note</a><small>記事はHULALIのサービスとは切り離して、編集部が選んで書いています。</small></div>`;
+}
 function articlePage(a){
   const rel=relatedOf(a,(a,x)=>(x.cat===a.cat?5:0)+(x.genre===a.genre?1.5:0)+(x.cancer&&a.cancer?4:0)+(x.region===a.region?0.5:0),6), nw=newerOf(a,rel,4);
   return `<div class="in"><div class="art">
@@ -470,6 +480,7 @@ function articlePage(a){
   <h2>情報源</h2>
   <div class="box"><dl><dt>発信元</dt><dd>${a.srcName}</dd><dt>元の言語</dt><dd>${a.lang}</dd><dt>元の掲載</dt><dd>${a.srcDate}</dd><dt>研究の段階</dt><dd>${EV[a.ev]}</dd></dl></div>
   <a class="btn" href="${esc(a.src)}" target="_blank" rel="noopener">元の記事を読む ↗</a>
+  ${CA(a)?"":hulaliBox()}
   ${themesOf(a).map(k=>`<p style="margin-top:14px"><a href="${H("t-"+k)}">${THEMES[k].name}の記事まとめを見る（${themeItems(k).length}本） →</a></p>`).join("")}
   ${rel.length?`<section class="blk"><div class="sh"><h2>関連する記事</h2></div><div class="grid">${rel.map(artCard).join("")}</div></section>`:''}
   ${nw.length?`<section class="blk"><div class="sh"><h2>新着記事</h2></div><div class="grid">${nw.map(artCard).join("")}</div></section>`:''}
@@ -504,7 +515,7 @@ function aboutPage(){
   <h2>大事にしていること</h2>
   <p>「効く」「治る」とは書きません。どこまで研究されていて、何がまだ分かっていないかを一緒に伝えます。同じ方法でも、感じ方は人それぞれです。</p>
   <h2>運営者・お問い合わせ</h2>
-  <div class="box"><dl><dt>サイト名</dt><dd>${esc(SITE.name)}</dd><dt>運営</dt><dd>${esc(SITE.operator)}</dd><dt>記事</dt><dd>${esc(SITE.author)}</dd><dt>お問い合わせ</dt><dd>${contactHtml()}</dd></dl></div>
+  <div class="box"><dl><dt>サイト名</dt><dd>${esc(SITE.name)}</dd><dt>運営</dt><dd>${esc(SITE.operator)}（ウェルネス事業）</dd><dt>協力</dt><dd>宗像朱利（仙道気功家・HULALI）　<a href="${HULALI.salon}" target="_blank" rel="noopener">サロン</a>　<a href="${HULALI.line}" target="_blank" rel="noopener">公式LINE</a>　<a href="${HULALI.note}" target="_blank" rel="noopener">Note</a></dd><dt>記事</dt><dd>${esc(SITE.author)}</dd><dt>お問い合わせ</dt><dd>${contactHtml()}</dd></dl></div>
   <p>掲載内容・画像についてのご連絡（削除や修正のご依頼を含む）は、上のお問い合わせ先までお寄せください。確認のうえ、すみやかに対応します。</p></div></div>`;
 }
 function curRoute(){
