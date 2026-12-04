@@ -1187,14 +1187,15 @@
   "checkedAt": "2026-12-04T21:46:14+00:00"
  },
  "genz-sleep-cancel-kaiwai-survey-forbes-japan": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://images.forbesjapan.com/media/article/106353/images/main_image_e588f8cbe9aac283a1bd0b3e4f87d675f2777c90.jpg",
-  "file": "images/src/genz-sleep-cancel-kaiwai-survey-forbes-japan.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://forbesjapan.com/articles/detail/106353",
   "sourceName": "Forbes JAPAN",
-  "checkedAt": "2026-12-04T21:46:16+00:00"
+  "checkedAt": "2026-12-04T21:46:16+00:00",
+  "manualBlock": true,
+  "reason": "Adobe Stockの汎用人物写真（記事の調査と関係ない）"
  }
 }
