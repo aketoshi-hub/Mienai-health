@@ -1199,15 +1199,16 @@
   "reason": "Adobe Stockの汎用人物写真（記事の調査と関係ない）"
  },
  "hiroshima-contact-needle-cancer-fatigue-rct": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.hiroshima-u.ac.jp/themes/custom/hu_theme/images/common/og_image.jpg",
-  "file": "images/src/hiroshima-contact-needle-cancer-fatigue-rct.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.hiroshima-u.ac.jp/news/96320",
   "sourceName": "広島大学",
-  "checkedAt": "2026-12-05T21:46:17+00:00"
+  "checkedAt": "2026-12-05T21:46:17+00:00",
+  "manualBlock": true,
+  "reason": "大学共通のキャンパス写真（記事と無関係）"
  },
  "taiwan-forest-therapy-cancer-survivors-fushan": {
   "ok": false,
