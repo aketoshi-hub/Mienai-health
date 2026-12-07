@@ -1,0 +1,32 @@
+name: 閲覧数を取る
+on:
+  schedule:
+    - cron: "20 22 * * *"   # 毎朝 7:20 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-analytics
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cloudflareから取得
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+        run: python3 scripts/fetch_analytics.py
+      - name: 暗号化して保存
+        env:
+          STATS_KEY: ${{ secrets.STATS_KEY }}
+        run: |
+          mkdir -p stats
+          openssl enc -aes-256-cbc -pbkdf2 -salt -a -in /tmp/views.json -out stats/views.json.enc -pass env:STATS_KEY
+          rm -f /tmp/views.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/views.json.enc
+          git commit -m "閲覧数を更新 [CF-Pages-Skip] [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
