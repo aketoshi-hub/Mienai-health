@@ -1268,15 +1268,16 @@
   "checkedAt": "2026-12-07T21:46:29+00:00"
  },
  "czech-super-agers-yoga-taichi-midlife": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://life.chosunonline.com/site/data/img_dir/2026/12/07/2026120780155_0.jpg",
-  "file": "images/src/czech-super-agers-yoga-taichi-midlife.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://life.chosunonline.com/site/data/html_dir/2026/12/07/2026120780155.html",
   "sourceName": "朝鮮日報日本語版",
-  "checkedAt": "2026-12-07T21:46:35+00:00"
+  "checkedAt": "2026-12-07T21:46:35+00:00",
+  "manualBlock": true,
+  "reason": "記事と関係のないストック写真（UTOIMAGE、キャプションに記事と無関係と明記）"
  },
  "ajc-sound-baths-2026-wellness-trend": {
   "ok": true,
