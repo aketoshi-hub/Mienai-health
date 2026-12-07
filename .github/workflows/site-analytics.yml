@@ -1,7 +1,7 @@
 name: 閲覧数を取る
 on:
   schedule:
-    - cron: "20 22 * * *"   # 毎朝 7:20 JST
+    - cron: "40 21 * * *"   # 毎朝 6:40 JST
   workflow_dispatch:
 permissions:
   contents: write
