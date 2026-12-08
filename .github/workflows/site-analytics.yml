@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "40 21 * * *"   # 毎朝 6:40 JST
   workflow_dispatch:
+  push:   # 報告側（Claude）が取りたいときに、このブランチの stats/request.txt を更新して起動する
+    branches: [claude/project-thread-p2wgi9]
+    paths: [stats/request.txt]
 permissions:
   contents: write
 concurrency:
@@ -14,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Cloudflareから取得
         env:
           CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
