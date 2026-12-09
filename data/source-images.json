@@ -1329,15 +1329,16 @@
   "checkedAt": "2026-12-09T21:46:33+00:00"
  },
  "pune-common-yoga-protocol-fmri-rct": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.news-medical.net/images/news/ImageForNews_851266_17943566428378793.jpg",
-  "file": "images/src/pune-common-yoga-protocol-fmri-rct.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.news-medical.net/news/20261110/Scientists-scanned-peoples-brains-before-and-after-45-days-of-yoga-Heres-what-changed.aspx",
   "sourceName": "News-Medical（Scientific Reports掲載論文の解説）",
-  "checkedAt": "2026-12-09T21:46:34+00:00"
+  "checkedAt": "2026-12-09T21:46:34+00:00",
+  "manualBlock": true,
+  "reason": "News-Medicalのog:imageは研究と関係のない汎用のストック写真（ヨガの手つなぎ）"
  },
  "shibuya109-trend-awards-2026-dopa-sero": {
   "ok": true,
