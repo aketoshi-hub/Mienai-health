@@ -1395,14 +1395,11 @@
   "checkedAt": "2026-12-11T21:45:09+00:00"
  },
  "ejim-8-things-cancer-complementary-approaches": {
-  "ok": true,
-  "imageUrl": "https://www.ejim.mhlw.go.jp/common/img/img_fb.png",
-  "file": "images/src/ejim-8-things-cancer-complementary-approaches.jpg",
-  "cropped": false,
-  "ogCard": true,
+  "ok": false,
+  "manualBlock": true,
+  "reason": "eJIMと厚生労働省のロゴ（記事と関係ないサイト共通画像）",
   "kind": "article",
   "sourcePageUrl": "https://www.ejim.mhlw.go.jp/pro/communication/c03/47.html",
-  "sourceName": "厚生労働省 eJIM（統合医療情報発信サイト）",
-  "checkedAt": "2026-12-11T21:45:12+00:00"
+  "sourceName": "厚生労働省 eJIM（統合医療情報発信サイト）"
  }
 }
