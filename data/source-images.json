@@ -1504,15 +1504,16 @@
   "checkedAt": "2026-12-15T21:44:48+00:00"
  },
  "msk-im-at-home-improve-survival-analysis": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://res.cloudinary.com/broadcastmed/image/fetch/c_limit,w_1200,q_auto,f_auto/https://ascopost.com/media/rbvnsatu/bryl_karolina.jpg",
-  "file": "images/src/msk-im-at-home-improve-survival-analysis.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://ascopost.com/news/august-2026/digital-integrative-medicine-program-improves-overall-survival-in-patients-undergoing-systemic-cancer-treatment/",
   "sourceName": "The ASCO Post（米国臨床腫瘍学会）",
-  "checkedAt": "2026-12-15T21:44:50+00:00"
+  "checkedAt": "2026-12-15T21:44:50+00:00",
+  "manualBlock": true,
+  "reason": "記事の執筆者（Karolina Bryl）の肖像写真。研究の場面ではなく、本人と研究の関係も紹介記事だけでは確かめにくいため外した"
  },
  "cacms-acupuncture-bidirectional-regulation-review": {
   "ok": true,
