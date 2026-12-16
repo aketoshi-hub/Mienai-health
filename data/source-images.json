@@ -1535,15 +1535,16 @@
   "checkedAt": "2026-12-16T21:43:55+00:00"
  },
  "kantar-gen-z-health-playbook-mental-first": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.kantar.com/north-america/-/media/project/kantar/north-america/young-woman-relaxing-indoors-while-engaging-with-her-smartphone.jpg",
-  "file": "images/src/kantar-gen-z-health-playbook-mental-first.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.kantar.com/north-america/inspiration/brands/gen-z-is-rewriting-the-health-playbook-brands-keep-up",
   "sourceName": "Kantar（北米）",
-  "checkedAt": "2026-12-16T21:43:57+00:00"
+  "checkedAt": "2026-12-16T21:43:57+00:00",
+  "manualBlock": true,
+  "reason": "汎用のストック写真（記事の題材と関係しない人物写真）"
  },
  "caf-guided-unguided-forest-bathing-students": {
   "ok": true,
