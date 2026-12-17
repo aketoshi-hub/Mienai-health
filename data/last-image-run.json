@@ -1,4 +1,11 @@
 {
-  "ranAt": "2026-12-16T21:45:32+00:00",
-  "report": []
+  "ranAt": "2026-12-17T21:47:29+00:00",
+  "report": [
+    {
+      "articleId": "cambridge-tm-pure-awareness-eeg",
+      "entity": "org:ケンブリッジ大学",
+      "result": "no-entity",
+      "reason": "一致する候補が複数あり（同名の可能性）: Q35794, Q2747894"
+    }
+  ]
 }
