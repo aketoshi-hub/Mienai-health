@@ -1665,14 +1665,15 @@
   "checkedAt": "2026-12-20T21:46:22+00:00"
  },
  "mistletoe-pancreatic-cancer-mistral-umea-2026": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.umu.se/contentassets/b9531d52affa4ee99534babe4708af0c/pallilativ_vard2.jpg?width=1200",
-  "file": "images/src/mistletoe-pancreatic-cancer-mistral-umea-2026.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.umu.se/en/news/mistletoe-extract-shows-no-effect-in-patients-with-advanced-pancreatic-cancer_12172211/",
   "sourceName": "ウメオ大学（スウェーデン）／Palliative Medicine（2026）、Deutsches Ärzteblatt International（Wode K ほか, 2024）",
-  "checkedAt": "2026-12-20T21:46:24+00:00"
+  "checkedAt": "2026-12-20T21:46:24+00:00",
+  "manualBlock": true,
+  "reason": "緩和ケアのイメージ写真（研究そのものの写真ではない汎用の写真）"
  }
 }
