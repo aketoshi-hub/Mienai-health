@@ -1677,15 +1677,16 @@
   "reason": "緩和ケアのイメージ写真（研究そのものの写真ではない汎用の写真）"
  },
  "chen-tai-chi-square-dance-lipids-hanyang-2026": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://asset.jmir.pub/assets/5dbc05c26255240323d4865bf9205bee.png",
-  "file": "images/src/chen-tai-chi-square-dance-lipids-hanyang-2026.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://aging.jmir.org/2026/1/e80125",
   "sourceName": "JMIR Aging（漢陽大学〈韓国〉・北京豊台医院、Qiu J ほか, 2026）",
-  "checkedAt": "2026-12-21T21:46:16+00:00"
+  "checkedAt": "2026-12-21T21:46:16+00:00",
+  "manualBlock": true,
+  "reason": "og:image は研究と関係のない汎用イメージ写真（生成画像風の人物）"
  },
  "toyotomi-onsen-oil-skin-gifu-2026": {
   "ok": true,
