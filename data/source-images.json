@@ -1732,15 +1732,16 @@
   "checkedAt": "2026-12-23T21:44:19+00:00"
  },
  "baduanjin-parkinson-nursing-home-turkey-2026": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://d2csxpduxe849s.cloudfront.net/media/E32629C6-9347-4F84-81FEAEF7BFA342B3/BDCA168B-6CC2-4A6F-A56241B17E91A9F1/A800B1C0-1EE1-4BB3-AC9406E31FE27744/WebsiteWebP_XL-FNAGI_Main%20Visual_Orange_Website.webp",
-  "file": "images/src/baduanjin-parkinson-nursing-home-turkey-2026.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2026.1925159/full",
   "sourceName": "Frontiers in Aging Neuroscience（ウスキュダル大学ほか）",
-  "checkedAt": "2026-12-23T21:44:11+00:00"
+  "checkedAt": "2026-12-23T21:44:11+00:00",
+  "manualBlock": true,
+  "reason": "Frontiersの雑誌共通ビジュアル（神経細胞のイメージ図）で記事と無関係"
  },
  "bonen-hada-skin-care-year-end-survey-2026": {
   "ok": true,
@@ -1754,14 +1755,15 @@
   "checkedAt": "2026-12-23T21:44:12+00:00"
  },
  "sauna-lipid-metabolism-uef-mayo-2026": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://ml.globenewswire.com/Resource/Download/82c671cb-81fd-40f9-921a-d8f742b81ece",
-  "file": "images/src/sauna-lipid-metabolism-uef-mayo-2026.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://globenewswire.com/news-release/2026/12/17/3423242/0/en/sauna-bathing-has-positive-effects-on-lipid-metabolism.html",
   "sourceName": "東フィンランド大学（GlobeNewswire配信）",
-  "checkedAt": "2026-12-23T21:44:15+00:00"
+  "checkedAt": "2026-12-23T21:44:15+00:00",
+  "manualBlock": true,
+  "reason": "東フィンランド大学のロゴ"
  }
 }
