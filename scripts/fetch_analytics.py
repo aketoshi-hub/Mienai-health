@@ -27,9 +27,12 @@ Q = """query($a:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a
 QR = """query($a:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a}){
  rumPageloadEventsAdaptiveGroups(limit:2000,filter:{datetime_geq:$s,datetime_lt:$e,bot:0}){sum{visits} dimensions{siteTag refererHost}}}}}"""
 
+QC = """query($a:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a}){
+ rumPageloadEventsAdaptiveGroups(limit:5000,filter:{datetime_geq:$s,datetime_lt:$e,bot:0}){count sum{visits} dimensions{siteTag countryName}}}}}"""
+
 now = dt.datetime.now(JST)
 today = now.date()
-daily, refs = {}, {}
+daily, refs, countries = {}, {}, {}
 # 長い期間を一度に問い合わせると間引き推計になるので1日ずつ
 for back in range(9, -1, -1):
     d = today - dt.timedelta(days=back)
@@ -41,6 +44,11 @@ for back in range(9, -1, -1):
         k = TAGS.get(r["dimensions"]["siteTag"])
         if k:
             daily.setdefault(k, {})[d.isoformat()] = [r["count"], r["sum"]["visits"]]
+    for r in gql(QC, v):  # 国別 [PV, 訪問]
+        k = TAGS.get(r["dimensions"]["siteTag"])
+        if k and r["count"]:
+            c = r["dimensions"]["countryName"] or "??"
+            countries.setdefault(d.isoformat(), {}).setdefault(k, {})[c] = [r["count"], r["sum"]["visits"]]
     if back in (1, 2):  # 昨日・一昨日の流入元
         for r in gql(QR, v):
             k = TAGS.get(r["dimensions"]["siteTag"])
@@ -49,6 +57,6 @@ for back in range(9, -1, -1):
                 refs.setdefault(d.isoformat(), {}).setdefault(k, {})[host] = r["sum"]["visits"]
 
 out = {"fetched_at": now.isoformat(timespec="minutes"), "days": [(today - dt.timedelta(days=b)).isoformat() for b in range(9, -1, -1)],
-       "daily": daily, "referers": refs}
+       "daily": daily, "referers": refs, "countries": countries}
 json.dump(out, open("/tmp/views.json", "w"), ensure_ascii=False)
 print("ok", out["fetched_at"], {k: len(v) for k, v in daily.items()})
