@@ -1918,14 +1918,15 @@
   "checkedAt": "2026-12-29T21:46:15+00:00"
  },
  "wellbeing-trends-2027-pa-biostacking": {
-  "ok": true,
+  "ok": false,
   "imageUrl": "https://www.irishnews.com/resizer/v2/JQPPZC5RXBMJZIBA2JZ5Y5JLZE.jpg?smart=true&auth=1cc9b88f08660e0fbc18ac2456acb47dd4e9a4ba5472714db10f8b50b0ecec85&width=1200&height=630",
-  "file": "images/src/wellbeing-trends-2027-pa-biostacking.jpg",
   "cropped": false,
   "ogCard": true,
   "kind": "article",
   "sourcePageUrl": "https://www.irishnews.com/life/should-you-throw-out-your-smart-watch-here-are-the-biggest-wellbeing-trends-for-2027-RDAT2FD5GNLGBGHEII7EAZA2LQ/",
   "sourceName": "The Irish News（PA＝英国Press Association配信）",
-  "checkedAt": "2026-12-29T21:46:18+00:00"
+  "checkedAt": "2026-12-29T21:46:18+00:00",
+  "manualBlock": true,
+  "reason": "汎用ストック写真（スマートウォッチを触る手）で記事固有の写真ではない"
  }
 }
